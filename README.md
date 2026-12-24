@@ -1,5 +1,34 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<img src="assets/favicon.svg" width="56" height="56" alt="Mike Troester monogram">
 
-# PersonalPage
+# Mike Troester (`@toaster42`) — Personal Portfolio
 
-Created in [T3 Code](https://t3.codes).
+A lightweight, zero-build static portfolio site designed for **GitHub Pages**, highlighting work across:
+
+- **Agent Skill Plugins:** [0G Factory](https://github.com/toaster42/0g-factory) · LabAssistant *(private)*
+- **Android Apps:** [CinchRT](https://github.com/toaster42/CinchRT) · [GlidePad](https://github.com/toaster42/GlidePad)
+- **AI/ML Research:** FlashAlignRT *(private)* · Dorky *(private — Dory2 looped transformer runner & benchmark)*
+
+## Features
+
+- Pure static HTML, CSS, and vanilla JavaScript — zero build step, relative paths, and `.nojekyll` ready for GitHub Pages.
+- Dark/light theme toggle persisted in `localStorage` and respecting `prefers-color-scheme`.
+- Calm, GPU-composited effects (respecting `prefers-reduced-motion`):
+  - Subtle hero constellation canvas that pauses offscreen
+  - Animated category filter bar with sliding pill indicator
+  - Card hover spotlight glow, subtle 3D micro-tilt, and animated SVG schematics
+  - Scroll progress rail and staggered section reveals
+  - Accessible `<dialog>` detail modal for each project
+
+## Local Preview
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+## Deploying to GitHub Pages
+
+1. Make sure the repository is public (or on a GitHub plan that supports Pages for private repos).
+2. Commit and push to `master` (or your default branch).
+3. In GitHub **Settings → Pages**, set **Source** to **Deploy from a branch**, select `master` and `/ (root)`, then save.
