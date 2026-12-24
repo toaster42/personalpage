@@ -126,8 +126,10 @@ function updateGrid() {
       : folder !== 'projects' && item.dataset.group !== folder;
     if (!item.hidden) count++;
   }
+  // Platform shortcuts share the first matching folder's title and selection.
+  const current = folders.find((link) => link.hash === '#' + folder);
   for (const link of folders) {
-    if (link.hash === '#' + folder && !query) {
+    if (link === current && !query) {
       link.setAttribute('aria-current', 'page');
       byId('title').textContent = link.textContent.trim();
     } else link.removeAttribute('aria-current');
@@ -140,6 +142,7 @@ function updateGrid() {
   grid.scrollTop = 0;
 }
 function openFolder(key, record = true) {
+  if (key === 'android' || key === 'ios') key = 'applications';
   if (key === 'about') {
     showPaper();
     return;
