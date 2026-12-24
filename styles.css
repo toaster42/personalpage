@@ -47,6 +47,7 @@
 
 [data-theme='light'] {
   color-scheme: light;
+  --gradient-brand: linear-gradient(120deg, #4338ca 0%, #0369a1 52%, #047857 100%);
   --bg: #f6f8fc;
   --bg-alt: #edf1f8;
   --surface: rgba(255, 255, 255, 0.86);
@@ -56,7 +57,7 @@
   --border-strong: rgba(15, 23, 42, 0.22);
   --text: #0f172a;
   --text-muted: #475569;
-  --text-dim: #64748b;
+  --text-dim: #5b667a;
   --header-bg: rgba(246, 248, 252, 0.78);
   --dot-color: rgba(15, 23, 42, 0.09);
   --glow-1: rgba(99, 102, 241, 0.11);
@@ -66,9 +67,9 @@
   --shadow-modal: 0 28px 72px -18px rgba(15, 23, 42, 0.3);
   --canvas-rgb: 71, 85, 105;
   --canvas-accent: 79, 70, 229;
-  --accent-plugins: #4f46e5;
-  --accent-android: #0284c7;
-  --accent-research: #059669;
+  --accent-plugins: #4338ca;
+  --accent-android: #0369a1;
+  --accent-research: #047857;
 }
 
 /* Base reset */
@@ -441,8 +442,8 @@ code {
 
 .btn-primary {
   color: #ffffff;
-  background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
-  box-shadow: 0 10px 26px -10px rgba(99, 102, 241, 0.72);
+  background: linear-gradient(135deg, #4f46e5 0%, #0369a1 100%);
+  box-shadow: 0 10px 26px -10px rgba(79, 70, 229, 0.72);
 }
 
 .btn-primary:hover {
@@ -502,6 +503,11 @@ code {
 }
 
 /* Sections */
+section[id],
+main[id] {
+  scroll-margin-top: 76px;
+}
+
 .section {
   padding: clamp(3.5rem, 7vw, 5.5rem) 0;
 }
@@ -1075,13 +1081,15 @@ code {
 /* Modal */
 .project-modal {
   width: min(620px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   background: var(--surface-solid);
   color: var(--text);
   box-shadow: var(--shadow-modal);
-  overflow: hidden;
   opacity: 0;
   transform: translateY(16px) scale(0.97);
   transition:
@@ -1273,6 +1281,54 @@ code {
 
   .stat-divider {
     display: none;
+  }
+
+  .project-modal {
+    width: calc(100% - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  .modal-shell {
+    padding: 1.35rem 1.25rem 1.4rem;
+  }
+
+  .card-detail-cue {
+    padding: 6px 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .gh-pill {
+    padding: 0 12px;
+  }
+
+  .gh-pill span {
+    display: none;
+  }
+
+  .hero-stats {
+    gap: 0.75rem 1rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (pointer: coarse) {
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .gh-pill {
+    min-height: 44px;
+  }
+
+  .filter-btn {
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 }
 

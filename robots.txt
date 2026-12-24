@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://toaster42.github.io/personalpage/sitemap.xml
