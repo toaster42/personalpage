@@ -14,6 +14,7 @@ A lightweight, zero-build static portfolio site designed for **GitHub Pages**, h
 - Applications, Android and iOS all open the same Applications folder. Each project lists its supported platforms.
 - Read [Dory 2.0 on a Pixel Fold](notes/dorky.html) from Write-ups or the Dorky dialog.
 - Drag the Finder and Post-it title bars on desktop. Use Window → Arrange windows to reset them. On small screens the windows stack.
+- Click the yellow button to minimize Finder into the Dock. Click the Finder icon to restore it. Hold Shift during either click for slow-motion **Steve mode**. Reduced motion skips the animation.
 - Switch between icon and list views or change the light/dark theme from View. File → Copy URL copies the current folder link.
 - Static HTML, CSS, inline SVG and vanilla JavaScript. No build step or external fonts. GitHub Pages metadata includes a canonical URL, social card, sitemap and robots file.
 
