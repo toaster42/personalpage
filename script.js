@@ -117,6 +117,7 @@
         'Automated eval-quant.ps1 quantization evaluation suite logged as LN-0011.'
       ],
       tags: ['Vulkan', 'Dory 2.0', 'Gated DeltaNet', 'Android', 'Pixel Fold', 'Quant Eval'],
+      links: [{ label: 'Read the Dorky write-up', href: './notes/dorky.html', primary: true }],
       note: 'Research repository is currently private.'
     }
   };
@@ -397,8 +398,10 @@
       data.links.forEach((link) => {
         const a = document.createElement('a');
         a.href = link.href;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
+        if (a.origin !== location.origin) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
         a.className = link.primary ? 'btn btn-primary' : 'btn btn-ghost';
         a.textContent = link.label;
         modalActions.appendChild(a);

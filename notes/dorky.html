@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dory 2.0 on a Pixel Fold | Mike Troester</title>
+  <meta name="description" content="A Vulkan loop sweep on the Pixel Fold and a two-loop quantization comparison on the Radeon 680M.">
+  <meta property="og:title" content="Dory 2.0 on a Pixel Fold: what changed on the second run?">
+  <meta property="og:description" content="Measuring repeat runs on Android and testing whether smaller weights deliver answers faster on a Radeon 680M.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://toaster42.github.io/personalpage/notes/dorky.html">
+  <meta property="og:image" content="https://toaster42.github.io/personalpage/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://toaster42.github.io/personalpage/notes/dorky.html">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main class="note">
+    <a href="../index.html#write-ups">&larr; All write-ups</a>
+    <article>
+      <header>
+        <p class="section-kicker">Dorky &middot; Mike Troester &middot; <time datetime="2026-12-24">24 Dec 2026</time></p>
+        <h1 class="section-title">Dory 2.0 on a Pixel Fold: what changed on the second run?</h1>
+        <p>My first run generated 6.4 tokens per second. Four runs later, the same model, prompt and loop count produced 4.0. That repeat changed how I read the whole benchmark.</p>
+      </header>
+
+      <h2>Getting the desktop port onto Android</h2>
+      <p>Dory 2.0 4B can repeat a block of layers before it emits a token. Each extra loop gives the model another pass over its internal state, so loop count is a useful way to vary the work per token.</p>
+      <p>On the Radeon 680M, I adapted the Vulkan backend for Dory's rectangular Gated DeltaNet state and fused operations in the state update. Some loop-specific values depend only on the weights and the loop index. I moved those calculations to model load so the GPU could reuse the results on every token.</p>
+      <p>I built the same backend for Android ARM64 and transferred the executable and <code>Q4_K_M</code> model over adb. The Pixel Fold's Mali-G710 MC7 ran all four loop settings without a shader or memory error.</p>
+
+      <h2>One extra run exposed a confounder</h2>
+      <p>For LN-0010, I used the same 19-token prompt asking for an explanation of a CPU, generated 192 tokens at temperature zero and left the context window at 8,192 tokens. I ran each setting once in order, without a cooldown.</p>
+      <table>
+        <caption>Pixel Fold, Vulkan &middot; tokens per second in run order</caption>
+        <thead>
+          <tr><th scope="col">Loops</th><th scope="col">Prompt</th><th scope="col">Generation</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>8.7</td><td>6.4</td></tr>
+          <tr><th scope="row">2</th><td>6.3</td><td>3.3</td></tr>
+          <tr><th scope="row">3</th><td>5.1</td><td>2.5</td></tr>
+          <tr><th scope="row">4</th><td>3.7</td><td>1.6</td></tr>
+          <tr><th scope="row">1 (repeat)</th><td>8.8</td><td>4.0</td></tr>
+        </tbody>
+      </table>
+      <p>Prompt processing barely moved between the one-loop runs. Generation slowed by <strong>37.5%</strong>. At those rates, generating 192 tokens takes about 30 seconds on the first run and 48 seconds on the repeat.</p>
+      <p>Android reported moderate thermal stress on the repeat. Since the deeper loops always ran later, this sweep cannot separate the cost of an extra loop from the effects of a warming phone. For a sustained-speed estimate, I would randomize the order, cool the phone between trials and repeat each setting.</p>
+
+      <h2>Do faster tokens mean a faster answer?</h2>
+      <p>Back on the Radeon 680M, I tested a separate question. The mixed <code>Q4_K_M</code> model keeps 32 tensors in a six-bit format. In LN-0011, the four-bit kernel scaled smoothly through the small batches where I expected a slowdown. The six-bit path plateaued earlier. That gave me a reason to test four-bit weights throughout the quantized layers.</p>
+      <p>I used two loops and measured generation separately from a deterministic set of 12 prompts covering math, logic, code, formatting, recall and coherence. LN-0012 compared the new model against the LN-0011 baseline.</p>
+      <table>
+        <caption>Radeon 680M, Vulkan &middot; two loops, standard decoding</caption>
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">Q4_K_M</th><th scope="col">Q4_K_all</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">File size (GiB)</th><td>2.509</td><td>2.169</td></tr>
+          <tr><th scope="row">Generation (tok/s)</th><td>15.6</td><td>17.6</td></tr>
+          <tr><th scope="row">Prompts passed</th><td>11/12</td><td>10/12</td></tr>
+          <tr><th scope="row">Mean output (tokens)</th><td>534.8</td><td>671.4</td></tr>
+        </tbody>
+      </table>
+      <p>The smaller file generated tokens <strong>12.8% faster</strong>, but average output length grew by 25.5%. Both models hit the 1,024-token limit on a coding prompt. The four-bit variant also ran out of room on a formatting task. Those unfinished answers explain the difference in pass counts.</p>
+      <p>For an interactive app, I would time how long it takes to get a complete, usable answer. These separate speed and quality runs leave that question open. The next test should record elapsed time and completion status together for each prompt, then repeat on the phone.</p>
+    </article>
+    <a href="../index.html#projects">&larr; Back to projects</a>
+  </main>
+</body>
+</html>
