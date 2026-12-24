@@ -1,675 +1,403 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mike Troester (@toaster42) — Portfolio</title>
-  <meta name="description" content="Portfolio of Mike 'Toaster' Troester — Agent Skill Plugins, Android Apps, and AI/ML Research.">
-  <meta property="og:title" content="Mike Troester (@toaster42) — Portfolio">
-  <meta property="og:description" content="Building human-gated agent skill plugins, on-device Android apps, and reproducible AI/ML research.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://toaster42.github.io/personalpage/">
-  <meta property="og:site_name" content="Mike Troester (@toaster42) Portfolio">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://toaster42.github.io/personalpage/assets/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mike 'Toaster' Troester portfolio card — Agent Skill Plugins, Android Apps, and AI/ML Research">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mike Troester (@toaster42) — Portfolio">
-  <meta name="twitter:description" content="Building human-gated agent skill plugins, on-device Android apps, and reproducible AI/ML research.">
-  <meta name="twitter:image" content="https://toaster42.github.io/personalpage/assets/og-card.png">
-  <meta name="twitter:image:alt" content="Mike 'Toaster' Troester portfolio card">
-  <link rel="canonical" href="https://toaster42.github.io/personalpage/">
-  <link rel="sitemap" type="application/xml" href="https://toaster42.github.io/personalpage/sitemap.xml">
-  <meta name="theme-color" content="#0b0f17">
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('portfolio-theme');
-        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <a class="skip-link" href="#projects">Skip to projects</a>
-
-  <div class="scroll-progress" aria-hidden="true">
-    <div class="scroll-progress__bar" id="scrollProgress"></div>
-  </div>
-
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
-
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Home — Mike Troester">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
-            <path d="M5 21V7l6.5 9L18 7v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M21.5 11.5h4.5M23.75 11.5V21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="brand-text">toaster42</span>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mike Troester (@toaster42) — Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Mike 'Toaster' Troester — Agent Skill Plugins, Mobile Apps, and AI/ML Research."
+    />
+    <meta property="og:title" content="Mike Troester (@toaster42) — Portfolio" />
+    <meta
+      property="og:description"
+      content="Building human-gated agent skill plugins, mobile apps, and reproducible AI/ML research."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://toaster42.github.io/personalpage/" />
+    <meta property="og:site_name" content="Mike Troester (@toaster42) Portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://toaster42.github.io/personalpage/assets/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Mike 'Toaster' Troester portfolio card — Agent Skill Plugins, Mobile Apps, and AI/ML Research"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mike Troester (@toaster42) — Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Building human-gated agent skill plugins, mobile apps, and reproducible AI/ML research."
+    />
+    <meta name="twitter:image" content="https://toaster42.github.io/personalpage/assets/og-card.png" />
+    <meta name="twitter:image:alt" content="Mike 'Toaster' Troester portfolio card" />
+    <link rel="canonical" href="https://toaster42.github.io/personalpage/" />
+    <link
+      rel="sitemap"
+      type="application/xml"
+      href="https://toaster42.github.io/personalpage/sitemap.xml"
+    />
+    <meta name="theme-color" content="#155eaa" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#projects">Skip to projects</a>
+    <div id="mac">
+      <svg class="wall" preserveAspectRatio="none" viewBox="0 0 720 540" aria-hidden="true">
+        <defs>
+          <linearGradient id="sea" x2=".65" y2="1">
+            <stop stop-color="#062d71" />
+            <stop offset=".45" stop-color="#247fc5" />
+            <stop offset="1" stop-color="#0c398b" />
+          </linearGradient>
+          <linearGradient id="wave" x2=".4" y2="1">
+            <stop stop-color="#a3faff" stop-opacity=".85" />
+            <stop offset=".4" stop-color="#47beff" stop-opacity=".12" />
+            <stop offset="1" stop-color="#071c66" stop-opacity=".8" />
+          </linearGradient>
+          <linearGradient id="shine" x2="0" y2="1">
+            <stop stop-color="white" stop-opacity=".95" />
+            <stop offset="1" stop-color="white" stop-opacity=".03" />
+          </linearGradient>
+          <filter id="brush">
+            <feTurbulence baseFrequency=".009 .88" numOctaves="3" stitchTiles="stitch" />
+          </filter>
+          <g id="icon-finder">
+            <rect x="5" y="6" width="54" height="51" rx="6" fill="#9de2ff" stroke="#16558c" />
+            <path d="M6 7H36L27 36H34L37 56H6Z" fill="#3986da" />
+            <path
+              d="M36 6L27 36H34L37 57M18 18V25M46 18V25M14 40Q32 53 52 35"
+              stroke="#102b60"
+              stroke-width="2.6"
+              fill="none"
+            />
+            <rect x="7" y="7" width="50" height="26" rx="6" fill="url(#shine)" opacity=".55" />
+          </g>
+          <g id="icon-disk">
+            <path d="M5 44L15 9H49L59 44V55H5Z" fill="#696f79" stroke="#41424b" />
+            <path d="M5 44L15 9H49L59 44Z" fill="#dce1e5" />
+            <ellipse cx="32" cy="25" rx="16" ry="12" fill="#b2bac2" stroke="white" />
+            <circle cx="32" cy="25" r="5" fill="#e8edf3" />
+            <path d="M10 48H54" stroke="black" stroke-width="2" />
+            <circle cx="49" cy="52" r="1.6" fill="lime" />
+          </g>
+          <g id="icon-folder">
+            <path fill="#3780bd" stroke="#205e9c" d="M4 52V12H25L30 17H59V52Z" />
+            <path fill="#62bbef" stroke="#2571a8" d="M4 53L2 20H62L59 53Z" />
+            <path fill="url(#shine)" d="M4 21H61L59 47H6Z" />
+          </g>
+          <g id="icon-home">
+            <path fill="#ffdb8b" stroke="#854d2b" d="M11 31L32 9L54 31V56H11Z" />
+            <path d="M3 35L32 7L61 35" fill="none" stroke="#c64c2b" stroke-width="8" />
+            <path fill="#714735" d="M26 56V34H39V56" />
+          </g>
+          <g id="icon-factory">
+            <g transform="rotate(-9 32 32)">
+              <rect
+                x="5"
+                y="8"
+                width="54"
+                height="48"
+                rx="6"
+                fill="#27303f"
+                stroke="#bcc4d1"
+                stroke-width="3"
+              />
+              <path d="M14 21L26 31L14 41M30 42H48" stroke="#85fe93" stroke-width="5" fill="none" />
+              <rect x="7" y="10" width="50" height="20" rx="3" fill="url(#shine)" opacity=".45" />
+            </g>
+          </g>
+          <g id="icon-lab">
+            <path
+              d="M23 6H41V10H38V26L57 52Q60 59 51 59H13Q5 59 8 52L26 26V10H23Z"
+              fill="#d5f7ff"
+              stroke="#638ba6"
+              stroke-width="2"
+            />
+            <path fill="#8b42ce" d="M20 39Q27 35 44 39L55 55H10Z" />
+            <path d="M28 30L15 51" stroke="white" stroke-width="4" />
+            <circle cx="33" cy="46" r="4" fill="#ddadff" />
+            <circle cx="37" cy="20" r="4" fill="#ab73ef" />
+          </g>
+          <g id="icon-phone">
+            <g transform="rotate(12 32 32)">
+              <rect
+                x="14"
+                y="2"
+                width="36"
+                height="60"
+                rx="7"
+                fill="#202632"
+                stroke="#99a1a8"
+                stroke-width="2"
+              />
+              <rect x="17" y="9" width="30" height="43" fill="url(#sea)" />
+              <path d="M17 34H24L28 20L33 43L37 31H47" fill="none" stroke="#8df7fb" stroke-width="3" />
+              <circle cx="32" cy="57" r="3" fill="#aaa" />
+            </g>
+          </g>
+          <g id="icon-pad">
+            <g transform="rotate(-12 32 32)">
+              <rect x="4" y="11" width="56" height="43" rx="7" fill="#a2aebf" stroke="#657083" />
+              <rect x="5" y="10" width="54" height="40" rx="6" fill="#e6edf3" stroke="white" />
+              <path
+                d="M13 39Q16 17 41 24"
+                stroke="#2892ed"
+                stroke-dasharray="4 2"
+                stroke-width="3"
+                fill="none"
+              />
+              <path d="M34 16L38 44L44 37L51 48L56 44L49 34L58 32Z" stroke="white" fill="#202738" />
+            </g>
+          </g>
+          <g id="icon-note">
+            <g transform="rotate(-7 32 32)">
+              <path d="M10 4H44L55 15V59H10Z" fill="white" stroke="#929db4" />
+              <path d="M44 4V16H55" fill="#ccc" />
+              <path d="M16 22H47M16 29H47M16 36H43M16 43H39" stroke="#7f95b5" stroke-width="2" />
+              <path d="M26 54L56 21" stroke="#e49e1d" stroke-width="7" />
+            </g>
+          </g>
+          <g id="icon-trash">
+            <path fill="#cdd5dc" stroke="#6f7e86" d="M10 15H54L48 56Q32 63 16 56Z" />
+            <path
+              stroke="#8897a1"
+              stroke-width="2"
+              d="M18 19L23 55M26 19L29 56M36 19L35 56M45 19L42 55M15 29H50M16 39H49M17 49H48"
+            />
+            <ellipse cx="32" cy="15" rx="23" ry="8" fill="#758696" stroke="white" stroke-width="3" />
+          </g>
+          <g id="icon-flash">
+            <circle cx="32" cy="32" r="28" fill="#ef8126" stroke="white" stroke-width="2" />
+            <path d="M35 7L15 36H29L24 57L50 25H36L42 7Z" fill="#fff9bb" stroke="#ad520c" />
+            <ellipse cx="32" cy="20" rx="22" ry="14" fill="url(#shine)" />
+          </g>
+          <g id="icon-dory">
+            <circle cx="32" cy="32" r="28" fill="#0b977e" stroke="white" stroke-width="2" />
+            <path d="M12 31Q20 11 42 29L53 20V43L42 35Q24 54 12 31" fill="#ccfff8" />
+            <circle cx="23" cy="29" r="3" fill="#144b62" />
+            <ellipse cx="32" cy="20" rx="22" ry="14" fill="url(#shine)" />
+          </g>
+          <g id="icon-compass">
+            <circle cx="32" cy="32" r="28" fill="#1682ce" stroke="white" stroke-width="2" />
+            <circle
+              cx="32"
+              cy="32"
+              r="24"
+              fill="none"
+              stroke="#fff"
+              stroke-width="3"
+              stroke-dasharray="1 4"
+            />
+            <path fill="white" d="M16 53L27 27L37 36Z" />
+            <path fill="#e62020" d="M48 10L27 27L37 36Z" />
+            <ellipse cx="32" cy="20" rx="22" ry="14" fill="url(#shine)" />
+          </g>
+        </defs>
+        <rect width="720" height="540" fill="url(#sea)" />
+        <path fill="url(#wave)" d="M-40 100Q230 410 820 -80V540H0Z" />
+        <path fill="url(#wave)" d="M-10 420C310 535 470 100 790 98V600H0Z" />
+        <path fill="url(#wave)" d="M-20 541C175 259 440 610 759 165V600H0Z" />
+        <path fill="url(#wave)" d="M-20 49C90 346 560 240 780 522V570C610 255 50 406 -20 49" />
+        <path fill="url(#wave)" d="M-10 531C170 344 410 605 760 320V570H0Z" />
+        <path
+          fill="none"
+          stroke="#abedff"
+          opacity=".5"
+          d="M-10 420C310 535 470 100 790 98M-20 541C175 259 440 610 759 165"
+        />
+      </svg>
+      <div class="menu">
+        <svg width="18" height="19" viewBox="0 0 20 22">
+          <path
+            fill="#176ac2"
+            d="M10 6Q10 1 15 0Q15 5 10 6M10 7Q3 4 2 11Q2 17 6 21L10 20L14 21Q17 19 18 16Q12 12 17 8Q14 5 10 7"
+          />
+          <ellipse cx="8" cy="9" rx="5" ry="2" fill="url(#shine)" />
+        </svg>
+        <a href="#projects"><b>Finder</b></a>
+        <details>
+          <summary>File</summary>
+          <div>
+            <a href="#projects">Projects</a>
+            <a href="#write-ups">Write-ups</a>
+            <button data-action="copy">Copy URL</button>
+          </div>
+        </details>
+        <details>
+          <summary>View</summary>
+          <div>
+            <button data-action="icons">As icons</button>
+            <button data-action="rows">As list</button>
+            <button data-action="theme">Switch light / dark</button>
+          </div>
+        </details>
+        <details>
+          <summary>Go</summary>
+          <div>
+            <a href="#plugins">Agent tools</a>
+            <a href="#android">Android</a>
+            <a href="#research">Research</a>
+          </div>
+        </details>
+        <details>
+          <summary>Window</summary>
+          <div>
+            <button data-action="reset">Arrange windows</button>
+            <button data-action="sticky">Show Post-it</button>
+          </div>
+        </details>
+        <button data-action="help">Help</button>
+        <div class="space"></div>
+        <time id="clock"></time>
+      </div>
+      <a class="drive" href="#projects">
+        <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-disk" /></svg>
+        Macintosh HD
       </a>
-
-      <nav class="header-nav" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="#write-ups">Write-ups</a>
-        <a href="#focus">Focus</a>
-        <a href="#about">About</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Toggle light / dark theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-        </button>
-        <a class="gh-pill" href="https://github.com/toaster42" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero" aria-label="Introduction">
-      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="container hero-content">
-        <div class="eyebrow reveal">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Poway, CA · Open to curious conversations</span>
+      <main class="metal" id="finder" aria-labelledby="title">
+        <svg class="grain" aria-hidden="true">
+          <rect width="100%" height="100%" filter="url(#brush)" />
+        </svg>
+        <div class="title">
+          <div class="lights">
+            <button data-action="close" aria-label="Close Finder"></button>
+            <button data-action="minimize" aria-label="Minimize Finder"></button>
+            <button data-action="zoom" aria-label="Toggle large window"></button>
+          </div>
+          <span id="title">Projects</span>
+          <button class="pill" aria-label="Toggle toolbar" data-action="toolbar"></button>
         </div>
-
-        <h1 class="hero-title reveal">
-          Mike <span class="gradient-text">‘Toaster’</span> Troester
-        </h1>
-
-        <p class="hero-subtitle reveal">
-          Building practical tools across
-          <span class="rotator" aria-live="off">
-            <span class="rotator-word is-active" data-accent="plugins">Agent Skill Plugins</span>
-            <span class="rotator-word" data-accent="android">Android &amp; On-Device AI</span>
-            <span class="rotator-word" data-accent="research">AI/ML Research</span>
-          </span>
-        </p>
-
-        <p class="hero-desc reveal">
-          I design human-gated automation workflows, local-first mobile software powered by LiteRT,
-          and reproducible experiments in model interpretability and graph-level patching.
-        </p>
-
-        <div class="hero-cta reveal">
-          <a href="#projects" class="btn btn-primary">
-            Explore projects
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
-          <button type="button" class="btn btn-ghost" id="copyProfileBtn">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
-            <span>Copy GitHub URL</span>
-          </button>
+        <div class="tools">
+          <div class="group">
+            <button id="back" aria-label="Back">◀</button>
+            <button id="forward" aria-label="Forward">▶</button>
+          </div>
+          <div class="group">
+            <button data-action="icons" aria-label="Icon view">▦</button>
+            <button data-action="rows" aria-label="List view">☰</button>
+          </div>
+          <div class="group">
+            <button data-action="theme" aria-label="Switch light or dark theme">◐</button>
+          </div>
+          <div class="space"></div>
+          <input type="search" id="search" placeholder="Search" aria-label="Search projects" />
         </div>
-
-        <div class="hero-stats reveal" aria-label="Portfolio summary">
-          <div class="stat">
-            <span class="stat-num" data-count="6">6</span>
-            <span class="stat-label">Featured Projects</span>
-          </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat">
-            <span class="stat-num" data-count="3">3</span>
-            <span class="stat-label">Focus Tracks</span>
-          </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat">
-            <span class="stat-num" data-count="3">3</span>
-            <span class="stat-label">Public Repos</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section class="section" id="projects" aria-labelledby="projectsHeading">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="section-kicker">Selected Work</p>
-            <h2 class="section-title" id="projectsHeading">Projects</h2>
-          </div>
-
-          <div class="filter-bar" role="group" aria-label="Filter projects by category" id="filterBar">
-            <span class="filter-pill" id="filterPill" aria-hidden="true"></span>
-            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
-              All <span class="count">6</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="plugins" aria-pressed="false">
-              Agent Skill Plugins <span class="count">2</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="android" aria-pressed="false">
-              Android Apps <span class="count">2</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">
-              AI/ML Research <span class="count">2</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="projects-grid" id="projectsGrid">
-          <!-- 0G Factory -->
-          <article class="project-card reveal" data-category="plugins" data-project-id="0g-factory">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="card-visual visual-plugins">
-              <svg viewBox="0 0 360 132" class="schematic" aria-hidden="true">
-                <defs>
-                  <linearGradient id="g0g" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#818cf8" stop-opacity="0.9"/>
-                    <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.9"/>
-                  </linearGradient>
-                </defs>
-                <!-- Flow lines -->
-                <path class="flow-line" d="M56 66h48M152 66h48M248 66h38" stroke="url(#g0g)" stroke-width="2" stroke-dasharray="4 4"/>
-                <path class="flow-loop" d="M304 88 C304 114, 128 114, 128 90" fill="none" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="3 4"/>
-                <!-- Gate 1 -->
-                <rect x="20" y="46" width="36" height="40" rx="8" fill="rgba(129,140,248,0.14)" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="38" y="69" text-anchor="middle" class="svg-label">G1</text>
-                <!-- Spec/Build Wave -->
-                <rect x="104" y="34" width="48" height="22" rx="6" fill="rgba(129,140,248,0.18)" stroke="#818cf8" stroke-opacity="0.7"/>
-                <rect x="104" y="60" width="48" height="22" rx="6" fill="rgba(34,211,238,0.16)" stroke="#22d3ee" stroke-opacity="0.7"/>
-                <text x="128" y="49" text-anchor="middle" class="svg-micro">BUILD</text>
-                <text x="128" y="75" text-anchor="middle" class="svg-micro">TEST</text>
-                <!-- QA -->
-                <rect x="200" y="46" width="48" height="40" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5"/>
-                <text x="224" y="69" text-anchor="middle" class="svg-label">QA</text>
-                <!-- Gate 2 -->
-                <rect x="286" y="46" width="36" height="40" rx="8" fill="rgba(34,211,238,0.16)" stroke="#22d3ee" stroke-width="1.5"/>
-                <text x="304" y="69" text-anchor="middle" class="svg-label">G2</text>
-                <text x="216" y="121" text-anchor="middle" class="svg-micro" fill-opacity="0.7">KAIZEN LOOP</text>
-              </svg>
-              <span class="card-cat-badge badge-plugins">Agent Skill Plugin</span>
-            </div>
-
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3 class="card-title">0G Factory</h3>
-                <span class="visibility-badge is-public">Public</span>
-              </div>
-              <p class="card-kicker">Human-Gated Software Production House</p>
-              <p class="card-desc">
-                Antigravity &amp; Android Studio plugin combining structured specs, parallel multi-agent
-                build waves, adversarial QA, and a Kaizen continuous-improvement loop.
-              </p>
-              <ul class="tag-list" aria-label="Technologies">
-                <li>Python</li>
-                <li>PowerShell</li>
-                <li>SKILL.md</li>
-                <li>Antigravity</li>
-              </ul>
-              <div class="card-footer">
-                <button type="button" class="card-detail-cue" aria-haspopup="dialog">
-                  Details
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 5l7 7-7 7"/>
-                  </svg>
-                </button>
-                <div class="card-links">
-                  <a href="https://toaster42.github.io/0g-factory/" target="_blank" rel="noopener noreferrer" class="text-link" data-stop-card>Docs</a>
-                  <a href="https://github.com/toaster42/0g-factory" target="_blank" rel="noopener noreferrer" class="text-link" data-stop-card>GitHub ↗</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- LabAssistant -->
-          <article class="project-card reveal" data-category="plugins" data-project-id="labassistant">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="card-visual visual-plugins">
-              <svg viewBox="0 0 360 132" class="schematic" aria-hidden="true">
-                <!-- Hash-chained lab entries -->
-                <path class="flow-line" d="M110 66h24M212 66h24" stroke="#818cf8" stroke-width="2" stroke-dasharray="3 3"/>
-                <rect x="28" y="34" width="82" height="64" rx="10" fill="rgba(129,140,248,0.12)" stroke="#818cf8" stroke-width="1.4"/>
-                <line x1="42" y1="52" x2="94" y2="52" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8"/>
-                <line x1="42" y1="64" x2="84" y2="64" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity="0.25"/>
-                <line x1="42" y1="76" x2="74" y2="76" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity="0.25"/>
-                <text x="69" y="90" text-anchor="middle" class="svg-micro">LN-0001</text>
-
-                <rect x="134" y="34" width="78" height="64" rx="10" fill="rgba(129,140,248,0.18)" stroke="#a5b4fc" stroke-width="1.4"/>
-                <circle cx="152" cy="54" r="5" fill="#34d399" fill-opacity="0.85"/>
-                <line x1="164" y1="54" x2="196" y2="54" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity="0.3"/>
-                <line x1="148" y1="68" x2="196" y2="68" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-opacity="0.55"/>
-                <text x="173" y="90" text-anchor="middle" class="svg-micro">AUDIT</text>
-
-                <rect x="236" y="30" width="94" height="72" rx="10" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.4"/>
-                <line x1="252" y1="48" x2="312" y2="48" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-opacity="0.85"/>
-                <line x1="252" y1="60" x2="300" y2="60" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity="0.25"/>
-                <line x1="252" y1="72" x2="290" y2="72" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity="0.25"/>
-                <text x="283" y="92" text-anchor="middle" class="svg-micro">MONOGRAPH</text>
-              </svg>
-              <span class="card-cat-badge badge-plugins">Agent Skill Plugin</span>
-            </div>
-
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3 class="card-title">LabAssistant</h3>
-                <span class="visibility-badge is-private">Private</span>
-              </div>
-              <p class="card-kicker">Modular Digital Lab Notebook Plugin</p>
-              <p class="card-desc">
-                Zero-dependency Python plugin for R&amp;D repos: append-only hash-chained logs,
-                drift &amp; secret audits, and fact-locked dossiers compiled into papers or briefs.
-              </p>
-              <ul class="tag-list" aria-label="Technologies">
-                <li>Python 3.10+</li>
-                <li>Stdlib</li>
-                <li>SKILL.md</li>
-                <li>LaTeX</li>
-              </ul>
-              <div class="card-footer">
-                <button type="button" class="card-detail-cue" aria-haspopup="dialog">
-                  Details
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 5l7 7-7 7"/>
-                  </svg>
-                </button>
-                <span class="muted-meta">Private repo · Active</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- CinchRT -->
-          <article class="project-card reveal" data-category="android" data-project-id="cinchrt">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="card-visual visual-android">
-              <svg viewBox="0 0 360 132" class="schematic" aria-hidden="true">
-                <!-- Phone silhouette -->
-                <rect x="134" y="16" width="92" height="100" rx="14" fill="rgba(34,211,238,0.08)" stroke="#22d3ee" stroke-width="1.6"/>
-                <rect x="164" y="22" width="32" height="4" rx="2" fill="#22d3ee" fill-opacity="0.4"/>
-                <!-- Terminal inside phone -->
-                <text x="148" y="47" class="svg-mono-cyan">&gt; plan</text>
-                <text x="148" y="61" class="svg-mono-dim">+ diff ok</text>
-                <text x="148" y="75" class="svg-mono-dim">mcp: stdio</text>
-                <rect x="148" y="84" width="64" height="18" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-opacity="0.8"/>
-                <text x="180" y="96" text-anchor="middle" class="svg-micro">ON-DEVICE</text>
-                <!-- Side nodes -->
-                <path class="flow-line" d="M88 66h44M228 66h44" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="3 4"/>
-                <circle cx="72" cy="66" r="18" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-opacity="0.6"/>
-                <text x="72" y="69" text-anchor="middle" class="svg-micro">LiteRT</text>
-                <circle cx="288" cy="66" r="18" fill="rgba(129,140,248,0.12)" stroke="#818cf8" stroke-opacity="0.6"/>
-                <text x="288" y="69" text-anchor="middle" class="svg-micro">MCP</text>
-              </svg>
-              <span class="card-cat-badge badge-android">Android App</span>
-            </div>
-
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3 class="card-title">CinchRT</h3>
-                <span class="visibility-badge is-public">Public</span>
-              </div>
-              <p class="card-kicker">On-Device Agentic Coding Harness</p>
-              <p class="card-desc">
-                Local-first mobile coding assistant powered by LiteRT. Inspect repos, review inline
-                diffs, trace reasoning steps, and run MCP tools right on your phone or foldable.
-              </p>
-              <ul class="tag-list" aria-label="Technologies">
-                <li>Kotlin</li>
-                <li>LiteRT</li>
-                <li>MCP</li>
-                <li>Termux</li>
-              </ul>
-              <div class="card-footer">
-                <button type="button" class="card-detail-cue" aria-haspopup="dialog">
-                  Details
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 5l7 7-7 7"/>
-                  </svg>
-                </button>
-                <div class="card-links">
-                  <a href="https://github.com/toaster42/CinchRT" target="_blank" rel="noopener noreferrer" class="text-link" data-stop-card>GitHub ↗</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- GlidePad -->
-          <article class="project-card reveal" data-category="android" data-project-id="glidepad">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="card-visual visual-android">
-              <svg viewBox="0 0 360 132" class="schematic" aria-hidden="true">
-                <!-- Trackpad surface -->
-                <rect x="64" y="22" width="232" height="88" rx="14" fill="rgba(34,211,238,0.06)" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="1.5"/>
-                <!-- Minimum-jerk trajectory -->
-                <path class="flow-line" d="M108 86 C150 84, 178 46, 236 44" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-                <circle class="pulse-ring" cx="236" cy="44" r="14" fill="none" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.4"/>
-                <circle cx="236" cy="44" r="4.5" fill="#22d3ee"/>
-                <circle cx="108" cy="86" r="3.5" fill="#818cf8"/>
-                <!-- Bottom pills -->
-                <rect x="86" y="92" width="54" height="10" rx="5" fill="rgba(34,211,238,0.2)"/>
-                <rect x="150" y="92" width="60" height="10" rx="5" fill="rgba(129,140,248,0.2)"/>
-                <rect x="220" y="92" width="54" height="10" rx="5" fill="rgba(52,211,153,0.2)"/>
-                <text x="118" y="42" class="svg-micro" fill-opacity="0.8">UDP :8089</text>
-                <text x="234" y="76" class="svg-micro" fill-opacity="0.8">BT HID</text>
-              </svg>
-              <span class="card-cat-badge badge-android">Android App</span>
-            </div>
-
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3 class="card-title">GlidePad</h3>
-                <span class="visibility-badge is-public">Public</span>
-              </div>
-              <p class="card-kicker">Wireless Trackpad, Keyboard &amp; Macro Deck</p>
-              <p class="card-desc">
-                Turns Android devices and Chromebooks into ultra-low-latency controllers with
-                minimum-jerk pointer kinematics over sub-5ms Wi-Fi UDP or driverless Bluetooth HID.
-              </p>
-              <ul class="tag-list" aria-label="Technologies">
-                <li>Kotlin</li>
-                <li>Python</li>
-                <li>UDP</li>
-                <li>Bluetooth HID</li>
-              </ul>
-              <div class="card-footer">
-                <button type="button" class="card-detail-cue" aria-haspopup="dialog">
-                  Details
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 5l7 7-7 7"/>
-                  </svg>
-                </button>
-                <div class="card-links">
-                  <a href="https://github.com/toaster42/GlidePad" target="_blank" rel="noopener noreferrer" class="text-link" data-stop-card>GitHub ↗</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- FlashAlignRT -->
-          <article class="project-card reveal" data-category="research" data-project-id="flashalignrt">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="card-visual visual-research">
-              <svg viewBox="0 0 360 132" class="schematic" aria-hidden="true">
-                <!-- Stacked transformer layer planes -->
-                <g transform="translate(80, 26)">
-                  <rect x="0" y="0" width="28" height="80" rx="5" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-opacity="0.45"/>
-                  <rect x="44" y="0" width="28" height="80" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-opacity="0.8"/>
-                  <rect x="88" y="0" width="28" height="80" rx="5" fill="rgba(34,211,238,0.18)" stroke="#22d3ee" stroke-width="1.6"/>
-                  <rect x="132" y="0" width="28" height="80" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-opacity="0.8"/>
-                  <rect x="176" y="0" width="28" height="80" rx="5" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-opacity="0.45"/>
-                  <!-- Orthogonal vector arrow -->
-                  <path class="flow-line" d="M-24 40 H228" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 3"/>
-                  <line x1="102" y1="70" x2="102" y2="10" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M97 16l5-7 5 7" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="102" y="96" text-anchor="middle" class="svg-micro">ORTHO GATE</text>
-                </g>
-              </svg>
-              <span class="card-cat-badge badge-research">AI/ML Research</span>
-            </div>
-
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3 class="card-title">FlashAlignRT</h3>
-                <span class="visibility-badge is-private">Private</span>
-              </div>
-              <p class="card-kicker">TFLite Graph-Patching Ablation Pipeline</p>
-              <p class="card-desc">
-                Reproducible refusal-direction ablation for Gemma 4 E4B .litertlm containers via
-                TFLite graph patching, compact diff files, fast KL screening, and Pareto sweeps.
-              </p>
-              <ul class="tag-list" aria-label="Technologies">
-                <li>Python</li>
-                <li>LiteRT</li>
-                <li>TFLite</li>
-                <li>FlatBuffers</li>
-              </ul>
-              <div class="card-footer">
-                <button type="button" class="card-detail-cue" aria-haspopup="dialog">
-                  Details
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 5l7 7-7 7"/>
-                  </svg>
-                </button>
-                <span class="muted-meta">Private repo · Research</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Dorky -->
-          <article class="project-card reveal" data-category="research" data-project-id="dorky">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="card-visual visual-research">
-              <svg viewBox="0 0 360 132" class="schematic" aria-hidden="true">
-                <!-- Minimal latent constellation -->
-                <g stroke="#34d399" stroke-opacity="0.32" stroke-width="1.2">
-                  <line x1="112" y1="74" x2="154" y2="46"/>
-                  <line x1="154" y1="46" x2="206" y2="54"/>
-                  <line x1="154" y1="46" x2="178" y2="90"/>
-                  <line x1="206" y1="54" x2="248" y2="76"/>
-                  <line x1="206" y1="54" x2="178" y2="90"/>
-                  <line x1="178" y1="90" x2="248" y2="76"/>
-                </g>
-                <circle cx="112" cy="74" r="5" fill="#34d399" fill-opacity="0.6"/>
-                <circle cx="154" cy="46" r="7" fill="#34d399" fill-opacity="0.85"/>
-                <circle class="pulse-ring" cx="206" cy="54" r="13" fill="none" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.3"/>
-                <circle cx="206" cy="54" r="6" fill="#22d3ee"/>
-                <circle cx="178" cy="90" r="4.5" fill="#818cf8" fill-opacity="0.8"/>
-                <circle cx="248" cy="76" r="5.5" fill="#34d399" fill-opacity="0.65"/>
-                <text x="180" y="114" text-anchor="middle" class="svg-micro" fill-opacity="0.75">LOOPED TRANSFORMER</text>
-              </svg>
-              <span class="card-cat-badge badge-research">AI/ML Research</span>
-            </div>
-
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3 class="card-title">Dorky</h3>
-                <span class="visibility-badge is-private">Private</span>
-              </div>
-              <p class="card-kicker">Dory 2.0 4B Vulkan Port &amp; Eval Suite</p>
-              <p class="card-desc">
-                Vulkan iGPU port of the Dory 2.0 4B looped transformer with Gated DeltaNet and
-                loop-conditioning fusions, Android Pixel Fold adb benchmarks (LN-0010), and a
-                quantization eval suite (LN-0011).
-              </p>
-              <ul class="tag-list" aria-label="Technologies">
-                <li>Vulkan</li>
-                <li>Dory 2.0</li>
-                <li>Android</li>
-                <li>Quant Eval</li>
-              </ul>
-              <div class="card-footer">
-                <button type="button" class="card-detail-cue" aria-haspopup="dialog">
-                  Details
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 5l7 7-7 7"/>
-                  </svg>
-                </button>
-                <span class="muted-meta">Private repo · Research</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section write-ups" id="write-ups" aria-labelledby="writingHeading">
-      <div class="container">
-        <h2 class="section-title" id="writingHeading">Write-ups</h2>
-        <a class="note-link" href="./notes/dorky.html">
-          <div>
-            <p class="section-kicker">Dorky · Vulkan benchmarks</p>
-            <h3>Dory 2.0 on a Pixel Fold: what changed on the second run?</h3>
-            <p>What a drop from 6.4 to 4.0 tokens per second revealed about the test, and how smaller weights performed on a Radeon 680M.</p>
-          </div>
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Focus Pillars -->
-    <section class="section section-alt" id="focus" aria-labelledby="focusHeading">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="section-kicker">How I Build</p>
-            <h2 class="section-title" id="focusHeading">Three Connected Tracks</h2>
-          </div>
-        </div>
-
-        <div class="pillars-grid">
-          <div class="pillar-card reveal" data-accent="plugins">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                <path d="M2 17l10 5 10-5"/>
-                <path d="M2 12l10 5 10-5"/>
-              </svg>
-            </div>
-            <h3>Agent Skill Plugins</h3>
-            <p>
-              Structured <code>SKILL.md</code> toolkits that give coding and research agents repeatable
-              workflows—complete with human approval gates, audit trails, and self-improving
-              feedback loops.
-            </p>
-            <span class="pillar-projects">0G Factory · LabAssistant</span>
-          </div>
-
-          <div class="pillar-card reveal" data-accent="android">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="6" y="2" width="12" height="20" rx="3"/>
-                <path d="M10 18h4"/>
-              </svg>
-            </div>
-            <h3>Android Apps</h3>
-            <p>
-              Responsive, low-latency Kotlin software that brings serious developer ergonomics and
-              local-first LiteRT intelligence onto phones, tablets, foldables, and Chromebooks.
-            </p>
-            <span class="pillar-projects">CinchRT · GlidePad</span>
-          </div>
-
-          <div class="pillar-card reveal" data-accent="research">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-              </svg>
-            </div>
-            <h3>AI/ML Research</h3>
-            <p>
-              Reproducible experiments with strict split hygiene, compact artifact formats, and
-              honest evaluation—from on-device graph patching to new exploratory prototypes.
-            </p>
-            <span class="pillar-projects">FlashAlignRT · Dorky</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section class="section" id="about" aria-labelledby="aboutHeading">
-      <div class="container">
-        <div class="about-card reveal">
-          <div class="about-copy">
-            <p class="section-kicker">About</p>
-            <h2 class="section-title" id="aboutHeading">Pragmatic engineering meets curiosity</h2>
-            <p>
-              I like building systems that stay understandable under the hood—whether that means
-              keeping humans in the loop for autonomous software workflows, running coding agents
-              locally on a phone, or patching neural network graphs with reproducible diffs.
-            </p>
-            <p>
-              Based in Poway, CA. Open-source projects live on GitHub, and private research repos
-              get write-ups here as milestones solidify.
-            </p>
-          </div>
-          <div class="about-links">
-            <a href="https://github.com/toaster42" target="_blank" rel="noopener noreferrer" class="about-link-row">
-              <span>GitHub Profile</span>
-              <span class="mono">@toaster42 ↗</span>
+        <div class="inner">
+          <nav class="side" aria-label="Folders">
+            <a href="#about">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-home" /></svg>
+              Mike Troester
             </a>
-            <a href="https://toaster42.github.io/0g-factory/" target="_blank" rel="noopener noreferrer" class="about-link-row">
-              <span>0G Factory Docs</span>
-              <span class="mono">github.io ↗</span>
+            <a href="#projects">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-folder" /></svg>
+              Projects
             </a>
-            <a href="https://github.com/toaster42/CinchRT" target="_blank" rel="noopener noreferrer" class="about-link-row">
+            <a href="#write-ups">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-note" /></svg>
+              Write-ups
+            </a>
+            <hr />
+            <a id="plugins" href="#plugins">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-factory" /></svg>
+              Agent tools
+            </a>
+            <a id="android" href="#android">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-phone" /></svg>
+              Android
+            </a>
+            <a id="research" href="#research">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-lab" /></svg>
+              Research
+            </a>
+          </nav>
+          <div class="grid" id="projects" tabindex="-1">
+            <button class="item" data-project="0g-factory" data-group="plugins" aria-haspopup="dialog">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-factory" /></svg>
+              <span>0G Factory</span>
+            </button>
+            <button class="item" data-project="labassistant" data-group="plugins" aria-haspopup="dialog">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-lab" /></svg>
+              <span>LabAssistant</span>
+            </button>
+            <button class="item" data-project="cinchrt" data-group="android" aria-haspopup="dialog">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-phone" /></svg>
               <span>CinchRT</span>
-              <span class="mono">Kotlin / LiteRT ↗</span>
-            </a>
-            <a href="https://github.com/toaster42/GlidePad" target="_blank" rel="noopener noreferrer" class="about-link-row">
+            </button>
+            <button class="item" data-project="glidepad" data-group="android" aria-haspopup="dialog">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-pad" /></svg>
               <span>GlidePad</span>
-              <span class="mono">UDP / BT HID ↗</span>
+            </button>
+            <button
+              class="item"
+              data-project="flashalignrt"
+              data-group="research"
+              aria-haspopup="dialog"
+            >
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-flash" /></svg>
+              <span>FlashAlignRT</span>
+            </button>
+            <button class="item" data-project="dorky" data-group="research" aria-haspopup="dialog">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-dory" /></svg>
+              <span>Dorky</span>
+            </button>
+            <a class="item" id="write-ups" href="./notes/dorky.html" hidden>
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-note" /></svg>
+              <span>Dory 2.0 on a Pixel Fold</span>
             </a>
+            <p id="empty" hidden>No matching projects</p>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Mike Troester (<a href="https://github.com/toaster42" target="_blank" rel="noopener noreferrer">@toaster42</a>)</p>
-      <p class="footer-note">Static HTML, CSS &amp; JS · Hosted on GitHub Pages</p>
-    </div>
-  </footer>
-
-  <!-- Project Detail Modal -->
-  <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle" aria-describedby="modalDesc">
-    <div class="modal-shell">
-      <div class="modal-head">
-        <div>
-          <div class="modal-badges">
-            <span class="card-cat-badge" id="modalCategory">Category</span>
-            <span class="visibility-badge" id="modalVisibility">Public</span>
-          </div>
-          <h3 class="modal-title" id="modalTitle">Project Title</h3>
-          <p class="modal-kicker" id="modalSubtitle">Subtitle</p>
+        <div class="status" role="status" id="status"></div>
+      </main>
+      <aside class="paper" id="about">
+        <div class="bar"><button aria-label="Close Post-it" data-action="hide"></button></div>
+        <div class="copy">
+          <h1>Mike Troester</h1>
+          <small>@toaster42</small>
+          <p>I build tools for AI agents, mobile apps, and experiments in on-device ML.</p>
+          <a href="https://github.com/toaster42">GitHub profile ↗</a>
         </div>
-        <button type="button" class="icon-btn modal-close" id="modalClose" aria-label="Close project details">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12"/>
-          </svg>
+      </aside>
+      <nav class="dock" aria-label="Dock">
+        <a href="#projects" aria-label="Finder" title="Finder">
+          <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-finder" /></svg>
+        </a>
+        <a href="#about" aria-label="About" title="About">
+          <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-compass" /></svg>
+        </a>
+        <a href="#plugins" aria-label="Agent tools" title="Agent tools">
+          <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-factory" /></svg>
+        </a>
+        <a href="#write-ups" aria-label="Write-ups" title="Write-ups">
+          <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-note" /></svg>
+        </a>
+        <a href="#android" aria-label="Android" title="Android">
+          <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-phone" /></svg>
+        </a>
+        <a href="#research" aria-label="Research" title="Research">
+          <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-lab" /></svg>
+        </a>
+        <button data-project="dorky" title="Dorky" aria-label="Dorky">
+          <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-dory" /></svg>
         </button>
-      </div>
-
-      <p class="modal-desc" id="modalDesc"></p>
-
-      <div class="modal-section">
-        <h4>Key Highlights</h4>
-        <ul class="modal-highlights" id="modalHighlights"></ul>
-      </div>
-
-      <div class="modal-section">
-        <h4>Stack &amp; Topics</h4>
-        <ul class="tag-list" id="modalTags"></ul>
-      </div>
-
-      <div class="modal-actions" id="modalActions"></div>
+        <i></i>
+        <button data-action="trash" title="Trash" aria-label="Trash">
+          <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-trash" /></svg>
+        </button>
+      </nav>
+      <dialog aria-labelledby="heading">
+        <form method="dialog"><button aria-label="Close details">×</button></form>
+        <h2 id="heading"></h2>
+        <div id="detail"></div>
+      </dialog>
+      <noscript>
+        Enable JavaScript for project details.
+        <a href="./notes/dorky.html">Read the Dorky write-up</a>
+      </noscript>
     </div>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="./script.js" defer></script>
-</body>
+  </body>
 </html>
