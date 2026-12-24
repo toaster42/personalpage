@@ -10,6 +10,7 @@ A lightweight, zero-build static portfolio site designed for **GitHub Pages**, h
 
 ## Features
 
+- [Dory 2.0 on a Pixel Fold](notes/dorky.html) covers mobile Vulkan benchmarks and a desktop quantization comparison. Find it under Write-ups or in the Dorky dialog.
 - Pure static HTML, CSS, and vanilla JavaScript — zero build step, relative paths, and `.nojekyll` ready for GitHub Pages.
 - Core SEO and social-sharing metadata: canonical URL, Open Graph / Twitter Cards with a 1200×630 `assets/og-card.png`, `sitemap.xml`, and `robots.txt`.
 - Dark/light theme toggle persisted in `localStorage` and respecting `prefers-color-scheme`.
@@ -27,6 +28,17 @@ python -m http.server 8000
 ```
 
 Then open `http://localhost:8000`.
+
+## Local checks
+
+Run these from the repository root with Node.js and Python 3 installed.
+
+```bash
+node --check script.js
+python3 scripts/check_site.py
+```
+
+GitHub Actions runs both checks on pull requests and pushes to `master`. The offline checker verifies local HTML links, fragments, assets, project dialog links, sitemap entries and the robots sitemap reference. It also scans site files and documentation for known private repository URLs. Update the list in `scripts/check_site.py` when repository visibility changes.
 
 ## Deploying to GitHub Pages
 

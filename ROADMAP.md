@@ -28,7 +28,7 @@ Ship the current refresh and baseline discoverability/quality upgrades.
   - Mobile layout check and light/dark contrast audit
   - Keyboard/focus handling check for the category filter bar and `<dialog>` modal
   - Keep `node --check script.js` clean and confirm zero links to private repos
-- [ ] Ship the Now batch via a feature branch + PR (pending review).
+- [x] Ship the Now batch via [PR #3](https://github.com/toaster42/personalpage/pull/3).
 
 ---
 
@@ -36,13 +36,12 @@ Ship the current refresh and baseline discoverability/quality upgrades.
 
 Add depth for technical readers, real visuals, and lightweight observability.
 
-- [ ] Publish **1–2 real technical write-ups** as standalone static HTML pages under `notes/` (linked from project modals and a compact "Write-ups" section), keeping private source code private:
-  - Candidate 1: **Dorky** — Dory 2.0 4B Vulkan iGPU/Pixel Fold port, Gated DeltaNet & loop-conditioning fusions, `LN-0010` benchmark results, and `LN-0011` quant eval findings
-  - Candidate 2: **FlashAlignRT** — TFLite graph-patching refusal-direction ablation pipeline and compact `.fabdiff` format
+- [x] Publish the first technical write-up, [Dory 2.0 on a Pixel Fold](notes/dorky.html), linked from the Dorky modal and the Write-ups section. It covers the Vulkan port, mobile benchmarks and desktop quantization results (LN-0010 through LN-0012).
+- [ ] Follow up with **FlashAlignRT** — TFLite graph-patching refusal-direction ablation pipeline and compact `.fabdiff` format.
 - [ ] Replace or augment SVG schematics with **real screenshots / short GIFs / benchmark plots** for shipped projects (starting with CinchRT, GlidePad, and Dorky benchmarks).
 - [ ] Add **privacy-friendly, cookie-free analytics** (choose one: Cloudflare Web Analytics or GoatCounter) and document the toggle/opt-out in `README.md`.
 - [ ] Add a lightweight contact/links note in the About section if a preferred non-GitHub contact channel is needed.
-- [ ] Add a minimal CI sanity workflow (`.github/workflows/check.yml`) running `node --check script.js` and verifying internal links and absence of hardcoded private-repo URLs.
+- [x] Add a minimal CI sanity workflow (`.github/workflows/check.yml`) running `node --check script.js` and verifying internal links and absence of hardcoded private-repo URLs.
 
 ---
 
