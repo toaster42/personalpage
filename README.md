@@ -11,13 +11,14 @@ A lightweight, zero-build static portfolio site designed for **GitHub Pages**, h
 ## Features
 
 - Pure static HTML, CSS, and vanilla JavaScript — zero build step, relative paths, and `.nojekyll` ready for GitHub Pages.
+- Core SEO and social-sharing metadata: canonical URL, Open Graph / Twitter Cards with a 1200×630 `assets/og-card.png`, `sitemap.xml`, and `robots.txt`.
 - Dark/light theme toggle persisted in `localStorage` and respecting `prefers-color-scheme`.
 - Calm, GPU-composited effects (respecting `prefers-reduced-motion`):
   - Subtle hero constellation canvas that pauses offscreen
-  - Animated category filter bar with sliding pill indicator
+  - Animated category filter bar with sliding pill indicator and arrow-key navigation
   - Card hover spotlight glow, subtle 3D micro-tilt, and animated SVG schematics
   - Scroll progress rail and staggered section reveals
-  - Accessible `<dialog>` detail modal for each project
+  - Accessible `<dialog>` detail modal for each project with keyboard activation and focus restoration
 
 ## Local Preview
 

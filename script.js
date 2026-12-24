@@ -301,6 +301,20 @@
     });
   });
 
+  filterBar?.addEventListener('keydown', (e) => {
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+    const current = filterBtns.indexOf(document.activeElement);
+    if (current < 0) return;
+    e.preventDefault();
+    let next = current;
+    if (e.key === 'ArrowRight') next = (current + 1) % filterBtns.length;
+    if (e.key === 'ArrowLeft') next = (current - 1 + filterBtns.length) % filterBtns.length;
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = filterBtns.length - 1;
+    filterBtns[next].focus();
+    filterBtns[next].click();
+  });
+
   // Initial pill position after fonts/layout settle
   requestAnimationFrame(() => positionPill(document.querySelector('.filter-btn.is-active')));
   window.addEventListener('resize', () => {
@@ -402,6 +416,7 @@
     } else {
       modal.setAttribute('open', '');
     }
+    modalClose?.focus();
   }
 
   function closeModal() {
@@ -414,16 +429,15 @@
   }
 
   cards.forEach((card) => {
+    const cue = card.querySelector('.card-detail-cue');
+    const title = card.querySelector('.card-title')?.textContent?.trim();
+    if (cue && title) cue.setAttribute('aria-label', `View details for ${title}`);
+
     card.addEventListener('click', (e) => {
-      if (e.target.closest('[data-stop-card]')) return;
-      openProject(card.dataset.projectId, card);
-    });
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        if (e.target.closest('[data-stop-card]')) return;
-        e.preventDefault();
-        openProject(card.dataset.projectId, card);
-      }
+      if (e.target.closest('a, [data-stop-card]')) return;
+      const detailBtn = e.target.closest('.card-detail-cue');
+      if (e.target.closest('button') && !detailBtn) return;
+      openProject(card.dataset.projectId, detailBtn || cue || card);
     });
   });
 
@@ -434,6 +448,11 @@
   modal?.addEventListener('close', () => {
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.hasAttribute('open') && typeof modal.showModal !== 'function') {
+      closeModal();
     }
   });
 

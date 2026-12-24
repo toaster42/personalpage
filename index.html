@@ -8,6 +8,20 @@
   <meta property="og:title" content="Mike Troester (@toaster42) — Portfolio">
   <meta property="og:description" content="Building human-gated agent skill plugins, on-device Android apps, and reproducible AI/ML research.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://toaster42.github.io/personalpage/">
+  <meta property="og:site_name" content="Mike Troester (@toaster42) Portfolio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://toaster42.github.io/personalpage/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mike 'Toaster' Troester portfolio card — Agent Skill Plugins, Android Apps, and AI/ML Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mike Troester (@toaster42) — Portfolio">
+  <meta name="twitter:description" content="Building human-gated agent skill plugins, on-device Android apps, and reproducible AI/ML research.">
+  <meta name="twitter:image" content="https://toaster42.github.io/personalpage/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Mike 'Toaster' Troester portfolio card">
+  <link rel="canonical" href="https://toaster42.github.io/personalpage/">
+  <link rel="sitemap" type="application/xml" href="https://toaster42.github.io/personalpage/sitemap.xml">
   <meta name="theme-color" content="#0b0f17">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -164,7 +178,7 @@
 
         <div class="projects-grid" id="projectsGrid">
           <!-- 0G Factory -->
-          <article class="project-card reveal" data-category="plugins" data-project-id="0g-factory" tabindex="0" role="button" aria-label="View details for 0G Factory">
+          <article class="project-card reveal" data-category="plugins" data-project-id="0g-factory">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="card-visual visual-plugins">
               <svg viewBox="0 0 360 132" class="schematic" aria-hidden="true">
@@ -213,12 +227,12 @@
                 <li>Antigravity</li>
               </ul>
               <div class="card-footer">
-                <span class="card-detail-cue">
+                <button type="button" class="card-detail-cue" aria-haspopup="dialog">
                   Details
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7"/>
                   </svg>
-                </span>
+                </button>
                 <div class="card-links">
                   <a href="https://toaster42.github.io/0g-factory/" target="_blank" rel="noopener noreferrer" class="text-link" data-stop-card>Docs</a>
                   <a href="https://github.com/toaster42/0g-factory" target="_blank" rel="noopener noreferrer" class="text-link" data-stop-card>GitHub ↗</a>
@@ -228,7 +242,7 @@
           </article>
 
           <!-- LabAssistant -->
-          <article class="project-card reveal" data-category="plugins" data-project-id="labassistant" tabindex="0" role="button" aria-label="View details for LabAssistant">
+          <article class="project-card reveal" data-category="plugins" data-project-id="labassistant">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="card-visual visual-plugins">
               <svg viewBox="0 0 360 132" class="schematic" aria-hidden="true">
@@ -272,19 +286,19 @@
                 <li>LaTeX</li>
               </ul>
               <div class="card-footer">
-                <span class="card-detail-cue">
+                <button type="button" class="card-detail-cue" aria-haspopup="dialog">
                   Details
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7"/>
                   </svg>
-                </span>
+                </button>
                 <span class="muted-meta">Private repo · Active</span>
               </div>
             </div>
           </article>
 
           <!-- CinchRT -->
-          <article class="project-card reveal" data-category="android" data-project-id="cinchrt" tabindex="0" role="button" aria-label="View details for CinchRT">
+          <article class="project-card reveal" data-category="android" data-project-id="cinchrt">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="card-visual visual-android">
               <svg viewBox="0 0 360 132" class="schematic" aria-hidden="true">
@@ -324,12 +338,12 @@
                 <li>Termux</li>
               </ul>
               <div class="card-footer">
-                <span class="card-detail-cue">
+                <button type="button" class="card-detail-cue" aria-haspopup="dialog">
                   Details
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7"/>
                   </svg>
-                </span>
+                </button>
                 <div class="card-links">
                   <a href="https://github.com/toaster42/CinchRT" target="_blank" rel="noopener noreferrer" class="text-link" data-stop-card>GitHub ↗</a>
                 </div>
@@ -338,7 +352,7 @@
           </article>
 
           <!-- GlidePad -->
-          <article class="project-card reveal" data-category="android" data-project-id="glidepad" tabindex="0" role="button" aria-label="View details for GlidePad">
+          <article class="project-card reveal" data-category="android" data-project-id="glidepad">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="card-visual visual-android">
               <svg viewBox="0 0 360 132" class="schematic" aria-hidden="true">
@@ -376,12 +390,12 @@
                 <li>Bluetooth HID</li>
               </ul>
               <div class="card-footer">
-                <span class="card-detail-cue">
+                <button type="button" class="card-detail-cue" aria-haspopup="dialog">
                   Details
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7"/>
                   </svg>
-                </span>
+                </button>
                 <div class="card-links">
                   <a href="https://github.com/toaster42/GlidePad" target="_blank" rel="noopener noreferrer" class="text-link" data-stop-card>GitHub ↗</a>
                 </div>
@@ -390,7 +404,7 @@
           </article>
 
           <!-- FlashAlignRT -->
-          <article class="project-card reveal" data-category="research" data-project-id="flashalignrt" tabindex="0" role="button" aria-label="View details for FlashAlignRT">
+          <article class="project-card reveal" data-category="research" data-project-id="flashalignrt">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="card-visual visual-research">
               <svg viewBox="0 0 360 132" class="schematic" aria-hidden="true">
@@ -428,19 +442,19 @@
                 <li>FlatBuffers</li>
               </ul>
               <div class="card-footer">
-                <span class="card-detail-cue">
+                <button type="button" class="card-detail-cue" aria-haspopup="dialog">
                   Details
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7"/>
                   </svg>
-                </span>
+                </button>
                 <span class="muted-meta">Private repo · Research</span>
               </div>
             </div>
           </article>
 
           <!-- Dorky -->
-          <article class="project-card reveal" data-category="research" data-project-id="dorky" tabindex="0" role="button" aria-label="View details for Dorky">
+          <article class="project-card reveal" data-category="research" data-project-id="dorky">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="card-visual visual-research">
               <svg viewBox="0 0 360 132" class="schematic" aria-hidden="true">
@@ -482,12 +496,12 @@
                 <li>Quant Eval</li>
               </ul>
               <div class="card-footer">
-                <span class="card-detail-cue">
+                <button type="button" class="card-detail-cue" aria-haspopup="dialog">
                   Details
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7"/>
                   </svg>
-                </span>
+                </button>
                 <span class="muted-meta">Private repo · Research</span>
               </div>
             </div>
@@ -605,7 +619,7 @@
   </footer>
 
   <!-- Project Detail Modal -->
-  <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle">
+  <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle" aria-describedby="modalDesc">
     <div class="modal-shell">
       <div class="modal-head">
         <div>

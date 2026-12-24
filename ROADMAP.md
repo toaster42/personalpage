@@ -20,11 +20,11 @@ Ship the current refresh and baseline discoverability/quality upgrades.
   - Public: `0g-factory`, `CinchRT`, `GlidePad`
   - Private: `labassistant`, `FlashAlignRT`, `dorky`
 - [x] Refresh **Dorky** card, modal, and `README.md` copy to reflect shipped work (Dory 2.0 4B Vulkan iGPU port, Gated DeltaNet / loop-conditioning fusions, Pixel Fold adb benchmark `LN-0010`, and `eval-quant.ps1` quant eval suite `LN-0011`).
-- [ ] Add core SEO & social-sharing metadata to `index.html` and root:
+- [x] Add core SEO & social-sharing metadata to `index.html` and root:
   - Canonical URL (`https://toaster42.github.io/personalpage/`)
   - Open Graph / Twitter Card image (`assets/og-card.png`, 1200×630) + `og:url`, `og:image`, `twitter:card`
   - `sitemap.xml` and `robots.txt`
-- [ ] Run a focused polish & accessibility pass on the current static site:
+- [x] Run a focused polish & accessibility pass on the current static site:
   - Mobile layout check and light/dark contrast audit
   - Keyboard/focus handling check for the category filter bar and `<dialog>` modal
   - Keep `node --check script.js` clean and confirm zero links to private repos
