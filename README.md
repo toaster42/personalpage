@@ -6,7 +6,7 @@ A lightweight, zero-build static portfolio site designed for **GitHub Pages**, h
 
 - **Agent Skill Plugins:** [0G Factory](https://github.com/toaster42/0g-factory) · LabAssistant *(private)*
 - **Android Apps:** [CinchRT](https://github.com/toaster42/CinchRT) · [GlidePad](https://github.com/toaster42/GlidePad)
-- **AI/ML Research:** FlashAlignRT *(private)* · Dorky *(private — Dory2 looped transformer runner & benchmark)*
+- **AI/ML Research:** FlashAlignRT *(private)* · Dorky *(private — Dory 2.0 4B Vulkan iGPU/Android port, Gated DeltaNet & loop-conditioning fusions, and quant eval suite)*
 
 ## Features
 

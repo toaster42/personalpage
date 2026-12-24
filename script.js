@@ -104,18 +104,19 @@
     },
     dorky: {
       title: 'Dorky',
-      subtitle: 'Dory2 Looped Transformer Runner & Benchmark',
+      subtitle: 'Dory 2.0 4B Vulkan Port & Eval Suite',
       category: 'AI/ML Research',
       categoryClass: 'badge-research',
       visibility: 'Private Repo · Research',
       visibilityClass: 'is-private',
       description:
-        'A lightweight research project built to run and benchmark the Dory2 looped transformer model, exploring how looped transformer inference behaves and performs in practice.',
+        'Runs, optimizes, and evaluates the Dory 2.0 4B looped transformer across desktop iGPU and mobile Vulkan targets—from custom kernel fusions to on-device benchmarking and quantization evaluation.',
       highlights: [
-        'Focused harness for running the Dory2 looped transformer model.',
-        'Lightweight benchmarking setup to measure runtime behavior and performance characteristics.'
+        'Dory 2.0 4B Vulkan iGPU port with custom Gated DeltaNet and loop-conditioning fusions.',
+        'Android Pixel Fold Vulkan adb build and on-device benchmark logged as LN-0010.',
+        'Automated eval-quant.ps1 quantization evaluation suite logged as LN-0011.'
       ],
-      tags: ['Dory2', 'Looped Transformer', 'Benchmarking', 'AI/ML'],
+      tags: ['Vulkan', 'Dory 2.0', 'Gated DeltaNet', 'Android', 'Pixel Fold', 'Quant Eval'],
       note: 'Research repository is currently private.'
     }
   };
