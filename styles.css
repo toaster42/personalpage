@@ -67,6 +67,12 @@ body {
   font-size: 14px;
 }
 
+.menu-clock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .menu b {
   font-weight: bold;
 }
@@ -702,7 +708,7 @@ dialog form {
     font-size: 13px;
     height: 40px;
   }
-  .menu time,
+  .menu-clock,
   .drive,
   .lights,
   .pill,
