@@ -896,6 +896,9 @@ noscript {
   line-height: normal;
   user-select: text;
 }
+.shell .status a {
+  text-decoration: underline;
+}
 .shell-screen .xterm {
   padding: 9px;
   height: 100%;

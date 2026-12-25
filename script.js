@@ -82,6 +82,23 @@ const PROJECTS = {
       { label: 'View on GitHub ↗', href: 'https://github.com/toaster42/Light-Patterns' },
     ],
   },
+  toasteros: {
+    title: 'ToasterOS',
+    subtitle: 'A tiny Linux distribution for the browser',
+    category: 'Operating System',
+    visibility: 'Public · v1.0.0',
+    description: 'Open Terminal in the Dock to boot a real Linux shell on this device.',
+    highlights: [
+      'A 2.43 MB Linux image with a BusyBox shell, built with Buildroot.',
+      'The browser runs v86 in a worker with 64 MiB of guest RAM and a temporary filesystem.',
+      'Type projects to explore the portfolio. Closing Terminal erases the session.',
+    ],
+    tags: ['Linux', 'Buildroot', 'BusyBox', 'WebAssembly', 'v86'],
+    links: [
+      { label: 'View on GitHub ↗', href: 'https://github.com/toaster42/ToasterOS' },
+      { label: 'Downloads and sources ↗', href: 'https://github.com/toaster42/ToasterOS/releases/tag/v1.0.0' },
+    ],
+  },
   flashalignrt: {
     title: 'FlashAlignRT',
     subtitle: 'TFLite Graph-Patching Ablation Pipeline',
@@ -256,7 +273,7 @@ async function openTerminal(event) {
   byId('shell-status').textContent = 'Starting Linux…';
   if (mobile.matches) window.scrollTo(0, 0);
   try {
-    const { startTerminal } = await import('./terminal/start.js');
+    const { startTerminal } = await import('./terminal/start.js?v=toasteros-1');
     if (current.signal.aborted) return;
     current.focus = await startTerminal(current.signal, PROJECTS, quitShell);
   } catch (err) {
@@ -397,7 +414,7 @@ try {
   theme(localStorage.getItem('portfolio-theme') === 'dark');
 } catch {}
 const actions = {
-  terminal: () => showDialog('Terminal', '<p>ToasterOS is getting a new Linux image. Please check back soon.</p>'),
+  terminal: openTerminal,
   quitShell,
   minShell: (event) => animateWindow(shell, true, event.shiftKey),
   zoomShell: () => {

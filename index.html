@@ -40,8 +40,8 @@
     />
     <meta name="theme-color" content="#155eaa" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=terminal" />
-    <script src="./script.js?v=terminal-maintenance" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=toasteros-1" />
+    <script src="./script.js?v=toasteros-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
@@ -389,6 +389,11 @@
               </svg>
               <span>Light Patterns</span>
             </a>
+            <a class="item" href="https://github.com/toaster42/ToasterOS" data-project="toasteros"
+               data-group="applications" aria-haspopup="dialog">
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-factory" /></svg>
+              <span>ToasterOS</span>
+            </a>
             <button
               class="item"
               data-project="flashalignrt"
@@ -430,7 +435,11 @@
           Terminal — toaster@panther
         </div>
         <div id="console" class="shell-screen"></div>
-        <div class="status" id="shell-status" role="status"></div>
+        <div class="status">
+          <span id="shell-status" role="status"></span> ·
+          <a href="https://github.com/toaster42/ToasterOS/releases/download/v1.0.0/ToasterOS-source.tar"
+             title="Source code, build configurations and licenses (171 MB)">Source (171 MB)</a>
+        </div>
       </section>
       <nav class="dock" aria-label="Dock">
         <a href="#projects" aria-label="Finder" title="Finder">

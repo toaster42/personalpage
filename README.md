@@ -5,12 +5,12 @@
 A lightweight, zero-build static portfolio site designed for **GitHub Pages**, highlighting work across:
 
 - **Agent Skill Plugins:** [0G Factory](https://github.com/toaster42/0g-factory) · LabAssistant *(private)*
-- **Applications:** [CinchRT](https://github.com/toaster42/CinchRT) · [GlidePad](https://github.com/toaster42/GlidePad) · [Light Patterns](https://light-patterns.vercel.app/) ([source](https://github.com/toaster42/Light-Patterns))
+- **Applications:** [CinchRT](https://github.com/toaster42/CinchRT) · [GlidePad](https://github.com/toaster42/GlidePad) · [Light Patterns](https://light-patterns.vercel.app/) ([source](https://github.com/toaster42/Light-Patterns)) · [ToasterOS](https://github.com/toaster42/ToasterOS)
 - **AI/ML Research:** FlashAlignRT *(private)* · Dorky *(private — Dory 2.0 4B Vulkan iGPU/Android port, Gated DeltaNet & loop-conditioning fusions, and quant eval suite)*
 
 ## Panther desktop
 
-- Browse seven projects in Finder, filter by folder, search by name or technology, and open project details with a click or Enter.
+- Browse eight projects in Finder, filter by folder, search by name or technology, and open project details with a click or Enter.
 - Applications, Android and iOS all open the same Applications folder. Each project lists its supported platforms.
 - Read [Dory 2.0 on a Pixel Fold](notes/dorky.html) from Write-ups or the Dorky dialog.
 - Drag the Finder and Post-it title bars on desktop. Use Window → Arrange windows to reset them. On small screens the windows stack.
@@ -20,11 +20,11 @@ A lightweight, zero-build static portfolio site designed for **GitHub Pages**, h
 
 ## Terminal
 
-Open the black prompt icon in the Dock to boot ToasterOS. Agent Tools has a red toolbox icon. Terminal loads about 8.2 MB on demand and runs a real Linux guest with 64 MiB of guest RAM in a dedicated Web Worker. Use HTTP or HTTPS, including for local preview.
+Open the black prompt icon in the Dock to boot ToasterOS. Agent Tools has a red toolbox icon. Terminal loads about 5.5 MB on demand and runs a real Linux guest with 64 MiB of guest RAM in a dedicated Web Worker. Use HTTP or HTTPS, including for local preview.
 
 Try `about`, `projects`, `cat projects/Light-Patterns/README.txt`, `neofetch`, `coffee`, `steve` or `sudo make me a sandwich`. Use Shift+Tab to leave the terminal input. Minimize to keep the session or use `exit` or the red button to discard it.
 
-The shell runs as root inside a disposable Buildroot guest. The portfolio loads its own assets and copies public project descriptions into a memory-backed share. The running shell works offline. Reloading the page or starting a new session may require connectivity. There is no remote shell, network relay, persistent disk or connection to the visitor's personal files. The Linux image is an older demo build, intended for local exploration. See [Terminal dependencies](terminal/README.md).
+The shell runs as root inside a disposable Buildroot guest. The portfolio loads its own assets and copies public project descriptions into a memory-backed share. The running shell works offline. Reloading the page or starting a new session may require connectivity. There is no remote shell, network relay, persistent disk or connection to the visitor's personal files. The guest and firmware come from [ToasterOS 1.0.0](https://github.com/toaster42/ToasterOS/releases/tag/v1.0.0). [Download the build sources and notices](https://github.com/toaster42/ToasterOS/releases/download/v1.0.0/ToasterOS-source.tar) separately (171 MB). See [Terminal dependencies](terminal/README.md).
 
 ## Local Preview
 
