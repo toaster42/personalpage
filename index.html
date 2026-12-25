@@ -40,8 +40,8 @@
     />
     <meta name="theme-color" content="#155eaa" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css" />
-    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=light-patterns" />
+    <script src="./script.js?v=light-patterns" defer></script>
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
@@ -370,12 +370,18 @@
               <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-pad" /></svg>
               <span>GlidePad</span>
             </button>
-            <button class="item" data-project="light-patterns" data-group="applications" aria-haspopup="dialog">
+            <a
+              class="item"
+              href="https://light-patterns.vercel.app/"
+              data-project="light-patterns"
+              data-group="applications"
+              aria-haspopup="dialog"
+            >
               <svg aria-hidden="true" class="ico" viewBox="0 0 64 64">
                 <use href="#icon-light-patterns" />
               </svg>
               <span>Light Patterns</span>
-            </button>
+            </a>
             <button
               class="item"
               data-project="flashalignrt"

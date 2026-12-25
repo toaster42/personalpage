@@ -136,7 +136,9 @@ function updateGrid() {
   let count = notes ? 1 : 0;
   for (const item of items) {
     const project = PROJECTS[item.dataset.project];
-    const text = [project.title, project.subtitle, project.category, ...project.tags].join(' ');
+    const text = project
+      ? [project.title, project.subtitle, project.category, ...project.tags].join(' ')
+      : item.textContent;
     item.hidden = query
       ? !text.toLowerCase().includes(query)
       : folder !== 'projects' && item.dataset.group !== folder;
@@ -397,8 +399,13 @@ document.addEventListener('click', (event) => {
     openFolder(key);
     history.replaceState(null, '', '#' + key);
     if (target.classList.contains('skip')) grid.focus();
-  } else if (target.dataset.project) showProject(target.dataset.project);
-  else if (target.dataset.action) actions[target.dataset.action](event);
+  } else if (target.dataset.project) {
+    if (!PROJECTS[target.dataset.project]) return;
+    if (target.matches('a') && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+    showProject(target.dataset.project);
+    // Keep the app link usable if the dialog fails to open.
+    event.preventDefault();
+  } else if (target.dataset.action) actions[target.dataset.action](event);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !dialog.open) {
