@@ -66,6 +66,22 @@ const PROJECTS = {
     tags: ['Kotlin', 'Python', 'UDP', 'Bluetooth HID', 'ChromeOS', 'Android'],
     links: [{ label: 'View on GitHub ↗', href: 'https://github.com/toaster42/GlidePad' }],
   },
+  'light-patterns': {
+    title: 'Light Patterns',
+    subtitle: 'Guides for exporting data, switching services and canceling subscriptions',
+    category: 'Web App',
+    visibility: 'Public · Live',
+    description: 'Install the guide catalog to search it offline.',
+    highlights: [
+      'On reviewed cookie banners, click the companion Chromium extension to give Accept and Reject equal prominence.',
+      'Undo the change to restore the original banner.',
+    ],
+    tags: ['PWA', 'Offline search', 'Chromium extension', 'Cookie banners'],
+    links: [
+      { label: 'Open Light Patterns ↗', href: 'https://light-patterns.vercel.app/' },
+      { label: 'View on GitHub ↗', href: 'https://github.com/toaster42/Light-Patterns' },
+    ],
+  },
   flashalignrt: {
     title: 'FlashAlignRT',
     subtitle: 'TFLite Graph-Patching Ablation Pipeline',
