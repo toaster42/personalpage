@@ -30,9 +30,9 @@ async function boot({ projects, cols, rows }) {
     [
       'profile.sh',
       'vendor/v86.wasm',
-      'vendor/seabios.bin',
-      'vendor/vgabios.bin',
-      'vendor/linux.bin',
+      'vendor/toasteros-1.0.0/seabios.bin',
+      'vendor/toasteros-1.0.0/vgabios.bin',
+      'vendor/toasteros-1.0.0/linux.bin',
     ].map(async (path) => {
       const response = await fetch(path);
       if (!response.ok) throw new Error('Missing ' + path);
@@ -46,7 +46,7 @@ async function boot({ projects, cols, rows }) {
     vga_bios: { buffer: video },
     bzimage: { buffer: linux },
     filesystem: {},
-    cmdline: 'console=ttyS0',
+    cmdline: 'console=ttyS0 quiet tsc=unstable',
     memory_size: 64 * 1024 * 1024,
     disable_keyboard: true,
     disable_mouse: true,
@@ -77,7 +77,7 @@ async function boot({ projects, cols, rows }) {
   vm.add_listener('serial0-output-byte', (byte) => {
     if (phase !== 'shell') {
       tail = (tail + String.fromCharCode(byte)).slice(-32);
-      if (phase === 'boot' && tail.endsWith('~% ')) {
+      if (phase === 'boot' && tail.endsWith('ToasterOS# ')) {
         phase = 'setup';
         setup().catch(() => postMessage({ error: 'Guest setup failed' }));
       } else if (phase === 'setup' && tail.endsWith('TOASTER_READY\r\n')) {

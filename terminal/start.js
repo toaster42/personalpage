@@ -39,7 +39,7 @@ export async function startTerminal(signal, projects, close) {
   term.loadAddon(fit);
   term.open(screen);
   fit.fit();
-  const vm = new Worker(new URL('linux.js', import.meta.url));
+  const vm = new Worker(new URL('linux.js?v=toasteros-1', import.meta.url));
   const observer = new ResizeObserver(() => fit.fit());
   observer.observe(screen);
   const timer = setTimeout(() => fail('Boot timed out'), 45000);
@@ -67,7 +67,7 @@ export async function startTerminal(signal, projects, close) {
     if (data.ready) {
       clearTimeout(timer);
       ready = true;
-      status.textContent = 'Linux · 64 MiB · Local session · Close to erase';
+      status.textContent = 'ToasterOS · Close to erase';
     }
     if (data.bytes) term.write(data.bytes);
   };
