@@ -20,5 +20,5 @@ jobs:
           node-version: 24
       - run: node --check script.js
       - run: node --check terminal/start.js
-      - run: node scripts/check_terminal.cjs
+      - run: node --check terminal/linux.js
       - run: python3 scripts/check_site.py
