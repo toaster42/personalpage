@@ -526,11 +526,40 @@ button:disabled {
   cursor: default;
 }
 
-.metal.mini {
-  height: 30px;
+.metal.minimized {
+  visibility: hidden;
 }
 
-.mini :is(.tools, .inner, .status),
+#mac .minimized .grain {
+  display: none;
+}
+
+.genie {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.genie-strip {
+  position: absolute;
+  overflow: hidden;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.genie-strip .metal {
+  left: 0;
+  width: 100%;
+  max-width: none;
+  box-shadow: none;
+}
+
+.dock a[data-minimized]:first-child::after {
+  border-bottom-color: white;
+  filter: drop-shadow(0 0 2px #0351ad);
+}
+
 .compact .tools {
   display: none;
 }
@@ -711,18 +740,10 @@ dialog form {
   .copy p {
     margin: 6px 0;
   }
-  .metal,
-  .metal.mini {
+  .metal {
     order: 2;
     height: auto;
   }
-  .mini :is(.inner, .status) {
-    display: flex;
-  }
-  .mini .inner {
-    display: block;
-  }
-  .mini .tools,
   .compact .tools {
     display: flex;
   }

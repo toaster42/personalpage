@@ -154,8 +154,7 @@ function openFolder(key, record = true) {
   }
   folder = key;
   finder.hidden = false;
-  if (finder.classList.contains('mini')) resetPosition(finder);
-  finder.classList.remove('mini');
+  revealFinder();
   search.value = '';
   updateGrid();
   if (mobile.matches && record && cursor > 0) finder.scrollIntoView({ block: 'nearest' });
@@ -196,8 +195,115 @@ function resetPosition(win) {
   win.style.top = '';
   win.style.zIndex = '';
 }
+const dockFinder = document.querySelector('.dock a[href="#projects"]');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let finishGenie = null;
+
+function setMinimized(value) {
+  finder.classList.toggle('minimized', value);
+  dockFinder.toggleAttribute('data-minimized', value);
+  dockFinder.title = value ? 'Restore Finder' : 'Finder';
+  dockFinder.setAttribute('aria-label', dockFinder.title);
+}
+
+function revealFinder() {
+  finishGenie?.();
+  setMinimized(false);
+}
+
+// Project each horizontal band onto a trapezoid. Adjacent bands share an edge,
+// so text and icons bend with the window as its bottom narrows into the Dock.
+function bendStrip(strip, top, bottom, height) {
+  const ratio = top.scale / bottom.scale;
+  const dx = (bottom.x * ratio - top.x) / height;
+  const dy = (bottom.y * ratio - top.y) / height;
+  strip.style.transform = `matrix3d(
+    ${top.scale},0,0,0, ${dx},${dy},0,${(ratio - 1) / height},
+    0,0,1,0, ${top.x},${top.y},0,1)`;
+}
+
+function animateFinder(minimize, slow) {
+  finishGenie?.();
+  if (minimize) dockFinder.focus({ preventScroll: true });
+  if (reduceMotion.matches || mobile.matches) {
+    setMinimized(minimize);
+    if (!minimize) grid.focus({ preventScroll: true });
+    return;
+  }
+
+  const source = finder.getBoundingClientRect();
+  const dock = dockFinder.getBoundingClientRect();
+  const desktop = byId('mac').getBoundingClientRect();
+  const count = 32;
+  const height = source.height / count;
+  const layer = document.createElement('div');
+  layer.className = 'genie';
+  layer.inert = true;
+  layer.setAttribute('aria-hidden', 'true');
+  const copy = finder.cloneNode(true);
+  copy.classList.remove('minimized');
+  copy.removeAttribute('id');
+  copy.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
+  copy.querySelector('.grain').remove();
+  copy.style.cssText = `height:${source.height}px`;
+  const strips = Array.from({ length: count }, (_, index) => {
+    const strip = document.createElement('div');
+    strip.className = 'genie-strip';
+    strip.style.width = source.width + 'px';
+    strip.style.height = height + 1 + 'px';
+    const slice = copy.cloneNode(true);
+    slice.style.top = -index * height + 'px';
+    strip.append(slice);
+    layer.append(strip);
+    return strip;
+  });
+  byId('mac').append(layer);
+  const scroll = grid.scrollTop;
+  for (const strip of strips) strip.querySelector('.grid').scrollTop = scroll;
+  finder.classList.add('minimized');
+  let frame;
+  finishGenie = () => {
+    cancelAnimationFrame(frame);
+    layer.remove();
+    setMinimized(minimize);
+    finishGenie = null;
+    if (!minimize && document.activeElement === dockFinder) grid.focus({ preventScroll: true });
+  };
+
+  // Shift invokes Steve mode. Restore traverses exactly the same curve in reverse.
+  const duration = slow ? 3600 : 560;
+  const start = performance.now();
+  function draw(now) {
+    const progress = Math.max(0, (now - start) / duration);
+    if (progress >= 1) return finishGenie();
+    const t = minimize ? progress : 1 - progress;
+    const target = dock.top + dock.height / 2;
+    const y = source.top + (target - source.top) * t ** 3;
+    const reach = Math.min(1, 2 * t);
+    const end = source.bottom + (target - source.bottom) * reach ** 2 * (3 - 2 * reach);
+    function edge(u) {
+      const phase = Math.min(1, Math.max(0, 2 * t + u - 1));
+      const bend = phase * phase * (3 - 2 * phase);
+      return {
+        x: source.left - desktop.left + (dock.left - source.left) * bend,
+        y: y - desktop.top + u * (end - y),
+        scale: 1 + (dock.width / source.width - 1) * bend,
+      };
+    }
+    let top = edge(0);
+    strips.forEach((strip, index) => {
+      const bottom = edge((index + 1) / count);
+      bendStrip(strip, top, bottom, height);
+      top = bottom;
+    });
+    frame = requestAnimationFrame(draw);
+  }
+  draw(start);
+}
+
 function resetDesktop() {
-  finder.classList.remove('mini', 'large', 'compact');
+  revealFinder();
+  finder.classList.remove('large', 'compact');
   finder.hidden = paper.hidden = false;
   resetPosition(finder);
   resetPosition(paper);
@@ -220,13 +326,9 @@ const actions = {
     finder.hidden = true;
     document.querySelector('.dock a').focus();
   },
-  minimize: () => {
-    if (finder.classList.contains('mini')) resetPosition(finder);
-    finder.classList.toggle('mini');
-  },
+  minimize: (event) => animateFinder(true, event.shiftKey),
   zoom: () => {
     resetPosition(finder);
-    finder.classList.remove('mini');
     finder.classList.toggle('large');
     finder.style.zIndex = 4;
   },
@@ -262,6 +364,11 @@ document.addEventListener('click', (event) => {
   const target = event.target.closest('a,button,summary');
   closeMenus(target?.closest('summary')?.parentElement);
   if (!target) return;
+  if (target === dockFinder && finder.classList.contains('minimized')) {
+    event.preventDefault();
+    animateFinder(false, event.shiftKey);
+    return;
+  }
   if (target.matches('a[href^="#"]')) {
     event.preventDefault();
     const key = target.hash.slice(1);
@@ -269,7 +376,7 @@ document.addEventListener('click', (event) => {
     history.replaceState(null, '', '#' + key);
     if (target.classList.contains('skip')) grid.focus();
   } else if (target.dataset.project) showProject(target.dataset.project);
-  else if (target.dataset.action) actions[target.dataset.action]();
+  else if (target.dataset.action) actions[target.dataset.action](event);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !dialog.open) {
@@ -326,7 +433,9 @@ for (const win of [finder, paper]) {
   });
 }
 mobile.addEventListener('change', resetDesktop);
+reduceMotion.addEventListener('change', () => finishGenie?.());
 window.addEventListener('resize', () => {
+  finishGenie?.();
   resetPosition(finder);
   resetPosition(paper);
 });
