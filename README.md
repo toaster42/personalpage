@@ -18,6 +18,14 @@ A lightweight, zero-build static portfolio site designed for **GitHub Pages**, h
 - Switch between icon and list views or change the light/dark theme from View. File → Copy URL copies the current folder link.
 - Static HTML, CSS, inline SVG and vanilla JavaScript. No build step or external fonts. GitHub Pages metadata includes a canonical URL, social card, sitemap and robots file.
 
+## Terminal
+
+Open the black prompt icon in the Dock to boot ToasterOS. Agent Tools has a red toolbox icon. Terminal loads about 8.2 MB on demand and runs a real Linux guest with 64 MiB of guest RAM in a dedicated Web Worker. Use HTTP or HTTPS, including for local preview.
+
+Try `about`, `projects`, `cat projects/Light-Patterns/README.txt`, `neofetch`, `coffee`, `steve` or `sudo make me a sandwich`. Use Shift+Tab to leave the terminal input. Minimize to keep the session or use `exit` or the red button to discard it.
+
+The shell runs as root inside a disposable Buildroot guest. The portfolio loads its own assets and copies public project descriptions into a memory-backed share. The running shell works offline. Reloading the page or starting a new session may require connectivity. There is no remote shell, network relay, persistent disk or connection to the visitor's personal files. The Linux image is an older demo build, intended for local exploration. See [Terminal dependencies](terminal/README.md).
+
 ## Local Preview
 
 ```bash
@@ -32,10 +40,11 @@ Run these from the repository root with Node.js and Python 3 installed.
 
 ```bash
 node --check script.js
+node scripts/check_terminal.cjs
 python3 scripts/check_site.py
 ```
 
-GitHub Actions runs both checks on pull requests and pushes to `master`. The offline checker verifies local HTML links, fragments, assets, project dialog links, sitemap entries and the robots sitemap reference. It also scans site files and documentation for known private repository URLs. Update the list in `scripts/check_site.py` when repository visibility changes.
+GitHub Actions uses Node 24 on pull requests and pushes to `master`. The terminal check boots the guest, reads a project file, runs the Steve Burke Easter egg, checks exit and enforces the 10 MB budget. The offline site checker verifies local HTML links, fragments, assets, project dialog links, sitemap entries and the robots sitemap reference. It also scans site files and documentation for known private repository URLs. Update the list in `scripts/check_site.py` when repository visibility changes.
 
 ## Deploying to GitHub Pages
 

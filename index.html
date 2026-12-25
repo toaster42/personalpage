@@ -40,8 +40,8 @@
     />
     <meta name="theme-color" content="#155eaa" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=light-patterns" />
-    <script src="./script.js?v=light-patterns" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=terminal" />
+    <script src="./script.js?v=terminal" defer></script>
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
@@ -93,6 +93,13 @@
             <path fill="#ffdb8b" stroke="#854d2b" d="M11 31L32 9L54 31V56H11Z" />
             <path d="M3 35L32 7L61 35" fill="none" stroke="#c64c2b" stroke-width="8" />
             <path fill="#714735" d="M26 56V34H39V56" />
+          </g>
+          <g id="icon-tools">
+            <rect x="5" y="16" width="54" height="40" rx="6" fill="#ac321e" stroke="#702519" />
+            <path d="M21 16V9H43V16" fill="none" stroke="#50617b" stroke-width="5" />
+            <rect x="5" y="16" width="54" height="18" rx="5" fill="#ef5638" />
+            <rect x="6" y="17" width="52" height="15" rx="4" fill="url(#shine)" />
+            <path d="M17 29v12m30-12v12" stroke="#f6e4b4" stroke-width="6" />
           </g>
           <g id="icon-factory">
             <g transform="rotate(-9 32 32)">
@@ -413,6 +420,18 @@
           <a href="https://github.com/toaster42">GitHub profile ↗</a>
         </div>
       </aside>
+      <section class="metal shell" id="shell" aria-label="Linux Terminal" hidden>
+        <div class="title">
+          <div class="lights">
+            <button data-action="quitShell" aria-label="Close Terminal and discard session"></button>
+            <button data-action="minShell" aria-label="Minimize Terminal"></button>
+            <button data-action="zoomShell" aria-label="Zoom Terminal"></button>
+          </div>
+          Terminal — toaster@panther
+        </div>
+        <div id="console" class="shell-screen"></div>
+        <div class="status" id="shell-status" role="status"></div>
+      </section>
       <nav class="dock" aria-label="Dock">
         <a href="#projects" aria-label="Finder" title="Finder">
           <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-finder" /></svg>
@@ -420,8 +439,11 @@
         <a href="#about" aria-label="About" title="About">
           <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-compass" /></svg>
         </a>
-        <a href="#plugins" aria-label="Agent tools" title="Agent tools">
+        <button id="terminal-icon" data-action="terminal" aria-label="Terminal" title="Terminal">
           <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-factory" /></svg>
+        </button>
+        <a href="#plugins" aria-label="Agent tools" title="Agent tools">
+          <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-tools" /></svg>
         </a>
         <a href="#write-ups" aria-label="Write-ups" title="Write-ups">
           <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-note" /></svg>

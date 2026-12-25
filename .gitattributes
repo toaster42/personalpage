@@ -1,0 +1,2 @@
+terminal/*.sh text eol=lf
+terminal/vendor/** -text
