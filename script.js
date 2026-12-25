@@ -397,7 +397,7 @@ try {
   theme(localStorage.getItem('portfolio-theme') === 'dark');
 } catch {}
 const actions = {
-  terminal: openTerminal,
+  terminal: () => showDialog('Terminal', '<p>ToasterOS is getting a new Linux image. Please check back soon.</p>'),
   quitShell,
   minShell: (event) => animateWindow(shell, true, event.shiftKey),
   zoomShell: () => {
