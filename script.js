@@ -339,6 +339,8 @@ const actions = {
       localStorage.setItem('portfolio-theme', document.documentElement.dataset.theme);
     } catch {}
   },
+  aboutFinder: () =>
+    showDialog('About Finder', '<p>Made with love and gratitude in California</p>'),
   help: () =>
     showDialog(
       'Finder Help',
@@ -362,6 +364,10 @@ function closeMenus(except) {
 }
 document.addEventListener('click', (event) => {
   const target = event.target.closest('a,button,summary');
+  // Return focus to the visible menu label when a dialog closes.
+  if (target?.matches('details [aria-haspopup="dialog"]')) {
+    target.closest('details').querySelector('summary').focus();
+  }
   closeMenus(target?.closest('summary')?.parentElement);
   if (!target) return;
   if (target === dockFinder && finder.classList.contains('minimized')) {
