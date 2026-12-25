@@ -172,6 +172,7 @@ function openFolder(key, record = true) {
   }
   folder = key;
   finder.hidden = false;
+  if (session) raise(finder);
   revealFinder();
   search.value = '';
   updateGrid();
@@ -179,8 +180,7 @@ function openFolder(key, record = true) {
 }
 function showPaper() {
   paper.hidden = false;
-  finder.style.zIndex = 2;
-  paper.style.zIndex = 3;
+  raise(paper);
   if (mobile.matches) paper.scrollIntoView({ block: 'nearest' });
 }
 function showDialog(title, content) {
@@ -217,7 +217,62 @@ const dockFinder = document.querySelector('.dock a[href="#projects"]');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let finishGenie = null;
 
-function setMinimized(value) {
+const shell = byId('shell');
+const terminalIcon = byId('terminal-icon');
+let session;
+
+function raise(win) {
+  for (const other of [finder, paper, shell]) {
+    if (other !== win && other.style.zIndex === '4') other.style.zIndex = '3';
+  }
+  win.style.zIndex = '4';
+}
+
+function quitShell() {
+  finishGenie?.();
+  session?.abort();
+  session = null;
+  shell.hidden = true;
+  shell.classList.remove('large', 'minimized');
+  resetPosition(shell);
+  byId('console').replaceChildren();
+  terminalIcon.removeAttribute('data-running');
+  terminalIcon.removeAttribute('data-minimized');
+  terminalIcon.focus({ preventScroll: true });
+}
+
+async function openTerminal(event) {
+  finishGenie?.();
+  raise(shell);
+  if (session) {
+    if (shell.classList.contains('minimized')) animateWindow(shell, false, event.shiftKey);
+    else session.focus?.();
+    return;
+  }
+  const current = new AbortController();
+  session = current;
+  shell.hidden = false;
+  terminalIcon.setAttribute('data-running', '');
+  byId('shell-status').textContent = 'Starting Linux…';
+  if (mobile.matches) window.scrollTo(0, 0);
+  try {
+    const { startTerminal } = await import('./terminal/start.js');
+    if (current.signal.aborted) return;
+    current.focus = await startTerminal(current.signal, PROJECTS, quitShell);
+  } catch (err) {
+    if (!current.signal.aborted) {
+      console.error(err);
+      byId('shell-status').textContent = 'Boot failed. Close Terminal and retry.';
+    }
+  }
+}
+
+function setMinimized(win, value) {
+  if (win === shell) {
+    shell.classList.toggle('minimized', value);
+    terminalIcon.toggleAttribute('data-minimized', value);
+    return;
+  }
   finder.classList.toggle('minimized', value);
   dockFinder.toggleAttribute('data-minimized', value);
   dockFinder.title = value ? 'Restore Finder' : 'Finder';
@@ -226,7 +281,7 @@ function setMinimized(value) {
 
 function revealFinder() {
   finishGenie?.();
-  setMinimized(false);
+  setMinimized(finder, false);
 }
 
 // Project each horizontal band onto a trapezoid. Adjacent bands share an edge,
@@ -240,17 +295,19 @@ function bendStrip(strip, top, bottom, height) {
     0,0,1,0, ${top.x},${top.y},0,1)`;
 }
 
-function animateFinder(minimize, slow) {
+function animateWindow(win, minimize, slow) {
+  const icon = win === shell ? terminalIcon : dockFinder;
+  const focusWindow = () => (win === shell ? session?.focus?.() : grid.focus({ preventScroll: true }));
   finishGenie?.();
-  if (minimize) dockFinder.focus({ preventScroll: true });
+  if (minimize) icon.focus({ preventScroll: true });
   if (reduceMotion.matches || mobile.matches) {
-    setMinimized(minimize);
-    if (!minimize) grid.focus({ preventScroll: true });
+    setMinimized(win, minimize);
+    if (!minimize) focusWindow();
     return;
   }
 
-  const source = finder.getBoundingClientRect();
-  const dock = dockFinder.getBoundingClientRect();
+  const source = win.getBoundingClientRect();
+  const dock = icon.getBoundingClientRect();
   const desktop = byId('mac').getBoundingClientRect();
   const count = 32;
   const height = source.height / count;
@@ -258,12 +315,14 @@ function animateFinder(minimize, slow) {
   layer.className = 'genie';
   layer.inert = true;
   layer.setAttribute('aria-hidden', 'true');
-  const copy = finder.cloneNode(true);
+  const copy = win.cloneNode(true);
   copy.classList.remove('minimized');
   copy.removeAttribute('id');
   copy.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
-  copy.querySelector('.grain').remove();
+  copy.querySelector('.grain')?.remove();
   copy.style.cssText = `height:${source.height}px`;
+  // xterm's accessibility tree and input field aren't part of the visual snapshot.
+  copy.querySelectorAll('.xterm-accessibility, .xterm-helpers').forEach((node) => node.remove());
   const strips = Array.from({ length: count }, (_, index) => {
     const strip = document.createElement('div');
     strip.className = 'genie-strip';
@@ -277,15 +336,17 @@ function animateFinder(minimize, slow) {
   });
   byId('mac').append(layer);
   const scroll = grid.scrollTop;
-  for (const strip of strips) strip.querySelector('.grid').scrollTop = scroll;
-  finder.classList.add('minimized');
+  if (win === finder) {
+    for (const strip of strips) strip.querySelector('.grid').scrollTop = scroll;
+  }
+  win.classList.add('minimized');
   let frame;
   finishGenie = () => {
     cancelAnimationFrame(frame);
     layer.remove();
-    setMinimized(minimize);
+    setMinimized(win, minimize);
     finishGenie = null;
-    if (!minimize && document.activeElement === dockFinder) grid.focus({ preventScroll: true });
+    if (!minimize && document.activeElement === icon) focusWindow();
   };
 
   // Shift invokes Steve mode. Restore traverses exactly the same curve in reverse.
@@ -322,6 +383,9 @@ function animateFinder(minimize, slow) {
 function resetDesktop() {
   revealFinder();
   finder.classList.remove('large', 'compact');
+  shell.classList.remove('large');
+  setMinimized(shell, false);
+  resetPosition(shell);
   finder.hidden = paper.hidden = false;
   resetPosition(finder);
   resetPosition(paper);
@@ -333,6 +397,15 @@ try {
   theme(localStorage.getItem('portfolio-theme') === 'dark');
 } catch {}
 const actions = {
+  terminal: openTerminal,
+  quitShell,
+  minShell: (event) => animateWindow(shell, true, event.shiftKey),
+  zoomShell: () => {
+    resetPosition(shell);
+    raise(shell);
+    shell.classList.toggle('large');
+    session?.focus?.();
+  },
   icons: () => setView(false),
   rows: () => setView(true),
   reset: resetDesktop,
@@ -344,11 +417,11 @@ const actions = {
     finder.hidden = true;
     document.querySelector('.dock a').focus();
   },
-  minimize: (event) => animateFinder(true, event.shiftKey),
+  minimize: (event) => animateWindow(finder, true, event.shiftKey),
   zoom: () => {
     resetPosition(finder);
     finder.classList.toggle('large');
-    finder.style.zIndex = 4;
+    raise(finder);
   },
   toolbar: () => finder.classList.toggle('compact'),
   theme: () => {
@@ -357,8 +430,7 @@ const actions = {
       localStorage.setItem('portfolio-theme', document.documentElement.dataset.theme);
     } catch {}
   },
-  aboutFinder: () =>
-    showDialog('About Finder', '<p>Made with love and gratitude in California</p>'),
+  aboutFinder: () => showDialog('About Finder', '<p>Made with love and gratitude in California</p>'),
   help: () =>
     showDialog(
       'Finder Help',
@@ -390,7 +462,7 @@ document.addEventListener('click', (event) => {
   if (!target) return;
   if (target === dockFinder && finder.classList.contains('minimized')) {
     event.preventDefault();
-    animateFinder(false, event.shiftKey);
+    animateWindow(finder, false, event.shiftKey);
     return;
   }
   if (target.matches('a[href^="#"]')) {
@@ -401,13 +473,15 @@ document.addEventListener('click', (event) => {
     if (target.classList.contains('skip')) grid.focus();
   } else if (target.dataset.project) {
     if (!PROJECTS[target.dataset.project]) return;
-    if (target.matches('a') && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+    if (target.matches('a') && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey))
+      return;
     showProject(target.dataset.project);
     // Keep the app link usable if the dialog fails to open.
     event.preventDefault();
   } else if (target.dataset.action) actions[target.dataset.action](event);
 });
 document.addEventListener('keydown', (e) => {
+  if (shell.contains(e.target)) return;
   if (e.key === 'Escape' && !dialog.open) {
     document.querySelector('details[open] summary')?.focus();
     closeMenus();
@@ -434,12 +508,11 @@ byId('forward').onclick = () => {
 };
 search.oninput = updateGrid;
 
-for (const win of [finder, paper]) {
+for (const win of [finder, paper, shell]) {
   const handle = win.querySelector('.title,.bar');
   win.addEventListener('pointerdown', (e) => {
     if (mobile.matches) return;
-    finder.style.zIndex = win === finder ? 3 : 2;
-    paper.style.zIndex = win === paper ? 3 : 2;
+    raise(win);
     if (
       !handle.contains(e.target) ||
       e.target.closest('button') ||
@@ -465,6 +538,7 @@ mobile.addEventListener('change', resetDesktop);
 reduceMotion.addEventListener('change', () => finishGenie?.());
 window.addEventListener('resize', () => {
   finishGenie?.();
+  resetPosition(shell);
   resetPosition(finder);
   resetPosition(paper);
 });
