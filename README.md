@@ -10,6 +10,8 @@ A lightweight, zero-build static portfolio site designed for **GitHub Pages**, h
 
 ## Panther desktop
 
+- Launch Preview from the Dock or select View screenshots in Light Patterns or ToasterOS. The four PNGs load on first use. Use the arrow keys to browse, + and - to zoom, 1 for actual size, 0 to fit, and Escape to close. Drag the lower-right corner to resize on desktop.
+
 - Browse eight projects in Finder, filter by folder, search by name or technology, and open project details with a click or Enter.
 - Applications, Android and iOS all open the same Applications folder. Each project lists its supported platforms.
 - Read [Dory 2.0 on a Pixel Fold](notes/dorky.html) from Write-ups or the Dorky dialog.

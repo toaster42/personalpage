@@ -48,6 +48,9 @@ for file in ROOT.rglob("*"):
         pages[path] = page.ids
         links.extend((path, href) for href in page.links)
     elif path == "script.js":
+        # Preview loads its local screenshots only when opened.
+        links.extend(("index.html", f"assets/preview/{name}.png")
+                     for name in re.findall(r"file: '([\w-]+)'", text))
         # Project dialog actions are resolved relative to the homepage.
         links.extend(("index.html", href) for href in re.findall(r"""\bhref:\s*['"]([^'"]+)""", text))
     elif path == "sitemap.xml":

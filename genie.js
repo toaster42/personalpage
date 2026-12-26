@@ -103,6 +103,13 @@ const genie = (() => {
     copy.classList.remove('minimized');
     copy.style.cssText = `left:0;top:0;width:${source.width}px;height:${source.height}px;box-shadow:none`;
     copy.querySelectorAll('.grain,.xterm-accessibility,.xterm-helpers').forEach(n => n.remove());
+    if (win === preview) {
+      // Preview already embeds its images as data URLs for this isolated SVG.
+      if (!picture.naturalWidth) throw Error('Image still loading');
+      copy.classList.remove('large');
+      copy.querySelector('#picture').style.translate = `${-photo.scrollLeft}px ${-photo.scrollTop}px`;
+      copy.querySelector('#photo').style.overflow = 'hidden';
+    }
     if (win === finder) {
       copy.querySelector('input').setAttribute('value', byId('search').value);
       const list = copy.querySelector('.grid');
