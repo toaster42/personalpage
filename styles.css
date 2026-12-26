@@ -381,6 +381,16 @@ body {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
+  border: 1px solid transparent;
+  border-bottom: 0;
+}
+
+.dock::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px -1px 0;
+  transform: var(--shelf, none);
   border: 1px solid #fffd;
   border-bottom: 0;
   border-radius: 6px 6px 0 0;
@@ -393,12 +403,47 @@ body {
 }
 
 .dock .ico {
-  transition: transform 0.15s;
+  transform: scale(var(--scale, 1));
   transform-origin: bottom;
 }
 
-.dock :is(button, a):hover .ico {
-  transform: translateY(-4px) scale(1.2);
+@media (min-width: 741px) and (prefers-reduced-motion: no-preference) {
+  .dock > *, .dock::before, .dock .ico, .dock :is(button, a)::before {
+    transition: transform 110ms ease-out;
+  }
+}
+
+@media (min-width: 741px) {
+  .dock :is(button, a)::before {
+    content: attr(aria-label);
+    position: absolute;
+    pointer-events: none;
+    white-space: nowrap;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translate(-50%, var(--lift, 0px));
+    padding: 3px 11px 4px;
+    border: 1px solid #fff9;
+    border-radius: 14px;
+    color: white;
+    font: bold 13px 'Lucida Grande', Tahoma, sans-serif;
+    text-shadow: 0 1px 2px #00132b;
+    background: linear-gradient(#435971e6, #0b1c32eb 55%, #253952e6);
+    box-shadow: 0 2px 5px #0005, inset 0 1px 1px #fff6;
+    visibility: hidden;
+  }
+  .dock [data-pointed]::before,
+  .dock:not(:has([data-pointed])) :focus-visible::before {
+    visibility: visible;
+  }
+}
+@media (min-width: 741px) and (any-hover: hover) and (prefers-reduced-motion: reduce) {
+  .dock :is(button, a):hover::before {
+    visibility: visible;
+  }
+  .dock:has(:hover) :focus-visible:not(:hover)::before {
+    visibility: hidden;
+  }
 }
 
 .dock :is(button, a):first-child:after,
@@ -791,6 +836,8 @@ dialog form {
     margin: 0 auto auto;
     width: auto;
     gap: 1vw;
+  }
+  .dock::before {
     border-radius: 7px;
   }
   #mac .dock .ico {
@@ -802,15 +849,6 @@ dialog form {
     border-radius: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .dock .ico {
-    transition: none;
-  }
-  .dock :is(button, a):hover .ico {
-    transform: none;
-  }
-}
-
 @media (max-width: 370px) {
   .side {
     grid-template-columns: repeat(2, 1fr);

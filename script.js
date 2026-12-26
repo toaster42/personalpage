@@ -188,6 +188,7 @@ function openFolder(key, record = true) {
     trail.splice(cursor, trail.length, key);
   }
   folder = key;
+  if (finder.hidden) bounce(dockFinder);
   finder.hidden = false;
   if (session || !preview.hidden) raise(finder);
   revealFinder();
@@ -196,6 +197,7 @@ function openFolder(key, record = true) {
   if (mobile.matches && record && cursor > 0) finder.scrollIntoView({ block: 'nearest' });
 }
 function showPaper() {
+  if (paper.hidden) bounce(dock.querySelector('[href="#about"]'));
   paper.hidden = false;
   raise(paper);
   if (mobile.matches) paper.scrollIntoView({ block: 'nearest' });
@@ -235,6 +237,93 @@ function resetPosition(win) {
 }
 const dockFinder = document.querySelector('.dock a[href="#projects"]');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const dock = document.querySelector('.dock');
+
+function bounce(item) {
+  if (mobile.matches || reduceMotion.matches) return;
+  item.querySelector('.ico').animate?.(
+    [{ translate: '0 0' }, { translate: '0 -15px' }, { translate: '0 0' }],
+    { duration: 450, easing: 'ease-in-out' },
+  );
+}
+
+function setupDock() {
+  const items = [...dock.children];
+  let layout, frame, pointer;
+
+  // Measure the untransformed slots only when entering or resizing the Dock.
+  function measure() {
+    const bounds = dock.getBoundingClientRect();
+    const slots = items.map(item => ({
+      item, left: item.offsetLeft, width: item.offsetWidth,
+    }));
+    const radius = slots[0].width * 2.3;
+    const spread = Math.min(radius / 2, Math.max(0, bounds.left - 12));
+    return { slots, radius, spread, left: bounds.left + dock.clientLeft, width: bounds.width };
+  }
+
+  function magnify() {
+    frame = null;
+    const { slots, radius, spread, left, width } = layout;
+    const first = slots[0];
+    const last = slots[slots.length - 1];
+    const local = pointer - left;
+    const x = Math.max(
+      first.left + first.width / 2,
+      Math.min(local, last.left + last.width / 2),
+    );
+
+    // Map both edges through the same smooth curve. This keeps icons apart
+    // and aligns each running indicator with the center of its enlarged icon.
+    function shift(edge) {
+      const distance = Math.max(-1, Math.min(1, (edge - x) / radius));
+      return spread * Math.sin(distance * Math.PI / 2);
+    }
+    for (const { item, left, width } of slots) {
+      const a = shift(left);
+      const b = shift(left + width);
+      item.style.transform = `translateX(${(a + b) / 2}px)`;
+      if (item.tagName === 'I') continue;
+      // Composited transitions can leave :hover on the previous icon until
+      // the next pointer event. Use the same bounds for the floating label.
+      item.toggleAttribute('data-pointed', local >= left + a && local <= left + width + b);
+      item.style.setProperty('--scale', 1 + (b - a) / width);
+      item.style.setProperty('--lift', (a - b) + 'px');
+    }
+    const a = shift(0), b = shift(width);
+    dock.style.setProperty('--shelf', `translateX(${(a + b) / 2}px) scaleX(${1 + (b - a) / width})`);
+  }
+
+  function reset() {
+    cancelAnimationFrame(frame);
+    frame = null;
+    layout = null;
+    dock.style.removeProperty('--shelf');
+    for (const item of items) {
+      item.removeAttribute('data-pointed');
+      item.style.transform = '';
+      item.style.removeProperty('--scale');
+      item.style.removeProperty('--lift');
+    }
+  }
+
+  dock.addEventListener('pointermove', event => {
+    if (mobile.matches || reduceMotion.matches || event.pointerType === 'touch') return;
+    layout ??= measure();
+    pointer = event.clientX;
+    frame ??= requestAnimationFrame(magnify);
+  });
+  dock.addEventListener('focusin', event => {
+    if (event.target.matches(':focus-visible')) reset();
+  });
+  dock.addEventListener('pointerleave', reset);
+  dock.addEventListener('pointercancel', reset);
+  window.addEventListener('blur', reset);
+  window.addEventListener('resize', reset);
+  reduceMotion.addEventListener('change', reset);
+}
+setupDock();
+
 let finishGenie = null;
 
 const shell = byId('shell');
@@ -319,6 +408,7 @@ function openPreview(event) {
   finishGenie?.();
   const project = event.target.closest('button').dataset.gallery;
   if (dialog.open) dialog.close();
+  if (preview.hidden) bounce(previewIcon);
   preview.hidden = false;
   previewIcon.setAttribute('data-running', '');
   raise(preview);
@@ -387,6 +477,7 @@ async function openTerminal(event) {
   }
   const current = new AbortController();
   session = current;
+  bounce(terminalIcon);
   shell.hidden = false;
   terminalIcon.setAttribute('data-running', '');
   byId('shell-status').textContent = 'Starting Linux…';
@@ -411,8 +502,7 @@ function setMinimized(win, value) {
   }
   finder.classList.toggle('minimized', value);
   dockFinder.toggleAttribute('data-minimized', value);
-  dockFinder.title = value ? 'Restore Finder' : 'Finder';
-  dockFinder.setAttribute('aria-label', dockFinder.title);
+  dockFinder.setAttribute('aria-label', value ? 'Restore Finder' : 'Finder');
 }
 
 function revealFinder() {
