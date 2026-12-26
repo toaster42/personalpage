@@ -542,23 +542,8 @@ button:disabled {
 
 .genie {
   position: absolute;
-  inset: 0;
   z-index: 5;
   pointer-events: none;
-}
-
-.genie-strip {
-  position: absolute;
-  overflow: hidden;
-  transform-origin: 0 0;
-  will-change: transform;
-}
-
-.genie-strip .metal {
-  left: 0;
-  width: 100%;
-  max-width: none;
-  box-shadow: none;
 }
 
 .dock a[data-minimized]:first-child::after {

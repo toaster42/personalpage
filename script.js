@@ -301,16 +301,10 @@ function revealFinder() {
   setMinimized(finder, false);
 }
 
-// Project each horizontal band onto a trapezoid. Adjacent bands share an edge,
-// so text and icons bend with the window as its bottom narrows into the Dock.
-function bendStrip(strip, top, bottom, height) {
-  const ratio = top.scale / bottom.scale;
-  const dx = (bottom.x * ratio - top.x) / height;
-  const dy = (bottom.y * ratio - top.y) / height;
-  strip.style.transform = `matrix3d(
-    ${top.scale},0,0,0, ${dx},${dy},0,${(ratio - 1) / height},
-    0,0,1,0, ${top.x},${top.y},0,1)`;
-}
+if ('requestIdleCallback' in window) requestIdleCallback(genie.warm);
+else setTimeout(genie.warm, 200);
+mobile.addEventListener('change', genie.warm);
+reduceMotion.addEventListener('change', genie.warm);
 
 function animateWindow(win, minimize, slow) {
   const icon = win === shell ? terminalIcon : dockFinder;
@@ -326,75 +320,65 @@ function animateWindow(win, minimize, slow) {
   const source = win.getBoundingClientRect();
   const dock = icon.getBoundingClientRect();
   const desktop = byId('mac').getBoundingClientRect();
-  const count = 32;
-  const height = source.height / count;
-  const layer = document.createElement('div');
-  layer.className = 'genie';
-  layer.inert = true;
-  layer.setAttribute('aria-hidden', 'true');
-  const copy = win.cloneNode(true);
-  copy.classList.remove('minimized');
-  copy.removeAttribute('id');
-  copy.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
-  copy.querySelector('.grain')?.remove();
-  copy.style.cssText = `height:${source.height}px`;
-  // xterm's accessibility tree and input field aren't part of the visual snapshot.
-  copy.querySelectorAll('.xterm-accessibility, .xterm-helpers').forEach((node) => node.remove());
-  const strips = Array.from({ length: count }, (_, index) => {
-    const strip = document.createElement('div');
-    strip.className = 'genie-strip';
-    strip.style.width = source.width + 'px';
-    strip.style.height = height + 1 + 'px';
-    const slice = copy.cloneNode(true);
-    slice.style.top = -index * height + 'px';
-    strip.append(slice);
-    layer.append(strip);
-    return strip;
-  });
-  byId('mac').append(layer);
-  const scroll = grid.scrollTop;
-  if (win === finder) {
-    for (const strip of strips) strip.querySelector('.grid').scrollTop = scroll;
-  }
-  win.classList.add('minimized');
-  let frame;
-  finishGenie = () => {
+  const duration = slow ? 3600 : 560;
+  const gpu = genie.renderer;
+  let frame, timer, animation;
+  const finish = () => {
+    if (finishGenie !== finish) return;
+    clearTimeout(timer);
     cancelAnimationFrame(frame);
-    layer.remove();
+    animation?.cancel();
+    if (gpu?.canvas.isConnected) gpu.release();
     setMinimized(win, minimize);
     finishGenie = null;
     if (!minimize && document.activeElement === icon) focusWindow();
   };
+  finishGenie = finish;
 
-  // Shift invokes Steve mode. Restore traverses exactly the same curve in reverse.
-  const duration = slow ? 3600 : 560;
-  const start = performance.now();
-  function draw(now) {
-    const progress = Math.max(0, (now - start) / duration);
-    if (progress >= 1) return finishGenie();
-    const t = minimize ? progress : 1 - progress;
-    const target = dock.top + dock.height / 2;
-    const y = source.top + (target - source.top) * t ** 3;
-    const reach = Math.min(1, 2 * t);
-    const end = source.bottom + (target - source.bottom) * reach ** 2 * (3 - 2 * reach);
-    function edge(u) {
-      const phase = Math.min(1, Math.max(0, 2 * t + u - 1));
-      const bend = phase * phase * (3 - 2 * phase);
-      return {
-        x: source.left - desktop.left + (dock.left - source.left) * bend,
-        y: y - desktop.top + u * (end - y),
-        scale: 1 + (dock.width / source.width - 1) * bend,
-      };
-    }
-    let top = edge(0);
-    strips.forEach((strip, index) => {
-      const bottom = edge((index + 1) / count);
-      bendStrip(strip, top, bottom, height);
-      top = bottom;
-    });
-    frame = requestAnimationFrame(draw);
+  // An early click, blocked SVG capture or unavailable WebGL still gets a
+  // compositor-only animation of the live window, without any DOM copies.
+  function fallback() {
+    if (finishGenie !== finish || animation) return;
+    clearTimeout(timer);
+    const dx = dock.left + dock.width / 2 - source.left - source.width / 2;
+    const dy = dock.top + dock.height / 2 - source.top - source.height / 2;
+    if (!win.animate) return finish();
+    win.classList.remove('minimized');
+    animation = win.animate([
+      { transform: 'none', opacity: 1 },
+      { transform: `translate(${dx}px,${dy}px) scale(0.05)`, opacity: 0 },
+    ], { duration, easing: 'ease-in-out', direction: minimize ? 'normal' : 'reverse' });
+    animation.onfinish = finish;
   }
-  draw(start);
+
+  if (!gpu) return fallback();
+  timer = setTimeout(fallback, 100);
+  try {
+    const image = genie.snapshot(win, source);
+    image.onerror = fallback;
+    image.onload = () => {
+      if (finishGenie !== finish || animation) return;
+      clearTimeout(timer);
+      try {
+        gpu.prepare(image, source, dock, desktop);
+      } catch {
+        gpu.release();
+        return fallback();
+      }
+      byId('mac').append(gpu.canvas);
+      win.classList.add('minimized');
+      const start = performance.now();
+      function draw(now) {
+        const progress = Math.max(0, (now - start) / duration);
+        if (progress >= 1) return finish();
+        gpu.draw(minimize ? progress : 1 - progress);
+        frame = requestAnimationFrame(draw);
+      }
+      draw(start);
+    };
+  } catch {
+    fallback();
+  }
 }
 
 function resetDesktop() {
