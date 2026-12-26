@@ -291,6 +291,12 @@ body {
   border-radius: 4px;
 }
 
+#mac .grid:not(.list) [data-note] {
+  justify-content: flex-start;
+  text-align: center;
+  text-wrap: balance;
+}
+
 .item:hover span,
 .item:focus-visible span {
   background: var(--selection, #3875db);
@@ -725,6 +731,29 @@ dialog form {
 .note th:first-child,
 .note caption {
   text-align: left;
+}
+
+.budget {
+  table-layout: fixed;
+}
+
+.budget th:first-child {
+  width: 18%;
+}
+
+.budget meter {
+  float: left;
+  width: calc(100% - 2em);
+  height: 1em;
+  margin-top: 0.3em;
+}
+
+.budget meter::-webkit-meter-optimum-value {
+  background: var(--selection-gradient);
+}
+
+.budget meter::-moz-meter-bar {
+  background: var(--selection-gradient);
 }
 
 @media (max-width: 740px) {
