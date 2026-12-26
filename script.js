@@ -190,6 +190,7 @@ function openFolder(key, record = true) {
   folder = key;
   if (finder.hidden) bounce(dockFinder);
   finder.hidden = false;
+  applyWindowLayout(finder);
   if (session || !preview.hidden) raise(finder);
   revealFinder();
   search.value = '';
@@ -199,6 +200,7 @@ function openFolder(key, record = true) {
 function showPaper() {
   if (paper.hidden) bounce(dock.querySelector('[href="#about"]'));
   paper.hidden = false;
+  applyWindowLayout(paper);
   raise(paper);
   if (mobile.matches) paper.scrollIntoView({ block: 'nearest' });
 }
@@ -314,6 +316,7 @@ function showPreferencesPane(name) {
 function openPreferences() {
   if (preferences.hidden) bounce(preferencesIcon);
   preferences.hidden = false;
+  applyWindowLayout(preferences);
   preferencesIcon.setAttribute('data-running', '');
   raise(preferences);
   showPreferencesPane();
@@ -505,6 +508,7 @@ function openPreview(event) {
   if (dialog.open) dialog.close();
   if (preview.hidden) bounce(previewIcon);
   preview.hidden = false;
+  applyWindowLayout(preview);
   previewIcon.setAttribute('data-running', '');
   raise(preview);
   // Defer screenshot requests until the first launch.
@@ -536,10 +540,95 @@ preview.addEventListener('keydown', event => {
   }
 });
 
+const desktopWindows = [finder, paper, shell, preview, preferences];
+const layoutKey = 'portfolio-window-layout';
+const desktop = byId('mac');
+const windowLayout = {};
+let saveLayoutTimer;
+let appliedPreviewSize = '';
+
+try {
+  const saved = JSON.parse(localStorage.getItem(layoutKey));
+  for (const win of desktopWindows) {
+    const entry = saved?.[win.id];
+    if (!entry || typeof entry !== 'object') continue;
+    const geometry = {};
+    if (Number.isFinite(entry.left) && Number.isFinite(entry.top)) {
+      geometry.left = entry.left;
+      geometry.top = entry.top;
+    }
+    if (win === preview && Number.isFinite(entry.width) && Number.isFinite(entry.height) &&
+        entry.width > 0 && entry.height > 0) {
+      geometry.width = entry.width;
+      geometry.height = entry.height;
+    }
+    windowLayout[win.id] = geometry;
+  }
+} catch {}
+
+function saveWindowLayout() {
+  clearTimeout(saveLayoutTimer);
+  saveLayoutTimer = undefined;
+  try {
+    localStorage.setItem(layoutKey, JSON.stringify(windowLayout));
+  } catch {}
+}
+
+function positionWindow(win, left, top) {
+  const rightLimit = Math.max(0, desktop.clientWidth - win.offsetWidth);
+  const bottomLimit = Math.max(30, dock.offsetTop - win.offsetHeight - 6);
+  win.style.left = Math.max(0, Math.min(rightLimit, left)) + 'px';
+  win.style.top = Math.max(30, Math.min(bottomLimit, top)) + 'px';
+}
+
+function previewSize() {
+  return preview.style.width + '/' + preview.style.height;
+}
+
+function applyWindowLayout(win) {
+  const normal = !mobile.matches && !win.classList.contains('large');
+  const geometry = normal ? windowLayout[win.id] : undefined;
+  if (win === preview) {
+    win.style.width = geometry?.width ? geometry.width + 'px' : '';
+    win.style.height = geometry?.height ? geometry.height + 'px' : '';
+    appliedPreviewSize = previewSize();
+  }
+  win.style.left = win.style.top = '';
+  if (geometry && !win.hidden) {
+    positionWindow(win, geometry.left ?? win.offsetLeft, geometry.top ?? win.offsetTop);
+  }
+}
+
+function applyDesktopLayout() {
+  for (const win of desktopWindows) applyWindowLayout(win);
+}
+
+// The native resize handle changes inline dimensions. Record those changes
+// separately from CSS constraints and dimensions applied by layout restoration.
+new MutationObserver(() => {
+  const size = previewSize();
+  if (size === appliedPreviewSize || preview.hidden || mobile.matches ||
+      preview.classList.contains('large')) return;
+  const width = parseFloat(preview.style.width) || preview.offsetWidth;
+  const height = parseFloat(preview.style.height) || preview.offsetHeight;
+  const geometry = windowLayout[preview.id] ??= {};
+  Object.assign(geometry, { width, height });
+  appliedPreviewSize = size;
+  clearTimeout(saveLayoutTimer);
+  saveLayoutTimer = setTimeout(() => {
+    saveWindowLayout();
+    applyWindowLayout(preview);
+  }, 150);
+}).observe(preview, { attributes: true, attributeFilter: ['style'] });
+
+window.addEventListener('pagehide', () => {
+  if (saveLayoutTimer !== undefined) saveWindowLayout();
+});
+
 function resetPreview() {
   resetPosition(preview);
-  preview.style.width = preview.style.height = '';
   preview.classList.remove('large');
+  applyWindowLayout(preview);
 }
 
 function raise(win) {
@@ -574,6 +663,7 @@ async function openTerminal(event) {
   session = current;
   bounce(terminalIcon);
   shell.hidden = false;
+  applyWindowLayout(shell);
   terminalIcon.setAttribute('data-running', '');
   byId('shell-status').textContent = 'Starting Linux…';
   if (mobile.matches) window.scrollTo(0, 0);
@@ -691,6 +781,8 @@ function animateWindow(win, minimize, slow) {
 }
 
 function resetDesktop() {
+  for (const win of desktopWindows) delete windowLayout[win.id];
+  saveWindowLayout();
   revealFinder();
   resetPreview();
   resetPosition(preferences);
@@ -731,6 +823,7 @@ const actions = {
   zoomPreview: () => {
     resetPosition(preview);
     preview.classList.toggle('large');
+    applyWindowLayout(preview);
     raise(preview);
   },
   terminal: openTerminal,
@@ -740,6 +833,7 @@ const actions = {
     resetPosition(shell);
     raise(shell);
     shell.classList.toggle('large');
+    applyWindowLayout(shell);
     session?.focus?.();
   },
   icons: () => setView(false),
@@ -757,6 +851,7 @@ const actions = {
   zoom: () => {
     resetPosition(finder);
     finder.classList.toggle('large');
+    applyWindowLayout(finder);
     raise(finder);
   },
   toolbar: () => finder.classList.toggle('compact'),
@@ -842,7 +937,7 @@ byId('forward').onclick = () => {
 };
 search.oninput = updateGrid;
 
-for (const win of [finder, paper, shell, preview, preferences]) {
+for (const win of desktopWindows) {
   const handle = win.querySelector('.title,.bar');
   win.addEventListener('pointerdown', (e) => {
     if (mobile.matches) return;
@@ -854,29 +949,28 @@ for (const win of [finder, paper, shell, preview, preferences]) {
       win.classList.contains('large')
     )
       return;
-    const x = e.clientX - win.offsetLeft,
-      y = e.clientY - win.offsetTop;
+    const x = e.clientX - win.offsetLeft;
+    const y = e.clientY - win.offsetTop;
+    let moved = false;
     handle.setPointerCapture(e.pointerId);
     handle.onpointermove = (move) => {
-      win.style.left = Math.max(0, Math.min(innerWidth - win.offsetWidth, move.clientX - x)) + 'px';
-      win.style.top =
-        Math.max(30, Math.min(byId('mac').clientHeight - win.offsetHeight - 76, move.clientY - y)) +
-        'px';
+      if (mobile.matches || move.pointerId !== e.pointerId) return;
+      moved = true;
+      positionWindow(win, move.clientX - x, move.clientY - y);
     };
     handle.onlostpointercapture = () => {
       handle.onpointermove = null;
+      if (!moved || mobile.matches || win.classList.contains('large')) return;
+      const geometry = windowLayout[win.id] ??= {};
+      Object.assign(geometry, { left: win.offsetLeft, top: win.offsetTop });
+      saveWindowLayout();
     };
   });
 }
-mobile.addEventListener('change', resetDesktop);
 reduceMotion.addEventListener('change', () => finishGenie?.());
 window.addEventListener('resize', () => {
   finishGenie?.();
-  resetPosition(preferences);
-  resetPosition(preview);
-  resetPosition(shell);
-  resetPosition(finder);
-  resetPosition(paper);
+  applyDesktopLayout();
 });
 function clock() {
   byId('clock').textContent = new Date().toLocaleString('en-US', {
@@ -890,3 +984,4 @@ setInterval(clock, 30000);
 setView(false);
 openFolder(location.hash.slice(1) === 'about' ? 'projects' : location.hash.slice(1));
 if (location.hash === '#about') showPaper();
+applyDesktopLayout();
