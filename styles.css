@@ -695,6 +695,19 @@ dialog form {
   text-decoration: underline;
 }
 
+.note pre {
+  padding: 1em;
+  background: #111b28;
+  color: #edf6ff;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note a.aqua {
+  text-decoration: none;
+}
+
 .note table {
   font-variant-numeric: tabular-nums;
   border-collapse: collapse;

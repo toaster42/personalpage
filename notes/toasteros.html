@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How ToasterOS boots in a browser | Mike Troester</title>
+  <meta name="description" content="Follow a Finder project into a Linux shell running in your browser. See how v86, WebAssembly and a 9P share fit inside a 5.5 MB Terminal directory.">
+  <meta property="og:title" content="How ToasterOS boots in a browser">
+  <meta property="og:description" content="From a click in the Dock to a BusyBox prompt, with a size breakdown of the guest, emulator and terminal.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://toaster42.github.io/personalpage/notes/toasteros.html">
+  <meta property="og:image" content="https://toaster42.github.io/personalpage/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://toaster42.github.io/personalpage/notes/toasteros.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script>
+    try {
+      const settings = JSON.parse(localStorage.getItem('portfolio-preferences'));
+      const theme = settings?.theme ?? localStorage.getItem('portfolio-theme');
+      if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (settings?.accent === 'graphite') document.documentElement.dataset.accent = 'graphite';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=toaster-note-1">
+</head>
+<body>
+  <main class="note">
+    <a href="../index.html#write-ups">&larr; All write-ups</a>
+    <article>
+      <header>
+        <p>ToasterOS &middot; Mike Troester &middot; <time datetime="2026-12-26">26 Dec 2026</time></p>
+        <h1>How ToasterOS boots in a browser</h1>
+        <p>When I update a project description on the site, the same text appears in Finder and in a README inside Linux. I can do that without rebuilding the kernel or even touching the Linux image. The trick is in what happens between two prompts.</p>
+        <a class="aqua" href="../index.html?terminal=1#write-ups" target="_blank" rel="noopener">Open Terminal in a new tab ↗</a>
+      </header>
+
+      <h2>Find this project inside Linux</h2>
+      <p>At the <code>toaster@panther</code> prompt, try these commands one at a time.</p>
+      <pre><code>uname -sr
+projects
+cat projects/ToasterOS/README.txt</code></pre>
+      <p>The first prints <code>Linux 6.12.123</code>. The second lists the project directories in your home folder. The third opens the file for ToasterOS itself. You can even find the link back to this article in there.</p>
+      <p>For a look at the handoff, run <code>cat /mnt/welcome</code>. You’ll see the commands that put those files in place, followed by the shell functions that make <code>projects</code> and <code>neofetch</code> work.</p>
+
+      <h2>The first prompt belongs to the machine</h2>
+      <p>Clicking Terminal loads <a href="https://github.com/toaster42/personalpage/blob/b554133/terminal/start.js">xterm.js and the browser-side controls</a>. xterm.js draws the terminal and handles keystrokes. A dedicated web worker runs v86, a PC emulator that uses WebAssembly. I give the emulated PC 64 MiB of RAM, two firmware images and a compressed Linux kernel.</p>
+      <p>I used Buildroot to assemble a 32-bit x86 system with statically linked programs. BusyBox 1.37.0 supplies the shell and utilities like <code>cat</code> and <code>ls</code> in one executable. Buildroot packs the initial filesystem, or <em>initramfs</em>, into the kernel image. That lets the guest reach a shell without downloading a separate disk image.</p>
+      <p>Linux runs <a href="https://github.com/toaster42/ToasterOS/blob/v1.0.0/rootfs/init">a short init script</a>. It creates the home directory, mounts a shared filesystem at <code>/mnt</code> and starts a shell on <code>ttyS0</code>, the first serial port. The worker listens for the shell to print <code>ToasterOS# </code>. That’s the first prompt, and the worker keeps it to itself.</p>
+
+      <h2>The second prompt belongs to the portfolio</h2>
+      <p>The browser already has the project descriptions for Finder. The <a href="https://github.com/toaster42/personalpage/blob/b554133/terminal/linux.js">worker</a> turns each record into text and writes it to a numbered file in v86’s in-memory 9P share. Linux sees the same files under <code>/mnt</code>. This gives me a way to send paragraphs, punctuation and URLs into the guest as file contents.</p>
+      <p>The worker writes one more file, <code>welcome</code>, then sends a single line over the serial port.</p>
+      <pre><code>. /mnt/welcome</code></pre>
+      <p>The leading dot tells the current shell to run the file itself. That detail matters. The script copies each README into its project directory, sets the terminal dimensions and loads <a href="https://github.com/toaster42/personalpage/blob/b554133/terminal/profile.sh">my shell profile</a>. Its functions and prompt stay in the shell you’re about to use. Running the script in a child shell would lose those definitions when the child exited.</p>
+      <p>When the worker sees <code>TOASTER_READY</code>, it starts forwarding output to the screen and accepting input. Now you see <code>toaster@panther</code>. Minimize Terminal and the worker keeps running. Type <code>exit</code> or close the window and the browser discards the session, including any files you created.</p>
+
+      <h2>Where the 5.5 MB goes</h2>
+      <p>I gave the entire Terminal directory a 10 MB budget. The emulator alone takes up almost as much space as Linux and its filesystem combined.</p>
+      <table>
+        <caption>ToasterOS v1.0.0 &middot; ten startup files before HTTP compression</caption>
+        <thead><tr><th scope="col">Component</th><th scope="col">Bytes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Linux and initramfs</th><td>2,425,344</td></tr>
+          <tr><th scope="row">v86 JavaScript and WebAssembly</th><td>2,341,215</td></tr>
+          <tr><th scope="row">xterm.js, styles and fit addon</th><td>497,296</td></tr>
+          <tr><th scope="row">System and video firmware</th><td>167,424</td></tr>
+          <tr><th scope="row">Loader, worker and profile</th><td>7,929</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td><strong>5,439,208</strong></td></tr></tfoot>
+      </table>
+      <p>I counted the bytes in <a href="https://github.com/toaster42/personalpage/tree/b554133/terminal">the committed files</a>. With the README, licenses and checksums, the directory comes to 5,507,723 bytes. Compression and caching affect the actual transfer. The desktop loads the runtime only when you open Terminal.</p>
+
+      <h2>Why I built a new guest</h2>
+      <p>The first version used a 5,166,352-byte demo image. I wanted to give anyone who downloaded it the materials to rebuild it. The backup configuration pointed to a missing filesystem overlay, the directory of custom files added during the build. I recovered some installed files, but their presence in the finished image couldn’t tell me exactly how the original builder put them there. I kept a <a href="https://github.com/toaster42/ToasterOS/tree/main/docs/legacy">record of the recovery</a> and retired the image.</p>
+      <p>For <a href="https://github.com/toaster42/ToasterOS">ToasterOS</a>, I wrote the init script and kept the build inputs alongside the project. The <a href="https://github.com/toaster42/ToasterOS/releases/tag/v1.0.0">v1.0.0 release</a> includes a <a href="https://github.com/toaster42/ToasterOS/releases/download/v1.0.0/ToasterOS-source.tar">source bundle (171 MB)</a> with upstream sources, patches, resolved configurations and license materials. You can check the downloaded assets against <a href="https://github.com/toaster42/ToasterOS/releases/download/v1.0.0/SHA256SUMS">SHA256SUMS</a>. My local development image and the published Linux image were exactly the same size, but their hashes differed. That’s why the portfolio checks all three binaries before the boot test.</p>
+
+      <h2>Build it and test the handoff</h2>
+      <p>Start with the <a href="https://github.com/toaster42/ToasterOS/tree/82da6c6b1d8d36e25c8aad3b8d095f3d3ce9edaf#build-on-linux">Ubuntu 24.04 prerequisites</a> and Node 24 on x86-64. Use a case-sensitive filesystem and a path without spaces. I’ve pinned the commands to the revision that fixes where the v1.0.0 packaging script looks for the SeaBIOS archive.</p>
+      <pre><code>git clone https://github.com/toaster42/ToasterOS.git
+cd ToasterOS
+git checkout 82da6c6b1d8d36e25c8aad3b8d095f3d3ce9edaf
+npm ci --ignore-scripts
+WORK="$(mktemp -d)" make release
+(cd dist &amp;&amp; sha256sum -c SHA256SUMS)</code></pre>
+      <p>The build downloads its inputs, boots the guest in v86, checks a shell pipeline and reads a test file through 9P before packaging the results. The last command checks the files against your build’s own manifest. Host tools can change the output bytes.</p>
+      <p>To test the second prompt, run <code>node scripts/check_terminal.cjs</code> from a checkout of the <a href="https://github.com/toaster42/personalpage/blob/b554133/scripts/check_terminal.cjs">portfolio</a>. That test boots the shipped image, passes in a sample project and reads its README back through the shell. It’s the same round trip you made at the start of this article.</p>
+    </article>
+    <a href="../index.html#projects">&larr; Back to projects</a>
+  </main>
+</body>
+</html>

@@ -42,7 +42,7 @@
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./styles.css?v=prefs-1" />
     <script src="./genie.js?v=prefs-1" defer></script>
-    <script src="./script.js?v=layout-1" defer></script>
+    <script src="./script.js?v=toaster-note-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
@@ -413,7 +413,11 @@
               <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-dory" /></svg>
               <span>Dorky</span>
             </button>
-            <a class="item" id="write-ups" href="./notes/dorky.html" hidden>
+            <a class="item" data-note id="write-ups" href="./notes/toasteros.html" hidden>
+              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-note" /></svg>
+              <span>How ToasterOS boots in a browser</span>
+            </a>
+            <a class="item" data-note href="./notes/dorky.html" hidden>
               <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-note" /></svg>
               <span>Dory 2.0 on a Pixel Fold</span>
             </a>
@@ -443,6 +447,7 @@
         <div id="console" class="shell-screen"></div>
         <div class="status">
           <span id="shell-status" role="status"></span> ·
+          <a href="./notes/toasteros.html" target="_blank" rel="noopener" aria-label="ToasterOS write-up (opens in a new tab)">Write-up</a> ·
           <a href="https://github.com/toaster42/ToasterOS/releases/download/v1.0.0/ToasterOS-source.tar"
              title="Source code, build configurations and licenses (171 MB)">Source (171 MB)</a>
         </div>
@@ -586,6 +591,7 @@
       </dialog>
       <noscript>
         Enable JavaScript for project details.
+        <a href="./notes/toasteros.html">Read how ToasterOS boots in a browser</a>
         <a href="./notes/dorky.html">Read the Dorky write-up</a>
       </noscript>
     </div>
