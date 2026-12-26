@@ -95,6 +95,7 @@ const PROJECTS = {
     ],
     tags: ['Linux', 'Buildroot', 'BusyBox', 'WebAssembly', 'v86'],
     links: [
+      { label: 'How ToasterOS boots in a browser', href: './notes/toasteros.html' },
       { label: 'View on GitHub ↗', href: 'https://github.com/toaster42/ToasterOS' },
       { label: 'Downloads and sources ↗', href: 'https://github.com/toaster42/ToasterOS/releases/tag/v1.0.0' },
     ],
@@ -140,7 +141,7 @@ const grid = byId('projects');
 const search = byId('search');
 const dialog = document.querySelector('dialog');
 const folders = [...document.querySelectorAll('.side a')];
-const items = [...grid.querySelectorAll('[data-project]')];
+const items = [...grid.querySelectorAll('[data-project], [data-note]')];
 const mobile = matchMedia('(max-width: 740px)');
 let folder = 'projects';
 let trail = [];
@@ -148,17 +149,16 @@ let cursor = -1;
 
 function updateGrid() {
   const query = search.value.trim().toLowerCase();
-  const notes = folder === 'write-ups' && !query;
-  byId('write-ups').hidden = !notes;
-  let count = notes ? 1 : 0;
+  let count = 0;
   for (const item of items) {
     const project = PROJECTS[item.dataset.project];
     const text = project
       ? [project.title, project.subtitle, project.category, ...project.tags].join(' ')
       : item.textContent;
-    item.hidden = query
-      ? !text.toLowerCase().includes(query)
-      : folder !== 'projects' && item.dataset.group !== folder;
+    const inFolder = project
+      ? folder === 'projects' || item.dataset.group === folder
+      : folder === 'write-ups';
+    item.hidden = query ? !text.toLowerCase().includes(query) : !inFolder;
     if (!item.hidden) count++;
   }
   // Platform shortcuts share the first matching folder's title and selection.
@@ -651,7 +651,7 @@ function quitShell() {
   terminalIcon.focus({ preventScroll: true });
 }
 
-async function openTerminal(event) {
+async function openTerminal(event = {}) {
   finishGenie?.();
   raise(shell);
   if (session) {
@@ -985,3 +985,11 @@ setView(false);
 openFolder(location.hash.slice(1) === 'about' ? 'projects' : location.hash.slice(1));
 if (location.hash === '#about') showPaper();
 applyDesktopLayout();
+
+// Consume the article's launch request once so reloading returns to the desktop.
+const launchURL = new URL(location.href);
+if (launchURL.searchParams.get('terminal') === '1') {
+  launchURL.searchParams.delete('terminal');
+  history.replaceState(history.state, '', launchURL);
+  openTerminal();
+}
