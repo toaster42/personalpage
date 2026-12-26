@@ -247,7 +247,7 @@ body {
 }
 
 #mac .side [aria-current] {
-  background: linear-gradient(#77aaf2, #2265ca);
+  background: var(--selection-gradient, linear-gradient(#77aaf2, #2265ca));
   color: white;
   text-shadow: 0 1px #224e88;
   font-weight: bold;
@@ -293,7 +293,7 @@ body {
 
 .item:hover span,
 .item:focus-visible span {
-  background: #3875db;
+  background: var(--selection, #3875db);
   color: white;
 }
 
@@ -510,7 +510,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid #0955be;
+  outline: 3px solid var(--focus-ring, #0955be);
   outline-offset: -3px;
 }
 
@@ -1033,7 +1033,7 @@ noscript {
 }
 #filmstrip [aria-current] {
   background: #c2e0ff;
-  border-color: #3076ce;
+  border-color: var(--selection, #3076ce);
 }
 #filmstrip img {
   display: block;
@@ -1070,5 +1070,204 @@ noscript {
   }
   .preview .title {
     padding: 0 36px;
+  }
+}
+
+:root {
+  --selection: #3875db;
+  --selection-gradient: linear-gradient(#77aaf2, #2265ca);
+  --focus-ring: #0955be;
+}
+[data-accent='graphite'] {
+  --selection: #465260;
+  --selection-gradient: linear-gradient(#687584, #39434e);
+  --focus-ring: #515c6b;
+}
+[data-accent='graphite'] .aqua {
+  background: linear-gradient(#f6f7f9, #ccd0d7 49%, #b4bac4 51%, #e8ebf0);
+  border-color: #687584;
+  color: #19212d;
+}
+[data-wallpaper='solid'] #mac {
+  background: var(--wall-color);
+}
+[data-wallpaper='solid'] .wall {
+  visibility: hidden;
+}
+[data-wallpaper='dusk'] .wall {
+  filter: hue-rotate(57deg) saturate(.82) brightness(.78);
+}
+.apple-menu summary {
+  display: grid;
+  place-items: center;
+  min-width: 25px;
+  min-height: 25px;
+}
+.apple-menu > div {
+  left: 10px;
+}
+
+.preferences {
+  top: 10%;
+  left: max(calc(50% - 310px), 5%);
+  width: min(620px, 90%);
+  height: auto;
+}
+.preferences-toolbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 12px 10px;
+}
+#mac .prefs-button {
+  padding: 5px 12px;
+  border: 1px solid #777;
+  border-radius: 5px;
+  background: linear-gradient(#fff, #ccc 52%, #b9b9b9 54%, #eee);
+  box-shadow: 0 1px 0 #fff8;
+}
+.preferences-content {
+  min-height: 240px;
+  margin: 0 8px;
+  padding: 16px;
+  color: #242932;
+  background: #f7f8fb;
+  border: 1px solid #777;
+}
+[data-theme='dark'] .preferences-content {
+  background: #282e38;
+  color: #f1f4f9;
+  color-scheme: dark;
+}
+#preferences-home {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px 0;
+}
+#mac #preferences-home button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  padding: 8px 2px;
+  border-radius: 6px;
+}
+#mac #preferences-home button:hover {
+  background: #8498b335;
+}
+.prefs-icon {
+  width: 44px;
+  height: 38px;
+  border: 1px solid #536375;
+  border-radius: 9px;
+  box-shadow: inset 0 1px 2px #fffc, 0 2px 4px #0004;
+}
+.desktop-icon {
+  background: linear-gradient(145deg, #0c5798 30%, #5dd0ff 52%, #214c9a 54%);
+}
+.dock-icon {
+  background: radial-gradient(circle at 24% 70%, #2c8ccc 6px, transparent 7px),
+    radial-gradient(circle at 50% 66%, #eaa023 7px, transparent 8px),
+    radial-gradient(circle at 78% 72%, #63b33b 6px, transparent 7px),
+    linear-gradient(#e9eff7 65%, #a9bbd1 67%);
+}
+.appearance-icon {
+  background: radial-gradient(circle at 36% 40%, #4ab8ff 8px, transparent 9px),
+    radial-gradient(circle at 65% 65%, #526173 8px, transparent 9px), #f1f5fb;
+}
+.access-icon {
+  background: radial-gradient(circle at 50% 31%, white 3px, transparent 4px),
+    linear-gradient(90deg, transparent 45%, white 45% 55%, transparent 55%) center 67% / 100% 35% no-repeat,
+    linear-gradient(white, white) center 51% / 49% 3px no-repeat, #285c9c;
+}
+.preferences fieldset {
+  display: grid;
+  gap: 12px;
+  border: 1px solid #8893a3;
+  border-radius: 6px;
+  padding: 14px;
+  min-width: 0;
+}
+.preferences legend {
+  font-weight: bold;
+}
+.preferences label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.preferences .prefs-checkbox {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+}
+.preferences :is(select, input) {
+  font: inherit;
+  accent-color: var(--selection);
+}
+.preferences select {
+  margin-left: auto;
+}
+#mac .prefs-dock-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 22%;
+  border: 1px solid #34475c;
+  color: #34475c;
+  background: linear-gradient(#f7fbff, #b7c6d9 52%, #879cb6 53%, #dce7f3);
+  font: bold clamp(25px, 4vw, 57px)/1 system-ui, sans-serif;
+  text-shadow: 0 1px #fff9;
+}
+[data-motion-reduced] .dock *,
+[data-motion-reduced] .dock::before,
+[data-motion-reduced] .dock :is(button, a)::before {
+  transition: none;
+}
+@media (min-width: 741px) {
+  [data-dock-size='small'] #mac .dock .ico {
+    width: clamp(34px, 4vw, 65px);
+    height: clamp(34px, 4vw, 65px);
+  }
+  [data-dock-size='large'] #mac .dock .ico {
+    width: clamp(44px, 6vw, 96px);
+    height: clamp(44px, 6vw, 96px);
+  }
+}
+@media (min-width: 741px) and (hover: hover) and (pointer: fine) {
+  .dock[data-auto-hide] {
+    translate: 0 calc(100% - 11px);
+    transition: translate 170ms ease-out;
+  }
+  .dock[data-auto-hide]:is(:hover, :focus-within) {
+    translate: 0;
+  }
+  [data-motion-reduced] .dock[data-auto-hide] {
+    transition: none;
+  }
+}
+@media (max-width: 740px) {
+  .preferences {
+    top: auto;
+    left: auto;
+    width: 100%;
+  }
+  .preferences .lights {
+    display: block;
+    top: 3px;
+  }
+  #mac .preferences .lights button {
+    width: 24px;
+    height: 24px;
+  }
+  #preferences-home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #mac .dock .ico {
+    width: min(8vw, 52px);
+    height: min(8vw, 52px);
+  }
+  #mac .prefs-dock-icon {
+    font-size: min(6vw, 42px);
   }
 }
