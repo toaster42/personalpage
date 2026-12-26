@@ -10,6 +10,7 @@ A lightweight, zero-build static portfolio site designed for **GitHub Pages**, h
 
 ## Panther desktop
 
+- Move the pointer along the desktop Dock to magnify nearby icons. Tab through the Dock to see each label without magnification. Reduced motion keeps the labels and skips magnification and launch bounces.
 - Launch Preview from the Dock or select View screenshots in Light Patterns or ToasterOS. The four PNGs load on first use. Use the arrow keys to browse, + and - to zoom, 1 for actual size, 0 to fit, and Escape to close. Drag the lower-right corner to resize on desktop.
 
 - Browse eight projects in Finder, filter by folder, search by name or technology, and open project details with a click or Enter.
