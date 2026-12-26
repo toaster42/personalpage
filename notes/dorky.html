@@ -3,40 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dory 2.0 on a Pixel Fold | Mike Troester</title>
-  <meta name="description" content="A Vulkan loop sweep on the Pixel Fold and a two-loop quantization comparison on the Radeon 680M.">
-  <meta property="og:title" content="Dory 2.0 on a Pixel Fold: what changed on the second run?">
-  <meta property="og:description" content="Measuring repeat runs on Android and testing whether smaller weights deliver answers faster on a Radeon 680M.">
+  <title>Dory 2.0 under a deadline | Mike Troester</title>
+  <meta name="description" content="Dory 2.0 4B on a Radeon 680M and Pixel Fold. How loop depth, token budgets and conversation history affect completed answers.">
+  <meta property="og:title" content="Dory 2.0 under a deadline">
+  <meta property="og:description" content="Dory 2.0 4B on a Radeon 680M and Pixel Fold. How loop depth, token budgets and conversation history affect completed answers.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://toaster42.github.io/personalpage/notes/dorky.html">
   <meta property="og:image" content="https://toaster42.github.io/personalpage/assets/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://toaster42.github.io/personalpage/notes/dorky.html">
-  <meta name="theme-color" content="#0b0f17">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <script>
     try {
-      if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      const settings = JSON.parse(localStorage.getItem('portfolio-preferences'));
+      const theme = settings?.theme ?? localStorage.getItem('portfolio-theme');
+      if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (settings?.accent === 'graphite') document.documentElement.dataset.accent = 'graphite';
     } catch {}
   </script>
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=research-1">
 </head>
 <body>
   <main class="note">
     <a href="../index.html#write-ups">&larr; All write-ups</a>
     <article>
       <header>
-        <p class="section-kicker">Dorky &middot; Mike Troester &middot; <time datetime="2026-12-24">24 Dec 2026</time></p>
-        <h1 class="section-title">Dory 2.0 on a Pixel Fold: what changed on the second run?</h1>
-        <p>My first run generated 6.4 tokens per second. Four runs later, the same model, prompt and loop count produced 4.0. That repeat changed how I read the whole benchmark.</p>
+        <p>Dorky &middot; Mike Troester &middot; Updated <time datetime="2026-12-26">26 Dec 2026</time></p>
+        <h1>Dory 2.0 under a deadline</h1>
+        <p>One logic problem gave me two very different impressions of Dory. With 375 tokens to spend, the model solved it on every attempt at all four loop settings. With 30 seconds to spend, it finished every attempt at one loop and none at three or four.</p>
       </header>
 
-      <h2>Getting the desktop port onto Android</h2>
-      <p>Dory 2.0 4B can repeat a block of layers before it emits a token. Each extra loop gives the model another pass over its internal state, so loop count is a useful way to vary the work per token.</p>
-      <p>On the Radeon 680M, I adapted the Vulkan backend for Dory's rectangular Gated DeltaNet state and fused operations in the state update. Some loop-specific values depend only on the weights and the loop index. I moved those calculations to model load so the GPU could reuse the results on every token.</p>
-      <p>I built the same backend for Android ARM64 and transferred the executable and <code>Q4_K_M</code> model over adb. The Pixel Fold's Mali-G710 MC7 ran all four loop settings without a shader or memory error.</p>
+      <h2>How many answers arrived in time?</h2>
+      <p>Dory 2.0 4B can revisit a block of layers before emitting each token. More loops give it more computation per token. They also leave less time to finish a reply. I tested how that trade-off plays out on a Ryzen 7 7735HS desktop with a Radeon 680M integrated GPU.</p>
+      <p>I ran 12 prompts three times per setting, rotating the loop count. Each request had either 30 seconds of generation time after prompt processing or 375 generated tokens, including reasoning. The bars show how many of 36 requests finished with a correct answer under each limit.</p>
+      <table class="budget">
+        <caption>Correct completions per 36 desktop requests</caption>
+        <thead><tr><th scope="col">Loops</th><th scope="col">30 seconds</th><th scope="col">375 tokens</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td><meter aria-hidden="true" max="36" value="20"></meter>20</td><td><meter aria-hidden="true" max="36" value="18"></meter>18</td></tr>
+          <tr><th scope="row">2</th><td><meter aria-hidden="true" max="36" value="13"></meter>13</td><td><meter aria-hidden="true" max="36" value="15"></meter>15</td></tr>
+          <tr><th scope="row">3</th><td><meter aria-hidden="true" max="36" value="6"></meter>6</td><td><meter aria-hidden="true" max="36" value="12"></meter>12</td></tr>
+          <tr><th scope="row">4</th><td><meter aria-hidden="true" max="36" value="4"></meter>4</td><td><meter aria-hidden="true" max="36" value="15"></meter>15</td></tr>
+        </tbody>
+      </table>
+      <p>All 103 completed answers passed the graders. The other 185 requests ran out of time or tokens. One loop finished the most correct answers under the time limit, with 20 of 36. The same prompts recur throughout the test, another inference job reportedly shared the machine, and temperatures varied. I’d try one loop for a tight deadline and keep plain two-loop decoding as the reference for comparisons.</p>
 
-      <h2>One extra run exposed a confounder</h2>
+      <h2>Where the desktop speedup came from</h2>
+      <p>The original CPU runner generated 3.8 tokens per second at two loops. The first Vulkan version reached 14.4. Supporting Dory’s rectangular Gated DeltaNet state cut the number of graph splits from 70 to two, letting the GPU run more of the work together.</p>
+      <p>I also changed power settings, moved repeated work to model load time, changed the weight format and packed six projections together. Over five profiled tokens, the projection count fell from 1,020 to 170. The final desktop build reached <strong>20.4 tokens per second</strong> at two loops. The <strong>5.37×</strong> gain spans all those changes. The last measurement survives as a notebook summary without a per-run CSV.</p>
+
+      <h2>What changed on the Pixel Fold?</h2>
+      <p>For the phone I used the Android ARM64 Vulkan runner and <code>Q4_K_M</code> weights on the Pixel Fold’s Mali-G710 MC7. The CPU run never finished, leaving the mobile CPU comparison open. The desktop build with fused projections and uniform four-bit weights still needs its own phone test.</p>
       <p>For LN-0010, I used the same 19-token prompt asking for an explanation of a CPU, generated 192 tokens at temperature zero and left the context window at 8,192 tokens. I ran each setting once in order, without a cooldown.</p>
       <table>
         <caption>Pixel Fold, Vulkan &middot; tokens per second in run order</caption>
@@ -70,9 +87,16 @@
         </tbody>
       </table>
       <p>The smaller file generated tokens <strong>12.8% faster</strong>, but average output length grew by 25.5%. Both models hit the 1,024-token limit on a coding prompt. The four-bit variant also ran out of room on a formatting task. Those unfinished answers explain the difference in pass counts.</p>
-      <p>For an interactive app, I would time how long it takes to get a complete, usable answer. These separate speed and quality runs leave that question open. The next test should record elapsed time and completion status together for each prompt, then repeat on the phone.</p>
+
+      <h2>When the next turn changes the answer</h2>
+      <p>I tried speeding up generation by letting the decoder propose seven tokens at a time from patterns it had seen before. The model checks the guesses. With greedy decoding, which always chooses the highest-scoring token, I expected the result to match plain generation exactly.</p>
+      <p>It did on all 20 independent prompts. Then I tested what happened after earlier requests. On each follow-up I supplied both modes with the same prompt and the same previous assistant response. <strong>Two of six recovery checks failed.</strong> The outputs diverged on a code request after a reset and again when I edited the beginning of a prompt.</p>
+      <p>A separate diagnostic showed that small numerical differences could change which token won a close contest. The diagnostic itself sometimes chose a different token from the server, so the cause of the server mismatches remains open. My next control is to run the same conversation twice with plain decoding, once replaying it from scratch and once reusing cached state. Then I can repeat the comparison with drafting enabled.</p>
+
+      <h2>Research notes</h2>
+      <p>This update draws on the Dorky notebook through SPEC-008, summarized in LN-0020 and LN-0021. Eight older records and artifacts matched their saved checksums after normalizing line endings. The figures come from the original runs.</p>
     </article>
-    <a href="../index.html#projects">&larr; Back to projects</a>
+    <a href="./flashalignrt.html">Related research &middot; FlashAlignRT and the cost of shorter answers &rarr;</a>
   </main>
 </body>
 </html>

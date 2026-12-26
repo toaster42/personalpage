@@ -102,35 +102,33 @@ const PROJECTS = {
   },
   flashalignrt: {
     title: 'FlashAlignRT',
-    subtitle: 'TFLite Graph-Patching Ablation Pipeline',
+    subtitle: 'Steering Gemma 4 E4B and checking factual accuracy',
     category: 'AI/ML Research',
     visibility: 'Private Repo · Research',
     description:
-      'Reproducible refusal-direction ablation pipeline for Gemma 4 E4B .litertlm containers via TensorFlow Lite graph patching—preserving graph signatures for mobile and LiteRT compatibility.',
+      'FlashAlignRT changes how a compiled language model responds. I tested whether it could shorten answers while preserving the facts.',
     highlights: [
-      'Orthogonalized direction extraction over a matched evaluation dataset with strict disjoint derive, val, and test splits.',
-      'Compact .fabdiff / .fapatch.gz diff format keeping the original model bundle untouched and verifiable.',
-      'Probe-based fast KL screening and single-bundle in-place dose retuning without full model rebuilds.',
-      'Bounded 2-/3-layer Pareto sweeps scored on judge metrics, first-token KL, verbosity drift, and capability checks.',
+      'Retuning two layers took a median of 0.7272 seconds across three Windows trials.',
+      'A 95,188-byte .fabdiff patch reproduced the target bundle exactly from the original model.',
+      'Detailed answers kept all 48 required facts. Two AI reviewers flagged new issues on 13 of 24 development topics.',
     ],
-    tags: ['Python', 'LiteRT', 'TFLite', 'FlatBuffers', 'Gemma 4', 'Interpretability'],
-    note: 'Research repository is currently private.',
+    tags: ['Python', 'LiteRT', 'TFLite', 'FlatBuffers', 'Gemma 4', 'Interpretability', 'Activation steering', 'Factuality'],
+    links: [{ label: 'Read the FlashAlignRT write-up', href: './notes/flashalignrt.html' }],
   },
   dorky: {
     title: 'Dorky',
-    subtitle: 'Dory 2.0 4B Vulkan Port & Eval Suite',
+    subtitle: 'Dory 2.0 4B on a Radeon 680M and Pixel Fold',
     category: 'AI/ML Research',
     visibility: 'Private Repo · Research',
     description:
-      'Runs, optimizes, and evaluates the Dory 2.0 4B looped transformer across desktop iGPU and mobile Vulkan targets—from custom kernel fusions to on-device benchmarking and quantization evaluation.',
+      'How often does a faster model finish a correct answer in time? I ported Dory to Vulkan and tested generation speed, deadlines and conversation history.',
     highlights: [
-      'Dory 2.0 4B Vulkan iGPU port with custom Gated DeltaNet and loop-conditioning fusions.',
-      'Android Pixel Fold Vulkan adb build and on-device benchmark logged as LN-0010.',
-      'Automated eval-quant.ps1 quantization evaluation suite logged as LN-0011.',
+      'Two-loop desktop generation rose from 3.8 to 20.4 tokens/s across hardware and software changes.',
+      'One loop finished 20 of 36 requests correctly within 30 seconds of decoding on a shared desktop.',
+      'On the Pixel Fold, one loop reached 6.4 tokens/s and fell to 4.0 on repeat.',
     ],
-    tags: ['Vulkan', 'Dory 2.0', 'Gated DeltaNet', 'Android', 'Pixel Fold', 'Quant Eval'],
+    tags: ['Vulkan', 'Dory 2.0', 'Gated DeltaNet', 'Android', 'Pixel Fold', 'Quantization', 'Speculative decoding'],
     links: [{ label: 'Read the Dorky write-up', href: './notes/dorky.html' }],
-    note: 'Research repository is currently private.',
   },
 };
 
@@ -151,13 +149,13 @@ function updateGrid() {
   const query = search.value.trim().toLowerCase();
   let count = 0;
   for (const item of items) {
-    const project = PROJECTS[item.dataset.project];
+    const project = PROJECTS[item.dataset.project || item.dataset.note];
     const text = project
-      ? [project.title, project.subtitle, project.category, ...project.tags].join(' ')
+      ? [item.textContent, project.title, project.subtitle, project.category, ...project.tags].join(' ')
       : item.textContent;
-    const inFolder = project
-      ? folder === 'projects' || item.dataset.group === folder
-      : folder === 'write-ups';
+    const inFolder = item.hasAttribute('data-note')
+      ? folder === 'write-ups'
+      : folder === 'projects' || item.dataset.group === folder;
     item.hidden = query ? !text.toLowerCase().includes(query) : !inFolder;
     if (!item.hidden) count++;
   }

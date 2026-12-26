@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashAlignRT and the cost of shorter answers | Mike Troester</title>
+  <meta name="description" content="A compact patch for Gemma 4 E4B, a 24-topic conciseness experiment, and the factual changes that a two-fact checklist missed.">
+  <meta property="og:title" content="FlashAlignRT and the cost of shorter answers">
+  <meta property="og:description" content="A compact patch for Gemma 4 E4B, a 24-topic conciseness experiment, and the factual changes that a two-fact checklist missed.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://toaster42.github.io/personalpage/notes/flashalignrt.html">
+  <meta property="og:image" content="https://toaster42.github.io/personalpage/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://toaster42.github.io/personalpage/notes/flashalignrt.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script>
+    try {
+      const settings = JSON.parse(localStorage.getItem('portfolio-preferences'));
+      const theme = settings?.theme ?? localStorage.getItem('portfolio-theme');
+      if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (settings?.accent === 'graphite') document.documentElement.dataset.accent = 'graphite';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=research-1">
+</head>
+<body>
+  <main class="note">
+    <a href="../index.html#write-ups">&larr; All write-ups</a>
+    <article>
+      <header>
+        <p>FlashAlignRT &middot; Mike Troester &middot; <time datetime="2026-12-26">26 Dec 2026</time></p>
+        <h1>FlashAlignRT and the cost of shorter answers</h1>
+        <p>I asked Gemma 4 E4B to answer questions about 24 topics. After I adjusted the model, the answers used a third fewer words in total. One answer accounted for 121 of the 194 words saved. That made me wonder what I’d actually improved.</p>
+      </header>
+
+      <h2>Retuning a compiled model</h2>
+      <p>FlashAlignRT started with a practical problem. I wanted to adjust a model’s behavior after it had been packaged for LiteRT. Rebuilding the roughly 3.49 GB bundle for every experiment took about 52 to 116 seconds on my desktop.</p>
+      <p>I added a steering operation to the compiled TensorFlow Lite graph. A vector represents the behavior I want to adjust, and a number controls how strongly to apply it. Once the operation is in place, FlashAlignRT can change that strength by rewriting constants while keeping the model’s inputs and outputs intact.</p>
+      <p>I also wanted to share a change without sending the entire model. Adding an operation moves data inside the file, shifting many offsets by the same amount. My <code>.fabdiff</code> format records the differences between corresponding values. Repeated shifts compress well. For one two-layer change, the patch took <strong>95,188 bytes</strong>. Applying it to the exact original model reproduced the target bundle byte for byte.</p>
+      <table>
+        <caption>Two-layer test on Windows 11, Ryzen 7 7735HS</caption>
+        <thead><tr><th scope="col">Operation</th><th scope="col">Median of 3 trials</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Retune the existing graph</th><td>0.7272 s</td></tr>
+          <tr><th scope="row">Create the patch</th><td>13.5743 s</td></tr>
+          <tr><th scope="row">Apply the patch</th><td>15.1881 s</td></tr>
+        </tbody>
+      </table>
+      <p>These desktop measurements cover editing and packaging. I still need to check how the patched model loads and runs on a phone.</p>
+
+      <h2>How much shorter was a typical answer?</h2>
+      <p>For the conciseness experiment, I used pairs of short and detailed responses to identify a direction in the model’s internal representations. I added a scaled version of that vector at layer 12. I then gave the model fresh, two-part factual questions without asking it to be brief.</p>
+      <p>At a steering strength of <strong>+15</strong>, the answers to those neutral prompts went from 582 words to 388. That’s a <strong>33.33% reduction</strong> across the whole set. Looking at the questions individually, 11 answers got shorter, eight stayed the same length and five got longer. The median change was zero.</p>
+      <p>To give each topic equal weight, I averaged the percentage saved on each question. That brought the saving down to 11.89%. Then I withheld credit for shortening an answer if either version contained a questionable claim. Both AI reviewers flagged an extra claim in the original answer on the topic that saved 121 words. With that pair earning zero credit, the average useful saving fell to <strong>8.16%</strong>.</p>
+
+      <h2>The checklist missed changes outside the question</h2>
+      <p>I also asked for detailed answers on the same topics. With a 512-token limit, the original model finished seven of 24 answers and the steered model finished 16. When I repeated the capped requests with room for 1,024 tokens, both settings finished all 24.</p>
+      <p>Both versions retained all 48 facts on the checklist. But a detailed answer can include claims beyond the two facts I asked for. When I lined up the claims in each pair, both AI reviewers flagged new issues on <strong>13 of 24 topics</strong> at +15. They flagged 12 additions and five reversals of previously correct statements.</p>
+      <p>Those counts describe AI-reviewed development examples. A human review still needs to resolve ambiguous cases and count correct details that disappeared. The stricter scoring rule also ran into a limit here. At least one reviewer flagged every detailed baseline answer, leaving no pair eligible for positive credit.</p>
+
+      <h2>Why the holdout stayed closed</h2>
+      <p>Before using the reserved questions, I simulated the proposed 72-topic study. I wanted to know how often it could detect a 10% reduction in length given the variation I’d seen. Only 37 of 400 simulated trials distinguished that effect from zero. That’s <strong>9.25% simulated power</strong>, well below the 80% target.</p>
+      <p>I left the holdout closed. The +15 setting is on hold pending independent review. I blocked +30 after it reversed a required fact. For the next study, I’ll measure correct details lost and errors introduced alongside words saved, then use the variation in those paired results to choose a sample size.</p>
+
+      <h2>Research notes</h2>
+      <p>These results come from my FlashAlignRT notebook through SPEC-007, summarized in LN-0023 and LN-0024. The timing trials and the single-model, single-seed development study answer separate questions. The notebook records 11 historical artifact checksum discrepancies in LN-0013. This article summarizes the recorded experiments.</p>
+      <p>For background, see <a href="https://arxiv.org/abs/2312.06681">Steering Llama 2 via Contrastive Activation Addition</a> and the <a href="https://ai.google.dev/edge/litert">LiteRT documentation</a>.</p>
+    </article>
+    <a href="./dorky.html">Related research &middot; Dory 2.0 under a deadline &rarr;</a>
+  </main>
+</body>
+</html>

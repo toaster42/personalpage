@@ -36,8 +36,8 @@ Ship the current refresh and baseline discoverability/quality upgrades.
 
 Add depth for technical readers, real visuals, and lightweight observability.
 
-- [x] Publish the first technical write-up, [Dory 2.0 on a Pixel Fold](notes/dorky.html), linked from the Dorky modal and the Write-ups section. It covers the Vulkan port, mobile benchmarks and desktop quantization results (LN-0010 through LN-0012).
-- [ ] Follow up with **FlashAlignRT** — TFLite graph-patching refusal-direction ablation pipeline and compact `.fabdiff` format.
+- [x] Expand [Dory 2.0 under a deadline](notes/dorky.html) with desktop completion budgets and conversation recovery tests alongside the Pixel Fold and quantization results.
+- [x] Add [FlashAlignRT and the cost of shorter answers](notes/flashalignrt.html) covering TFLite graph editing, compact `.fabdiff` patches and factual accuracy on development questions.
 - [ ] Replace or augment SVG schematics with **real screenshots / short GIFs / benchmark plots** for shipped projects (starting with CinchRT, GlidePad, and Dorky benchmarks).
 - [ ] Add **privacy-friendly, cookie-free analytics** (choose one: Cloudflare Web Analytics or GoatCounter) and document the toggle/opt-out in `README.md`.
 - [ ] Add a lightweight contact/links note in the About section if a preferred non-GitHub contact channel is needed.

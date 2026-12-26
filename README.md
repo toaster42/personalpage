@@ -6,7 +6,7 @@ A lightweight, zero-build static portfolio site designed for **GitHub Pages**, h
 
 - **Agent Skill Plugins:** [0G Factory](https://github.com/toaster42/0g-factory) · LabAssistant *(private)*
 - **Applications:** [CinchRT](https://github.com/toaster42/CinchRT) · [GlidePad](https://github.com/toaster42/GlidePad) · [Light Patterns](https://light-patterns.vercel.app/) ([source](https://github.com/toaster42/Light-Patterns)) · [ToasterOS](https://github.com/toaster42/ToasterOS)
-- **AI/ML Research:** FlashAlignRT *(private)* · Dorky *(private — Dory 2.0 4B Vulkan iGPU/Android port, Gated DeltaNet & loop-conditioning fusions, and quant eval suite)*
+- **AI/ML Research:** [FlashAlignRT](notes/flashalignrt.html) (compiled model steering and factual accuracy) and [Dorky](notes/dorky.html) (Dory 2.0 Vulkan inference, deadlines and conversation history). Both repositories are private.
 
 ## Panther desktop
 
@@ -16,7 +16,7 @@ A lightweight, zero-build static portfolio site designed for **GitHub Pages**, h
 - Browse eight projects in Finder, filter by folder, search by name or technology, and open project details with a click or Enter.
 - Applications, Android and iOS all open the same Applications folder. Each project lists its supported platforms.
 - Read [How ToasterOS boots in a browser](notes/toasteros.html) from Write-ups, the ToasterOS dialog, or Terminal. Open Terminal from the article to try the commands in a new tab.
-- Read [Dory 2.0 on a Pixel Fold](notes/dorky.html) from Write-ups or the Dorky dialog.
+- Open the FlashAlignRT and Dorky articles from Write-ups, Finder search, or their project dialogs.
 - Drag the Finder and Post-it title bars on desktop. Use Window → Arrange windows to reset them. On small screens the windows stack.
 - Click the yellow button to minimize Finder into the Dock. Click the Finder icon to restore it. Hold Shift during either click for slow-motion **Steve mode**. Reduced motion skips the animation.
 - Switch between icon and list views or change the light/dark theme from View. File → Copy URL copies the current folder link.
