@@ -239,11 +239,100 @@ const dockFinder = document.querySelector('.dock a[href="#projects"]');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const dock = document.querySelector('.dock');
 
+const preferences = byId('preferences');
+const preferencesIcon = byId('preferences-icon');
+const preferencesForm = byId('preferences-form');
+const defaults = {
+  wallpaper: 'aqua', color: '#34465c', dockSize: 'standard', magnification: 'standard',
+  bounce: true, autoHide: false, theme: 'light', accent: 'aqua',
+  reduceMotion: false, effect: 'genie', speed: 'standard',
+};
+const preferenceKey = 'portfolio-preferences';
+const settings = { ...defaults };
+try {
+  if (localStorage.getItem('portfolio-theme') === 'dark') settings.theme = 'dark';
+  const saved = JSON.parse(localStorage.getItem(preferenceKey));
+  for (const [name, value] of Object.entries(saved || {})) {
+    const control = preferencesForm.elements.namedItem(name);
+    if (!Object.hasOwn(defaults, name)) continue;
+    if (control.type === 'checkbox' && typeof value === 'boolean') settings[name] = value;
+    if (control.type === 'color' && typeof value === 'string' && /^#[a-f0-9]{6}$/i.test(value))
+      settings[name] = value;
+    if (control.type === 'select-one' && [...control.options].some(option => option.value === value))
+      settings[name] = value;
+  }
+} catch {}
+
+function motionReduced() {
+  return reduceMotion.matches || settings.reduceMotion;
+}
+
+function applyPreferences() {
+  const root = document.documentElement;
+  const { wallpaper, color, theme, accent, dockSize, autoHide } = settings;
+  Object.assign(root.dataset, { wallpaper, theme, accent, dockSize });
+  root.style.setProperty('--wall-color', color);
+  root.toggleAttribute('data-motion-reduced', motionReduced());
+  if (motionReduced() || !settings.bounce) {
+    for (const animation of dock.getAnimations({ subtree: true })) {
+      if (animation.id === 'dock-launch') animation.cancel();
+    }
+  }
+  dock.toggleAttribute('data-auto-hide', autoHide);
+  for (const [name, value] of Object.entries(settings)) {
+    const control = preferencesForm.elements.namedItem(name);
+    if (control.type === 'checkbox') control.checked = value;
+    else if (control.value !== value) control.value = value;
+  }
+}
+function savePreferences() {
+  applyPreferences();
+  try {
+    localStorage.setItem(preferenceKey, JSON.stringify(settings));
+  } catch {
+    byId('preferences-status').textContent = 'Settings apply for this visit.';
+  }
+  document.dispatchEvent(new Event('preferenceschange'));
+  if (motionReduced()) finishGenie?.();
+}
+preferencesForm.addEventListener('submit', event => event.preventDefault());
+preferencesForm.addEventListener('input', ({ target }) => {
+  if (!Object.hasOwn(defaults, target.name)) return;
+  settings[target.name] = target.type === 'checkbox' ? target.checked : target.value;
+  if (target.name === 'color') settings.wallpaper = 'solid';
+  savePreferences();
+});
+
+function showPreferencesPane(name) {
+  byId('preferences-home').hidden = Boolean(name);
+  for (const pane of preferencesForm.querySelectorAll('fieldset')) {
+    pane.hidden = pane.dataset.preferencesPane !== name;
+    if (!pane.hidden) pane.querySelector('select, input').focus({ preventScroll: true });
+  }
+  if (!name) byId('preferences-home').querySelector('button').focus({ preventScroll: true });
+}
+function openPreferences() {
+  if (preferences.hidden) bounce(preferencesIcon);
+  preferences.hidden = false;
+  preferencesIcon.setAttribute('data-running', '');
+  raise(preferences);
+  showPreferencesPane();
+  if (mobile.matches) preferences.scrollIntoView({ block: 'nearest' });
+}
+function closePreferences() {
+  preferences.hidden = true;
+  preferencesIcon.removeAttribute('data-running');
+  preferencesIcon.focus();
+}
+preferences.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.defaultPrevented) closePreferences();
+});
+
 function bounce(item) {
-  if (mobile.matches || reduceMotion.matches) return;
+  if (!settings.bounce || mobile.matches || motionReduced()) return;
   item.querySelector('.ico').animate?.(
     [{ translate: '0 0' }, { translate: '0 -15px' }, { translate: '0 0' }],
-    { duration: 450, easing: 'ease-in-out' },
+    { id: 'dock-launch', duration: 450, easing: 'ease-in-out' },
   );
 }
 
@@ -258,8 +347,9 @@ function setupDock() {
       item, left: item.offsetLeft, width: item.offsetWidth,
     }));
     const radius = slots[0].width * 2.3;
-    const spread = Math.min(radius / 2, Math.max(0, bounds.left - 12));
-    return { slots, radius, spread, left: bounds.left + dock.clientLeft, width: bounds.width };
+    const strength = { off: 0, gentle: 0.28, standard: 0.5, strong: 0.68 };
+    const spread = Math.min(radius * strength[settings.magnification], Math.max(0, bounds.left - 12));
+    return { slots, radius, spread: motionReduced() ? 0 : spread, left: bounds.left + dock.clientLeft, width: bounds.width };
   }
 
   function magnify() {
@@ -308,7 +398,7 @@ function setupDock() {
   }
 
   dock.addEventListener('pointermove', event => {
-    if (mobile.matches || reduceMotion.matches || event.pointerType === 'touch') return;
+    if (mobile.matches || event.pointerType === 'touch') return;
     layout ??= measure();
     pointer = event.clientX;
     frame ??= requestAnimationFrame(magnify);
@@ -320,8 +410,13 @@ function setupDock() {
   dock.addEventListener('pointercancel', reset);
   window.addEventListener('blur', reset);
   window.addEventListener('resize', reset);
-  reduceMotion.addEventListener('change', reset);
+  document.addEventListener('preferenceschange', reset);
+  reduceMotion.addEventListener('change', () => {
+    applyPreferences();
+    reset();
+  });
 }
+applyPreferences();
 setupDock();
 
 let finishGenie = null;
@@ -448,7 +543,7 @@ function resetPreview() {
 }
 
 function raise(win) {
-  for (const other of [finder, paper, shell, preview]) {
+  for (const other of [finder, paper, shell, preview, preferences]) {
     if (other !== win && other.style.zIndex === '4') other.style.zIndex = '3';
   }
   win.style.zIndex = '4';
@@ -514,6 +609,7 @@ if ('requestIdleCallback' in window) requestIdleCallback(genie.warm);
 else setTimeout(genie.warm, 200);
 mobile.addEventListener('change', genie.warm);
 reduceMotion.addEventListener('change', genie.warm);
+document.addEventListener('preferenceschange', genie.warm);
 
 function animateWindow(win, minimize, slow) {
   const icon = win === preview ? previewIcon : win === shell ? terminalIcon : dockFinder;
@@ -523,7 +619,7 @@ function animateWindow(win, minimize, slow) {
   };
   finishGenie?.();
   if (minimize) icon.focus({ preventScroll: true });
-  if (reduceMotion.matches || mobile.matches) {
+  if (motionReduced() || mobile.matches) {
     setMinimized(win, minimize);
     if (!minimize) focusWindow();
     return;
@@ -532,8 +628,9 @@ function animateWindow(win, minimize, slow) {
   const source = win.getBoundingClientRect();
   const dock = icon.getBoundingClientRect();
   const desktop = byId('mac').getBoundingClientRect();
-  const duration = slow ? 3600 : 560;
-  const gpu = genie.renderer;
+  const durations = { fast: 300, standard: 560, slow: 1000 };
+  const duration = slow ? 3600 : durations[settings.speed];
+  const gpu = settings.effect === 'genie' ? genie.renderer : null;
   let frame, timer, animation;
   const finish = () => {
     if (finishGenie !== finish) return;
@@ -596,6 +693,7 @@ function animateWindow(win, minimize, slow) {
 function resetDesktop() {
   revealFinder();
   resetPreview();
+  resetPosition(preferences);
   setMinimized(preview, false);
   finder.classList.remove('large', 'compact');
   shell.classList.remove('large');
@@ -605,13 +703,16 @@ function resetDesktop() {
   resetPosition(finder);
   resetPosition(paper);
 }
-function theme(dark) {
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-}
-try {
-  theme(localStorage.getItem('portfolio-theme') === 'dark');
-} catch {}
 const actions = {
+  preferences: openPreferences,
+  closePreferences,
+  showPreferences: () => showPreferencesPane(),
+  preferencePane: event => showPreferencesPane(event.target.closest('button').dataset.pane),
+  restorePreferences: () => {
+    Object.assign(settings, defaults);
+    byId('preferences-status').textContent = 'Defaults restored.';
+    savePreferences();
+  },
   preview: openPreview,
   previousImage: () => showImage(currentImage - 1),
   nextImage: () => showImage(currentImage + 1),
@@ -660,10 +761,8 @@ const actions = {
   },
   toolbar: () => finder.classList.toggle('compact'),
   theme: () => {
-    theme(document.documentElement.dataset.theme !== 'dark');
-    try {
-      localStorage.setItem('portfolio-theme', document.documentElement.dataset.theme);
-    } catch {}
+    settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+    savePreferences();
   },
   aboutFinder: () => showDialog('About Finder', '<p>Made with love and gratitude in California</p>'),
   help: () =>
@@ -743,7 +842,7 @@ byId('forward').onclick = () => {
 };
 search.oninput = updateGrid;
 
-for (const win of [finder, paper, shell, preview]) {
+for (const win of [finder, paper, shell, preview, preferences]) {
   const handle = win.querySelector('.title,.bar');
   win.addEventListener('pointerdown', (e) => {
     if (mobile.matches) return;
@@ -773,6 +872,7 @@ mobile.addEventListener('change', resetDesktop);
 reduceMotion.addEventListener('change', () => finishGenie?.());
 window.addEventListener('resize', () => {
   finishGenie?.();
+  resetPosition(preferences);
   resetPosition(preview);
   resetPosition(shell);
   resetPosition(finder);

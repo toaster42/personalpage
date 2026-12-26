@@ -120,6 +120,7 @@ const genie = (() => {
     }
     const root = document.createElement('div');
     root.dataset.theme = document.documentElement.dataset.theme;
+    root.dataset.accent = document.documentElement.dataset.accent;
     const mac = byId('mac').cloneNode(false);
     mac.append(copy);
     root.append(mac);
@@ -138,7 +139,7 @@ const genie = (() => {
   }
 
   function warm() {
-    if (renderer !== undefined || mobile.matches || reduceMotion.matches) return;
+    if (renderer !== undefined || mobile.matches || motionReduced() || settings.effect !== 'genie') return;
     try {
       renderer = createRenderer();
     } catch {

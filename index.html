@@ -40,9 +40,9 @@
     />
     <meta name="theme-color" content="#155eaa" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=dock-1" />
-    <script src="./genie.js?v=preview-1" defer></script>
-    <script src="./script.js?v=dock-1" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=prefs-1" />
+    <script src="./genie.js?v=prefs-1" defer></script>
+    <script src="./script.js?v=prefs-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
@@ -230,13 +230,18 @@
         />
       </svg>
       <div class="menu">
-        <svg width="18" height="19" viewBox="0 0 20 22">
-          <path
-            fill="#176ac2"
-            d="M10 6Q10 1 15 0Q15 5 10 6M10 7Q3 4 2 11Q2 17 6 21L10 20L14 21Q17 19 18 16Q12 12 17 8Q14 5 10 7"
-          />
-          <ellipse cx="8" cy="9" rx="5" ry="2" fill="url(#shine)" />
-        </svg>
+        <details class="apple-menu">
+          <summary aria-label="Apple menu">
+            <svg aria-hidden="true" width="18" height="19" viewBox="0 0 20 22">
+              <path
+                fill="#176ac2"
+                d="M10 6Q10 1 15 0Q15 5 10 6M10 7Q3 4 2 11Q2 17 6 21L10 20L14 21Q17 19 18 16Q12 12 17 8Q14 5 10 7"
+              />
+              <ellipse cx="8" cy="9" rx="5" ry="2" fill="url(#shine)" />
+            </svg>
+          </summary>
+          <div><button data-action="preferences" aria-controls="preferences">System Preferences</button></div>
+        </details>
         <details>
           <summary><b>Finder</b></summary>
           <div>
@@ -469,6 +474,52 @@
         <div id="filmstrip" role="group" aria-label="Project screenshots"></div>
         <div class="status" id="preview-status" role="status"></div>
       </section>
+      <section id="preferences" class="metal preferences" aria-labelledby="preferences-title" hidden>
+        <div class="title">
+          <div class="lights"><button data-action="closePreferences" aria-label="Close System Preferences"></button></div>
+          <span id="preferences-title">System Preferences</span>
+        </div>
+        <div class="preferences-toolbar">
+          <button data-action="showPreferences" class="prefs-button">Show All</button>
+          <button data-action="restorePreferences" class="prefs-button">Restore Defaults</button>
+        </div>
+        <div class="preferences-content">
+          <div id="preferences-home">
+            <button data-action="preferencePane" data-pane="desktop"><span class="prefs-icon desktop-icon" aria-hidden="true"></span>Desktop</button>
+            <button data-action="preferencePane" data-pane="dock"><span class="prefs-icon dock-icon" aria-hidden="true"></span>Dock</button>
+            <button data-action="preferencePane" data-pane="appearance"><span class="prefs-icon appearance-icon" aria-hidden="true"></span>Appearance</button>
+            <button data-action="preferencePane" data-pane="access"><span class="prefs-icon access-icon" aria-hidden="true"></span>Universal Access</button>
+          </div>
+          <form id="preferences-form">
+            <fieldset data-preferences-pane="desktop" hidden>
+              <legend>Desktop</legend>
+              <label>Wallpaper <select name="wallpaper"><option value="aqua">Original Aqua</option><option value="dusk">Dusk</option><option value="solid">Solid color</option></select></label>
+              <label>Solid color <input name="color" type="color" value="#34465c"></label>
+            </fieldset>
+            <fieldset data-preferences-pane="dock" hidden>
+              <legend>Dock</legend>
+              <label>Icon size <select name="dockSize"><option value="small">Small</option><option value="standard">Standard</option><option value="large">Large</option></select></label>
+              <label>Magnification <select name="magnification"><option value="off">Off</option><option value="gentle">Gentle</option><option value="standard">Standard</option><option value="strong">Strong</option></select></label>
+              <label class="prefs-checkbox"><input name="bounce" type="checkbox"><span>Bounce icons when launching</span></label>
+              <label class="prefs-checkbox"><input name="autoHide" type="checkbox"><span>Automatically hide and show the Dock</span></label>
+              <small>Auto-hide, magnification, and bounce are available on larger screens.</small>
+            </fieldset>
+            <fieldset data-preferences-pane="appearance" hidden>
+              <legend>Appearance</legend>
+              <label>Theme <select name="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+              <label>Accent <select name="accent"><option value="aqua">Aqua</option><option value="graphite">Graphite</option></select></label>
+            </fieldset>
+            <fieldset data-preferences-pane="access" hidden>
+              <legend>Universal Access</legend>
+              <label class="prefs-checkbox"><input name="reduceMotion" type="checkbox"><span>Reduce motion</span></label>
+              <small>Your system's reduced motion preference also applies.</small>
+              <label>Minimize using <select name="effect"><option value="genie">Genie</option><option value="scale">Scale</option></select></label>
+              <label>Animation speed <select name="speed"><option value="fast">Fast</option><option value="standard">Standard</option><option value="slow">Slow</option></select></label>
+            </fieldset>
+          </form>
+        </div>
+        <p id="preferences-status" class="status" role="status"></p>
+      </section>
       <nav class="dock" aria-label="Dock">
         <a href="#projects" aria-label="Finder">
           <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-finder" /></svg>
@@ -504,6 +555,9 @@
             <circle cx="36" cy="34" r="14" fill="none" stroke="#eee" stroke-width="2"/>
             <path d="M27 31Q29 24 37 25" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
           </svg>
+        </button>
+        <button id="preferences-icon" data-action="preferences" aria-label="System Preferences" aria-controls="preferences">
+          <span class="ico prefs-dock-icon" aria-hidden="true">&#9881;</span>
         </button>
         <a href="#plugins" aria-label="Agent tools">
           <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-tools" /></svg>
