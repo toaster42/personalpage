@@ -40,9 +40,9 @@
     />
     <meta name="theme-color" content="#155eaa" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=genie-2" />
-    <script src="./genie.js?v=genie-2" defer></script>
-    <script src="./script.js?v=genie-2" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=preview-1" />
+    <script src="./genie.js?v=preview-1" defer></script>
+    <script src="./script.js?v=preview-1" defer></script>
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
@@ -442,6 +442,33 @@
              title="Source code, build configurations and licenses (171 MB)">Source (171 MB)</a>
         </div>
       </section>
+      <section id="preview" class="metal preview" aria-label="Preview" hidden>
+        <div class="title">
+          <div class="lights">
+            <button data-action="quitPreview" aria-label="Close Preview"></button>
+            <button data-action="minPreview" aria-label="Minimize Preview"></button>
+            <button data-action="zoomPreview" aria-label="Zoom Preview window"></button>
+          </div>
+          <span id="preview-title">Preview</span>
+        </div>
+        <div class="tools">
+          <div class="group">
+            <button data-action="previousImage" aria-label="Previous image" title="Previous (←)">◀</button>
+            <button data-action="nextImage" aria-label="Next image" title="Next (→)">▶</button>
+          </div>
+          <div class="group">
+            <button data-action="zoomOut" aria-label="Zoom out" title="Zoom out (−)">−</button>
+            <button data-action="zoomIn" aria-label="Zoom in" title="Zoom in (+)">+</button>
+            <button data-action="actualSize" title="Actual size (1)">100%</button>
+            <button data-action="fitImage" title="Fit to window (0)">Fit</button>
+          </div>
+        </div>
+        <div id="photo" tabindex="0" role="region" aria-label="Screenshot. Use left and right arrows to browse.">
+          <img id="picture" alt="" draggable="false" />
+        </div>
+        <div id="filmstrip" role="group" aria-label="Project screenshots"></div>
+        <div class="status" id="preview-status" role="status"></div>
+      </section>
       <nav class="dock" aria-label="Dock">
         <a href="#projects" aria-label="Finder" title="Finder">
           <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-finder" /></svg>
@@ -451,6 +478,32 @@
         </a>
         <button id="terminal-icon" data-action="terminal" aria-label="Terminal" title="Terminal">
           <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-factory" /></svg>
+        </button>
+        <button id="preview-icon" data-action="preview" aria-label="Preview" title="Preview">
+          <svg aria-hidden="true" class="ico" viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1">
+                <stop stop-color="#0463ba"/><stop offset="1" stop-color="#a7f2ff"/>
+              </linearGradient>
+              <linearGradient id="lens" x2=".3" y2="1">
+                <stop stop-color="#fff"/><stop offset=".55" stop-color="#78caff" stop-opacity=".25"/>
+                <stop offset="1" stop-color="#004991" stop-opacity=".7"/>
+              </linearGradient>
+            </defs>
+            <path d="M5 13L49 6L55 46L11 53Z" fill="#eee" stroke="#666"/>
+            <g transform="rotate(10 30 30)">
+              <rect x="6" y="9" width="47" height="41" rx="1" fill="white" stroke="#657384"/>
+              <path fill="url(#sky)" d="M9 12H50V45H9Z"/>
+              <path fill="#365476" d="M9 42L23 18L32 31L40 22L50 38V45H9Z"/>
+              <path fill="white" d="M16 30L23 18L29 27L24 25L21 29L21 26Z"/>
+              <path fill="#469989" d="M9 35Q25 42 50 33V45H9Z"/>
+            </g>
+            <path d="M44 43L58 58" stroke="#233048" stroke-width="9" stroke-linecap="round"/>
+            <path d="M44 41L58 56" stroke="#96a7ba" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="36" cy="34" r="14" fill="url(#lens)" stroke="#344253" stroke-width="5"/>
+            <circle cx="36" cy="34" r="14" fill="none" stroke="#eee" stroke-width="2"/>
+            <path d="M27 31Q29 24 37 25" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          </svg>
         </button>
         <a href="#plugins" aria-label="Agent tools" title="Agent tools">
           <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-tools" /></svg>

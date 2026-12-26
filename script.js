@@ -189,7 +189,7 @@ function openFolder(key, record = true) {
   }
   folder = key;
   finder.hidden = false;
-  if (session) raise(finder);
+  if (session || !preview.hidden) raise(finder);
   revealFinder();
   search.value = '';
   updateGrid();
@@ -215,12 +215,15 @@ function showProject(key) {
  <p>${p.description}</p><ul>${p.highlights.map((h) => '<li>' + h + '</li>').join('')}</ul>
  <p>${p.tags.join(' · ')}</p>
  ${(p.links || []).map((link) => '<a class="aqua" href="' + link.href + '">' + link.label + '</a>').join(' ')}
+ ${screenshots.some(shot => shot.project === key)
+    ? '<button class="aqua open-preview" data-action="preview" data-gallery="' + key + '">View screenshots</button>'
+    : ''}
  ${p.note ? '<p>' + p.note + '</p>' : ''}`,
   );
 }
 function setView(list) {
   grid.classList.toggle('list', list);
-  for (const button of document.querySelectorAll('.tools [data-action]')) {
+  for (const button of finder.querySelectorAll('.tools [data-action]')) {
     if (button.dataset.action !== 'theme')
       button.setAttribute('aria-pressed', String((button.dataset.action === 'rows') === list));
   }
@@ -238,8 +241,124 @@ const shell = byId('shell');
 const terminalIcon = byId('terminal-icon');
 let session;
 
+const preview = byId('preview');
+const previewIcon = byId('preview-icon');
+const photo = byId('photo');
+const picture = byId('picture');
+const filmstrip = byId('filmstrip');
+const screenshots = [
+  { project: 'light-patterns', file: 'catalog', alt: 'Light Patterns catalog saved for offline use' },
+  { project: 'light-patterns', file: 'migration', alt: 'Guide to migrating from Spotify to YouTube Music' },
+  { project: 'toasteros', file: 'system', alt: 'ToasterOS shell showing Linux version, memory and mounted filesystems' },
+  { project: 'toasteros', file: 'projects', alt: 'ToasterOS system information and portfolio project directory' },
+];
+let currentImage = 0;
+let zoom = null;
+
+function scalePhoto(value = zoom) {
+  if (preview.hidden || !picture.complete || !picture.naturalWidth) return;
+  zoom = value;
+  const scale = zoom ?? Math.min(
+    (photo.clientWidth - 24) / picture.naturalWidth,
+    (photo.clientHeight - 24) / picture.naturalHeight,
+  );
+  picture.style.width = Math.round(picture.naturalWidth * scale) + 'px';
+  picture.style.height = Math.round(picture.naturalHeight * scale) + 'px';
+  preview.querySelector('[data-action="fitImage"]').setAttribute('aria-pressed', zoom === null);
+  byId('preview-status').textContent =
+    `${currentImage + 1} of ${screenshots.length} · ${picture.naturalWidth} × ${picture.naturalHeight} · ${Math.round(scale * 100)}%`;
+}
+function zoomPhoto(factor) {
+  const scale = picture.width / picture.naturalWidth;
+  scalePhoto(Math.max(0.1, Math.min(5, scale * factor)));
+}
+new ResizeObserver(() => scalePhoto()).observe(photo);
+picture.onload = () => scalePhoto();
+picture.onerror = () => { byId('preview-status').textContent = 'Screenshot unavailable'; };
+
+function showImage(index) {
+  currentImage = (index + screenshots.length) % screenshots.length;
+  const shot = screenshots[currentImage];
+  byId('preview-title').textContent = PROJECTS[shot.project].title + ' — ' + shot.file + '.png';
+  byId('preview-status').textContent = 'Loading...';
+  for (const button of filmstrip.children) button.removeAttribute('aria-current');
+  filmstrip.children[currentImage].setAttribute('aria-current', 'true');
+  zoom = null;
+  picture.alt = shot.alt;
+  if (!shot.src) {
+    picture.removeAttribute('src');
+    return;
+  }
+  picture.src = shot.src;
+  photo.scrollTo(0, 0);
+  scalePhoto();
+}
+
+// Inline each local PNG once at launch. The Genie's SVG cannot load external
+// files, and re-encoding screenshots during minimize would stall the first frame.
+async function loadScreenshot(shot, index, thumb) {
+  const url = './assets/preview/' + shot.file + '.png';
+  function display(src) {
+    thumb.src = shot.src = src;
+    if (currentImage === index) picture.src = src;
+  }
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw Error('Screenshot unavailable');
+    const reader = new FileReader();
+    reader.onload = () => display(reader.result);
+    reader.onerror = () => display(url);
+    reader.readAsDataURL(await response.blob());
+  } catch {
+    // Local file previews may disallow fetch but still support image URLs.
+    display(url);
+  }
+}
+
+function openPreview(event) {
+  finishGenie?.();
+  const project = event.target.closest('button').dataset.gallery;
+  if (dialog.open) dialog.close();
+  preview.hidden = false;
+  previewIcon.setAttribute('data-running', '');
+  raise(preview);
+  // Defer screenshot requests until the first launch.
+  if (!filmstrip.children.length) {
+    screenshots.forEach((shot, index) => {
+      const button = document.createElement('button');
+      const thumb = new Image();
+      thumb.alt = button.title = shot.alt;
+      loadScreenshot(shot, index, thumb);
+      button.append(thumb);
+      button.onclick = () => showImage(index);
+      filmstrip.append(button);
+    });
+  }
+  if (project) showImage(screenshots.findIndex(shot => shot.project === project));
+  else if (!picture.hasAttribute('src')) showImage(currentImage);
+  if (preview.classList.contains('minimized')) animateWindow(preview, false, event.shiftKey);
+  else photo.focus({ preventScroll: true });
+  if (mobile.matches) preview.scrollIntoView({ block: 'nearest' });
+}
+
+preview.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  const keys = { ArrowLeft: 'previousImage', ArrowRight: 'nextImage', '+': 'zoomIn',
+    '=': 'zoomIn', '-': 'zoomOut', '0': 'fitImage', '1': 'actualSize', Escape: 'quitPreview' };
+  if (Object.hasOwn(keys, event.key)) {
+    event.preventDefault();
+    actions[keys[event.key]]();
+  }
+});
+
+function resetPreview() {
+  resetPosition(preview);
+  preview.style.width = preview.style.height = '';
+  preview.classList.remove('large');
+}
+
 function raise(win) {
-  for (const other of [finder, paper, shell]) {
+  for (const other of [finder, paper, shell, preview]) {
     if (other !== win && other.style.zIndex === '4') other.style.zIndex = '3';
   }
   win.style.zIndex = '4';
@@ -285,9 +404,9 @@ async function openTerminal(event) {
 }
 
 function setMinimized(win, value) {
-  if (win === shell) {
-    shell.classList.toggle('minimized', value);
-    terminalIcon.toggleAttribute('data-minimized', value);
+  if (win !== finder) {
+    win.classList.toggle('minimized', value);
+    (win === preview ? previewIcon : terminalIcon).toggleAttribute('data-minimized', value);
     return;
   }
   finder.classList.toggle('minimized', value);
@@ -307,8 +426,11 @@ mobile.addEventListener('change', genie.warm);
 reduceMotion.addEventListener('change', genie.warm);
 
 function animateWindow(win, minimize, slow) {
-  const icon = win === shell ? terminalIcon : dockFinder;
-  const focusWindow = () => (win === shell ? session?.focus?.() : grid.focus({ preventScroll: true }));
+  const icon = win === preview ? previewIcon : win === shell ? terminalIcon : dockFinder;
+  const focusWindow = () => {
+    if (win === shell) session?.focus?.();
+    else (win === preview ? photo : grid).focus({ preventScroll: true });
+  };
   finishGenie?.();
   if (minimize) icon.focus({ preventScroll: true });
   if (reduceMotion.matches || mobile.matches) {
@@ -383,6 +505,8 @@ function animateWindow(win, minimize, slow) {
 
 function resetDesktop() {
   revealFinder();
+  resetPreview();
+  setMinimized(preview, false);
   finder.classList.remove('large', 'compact');
   shell.classList.remove('large');
   setMinimized(shell, false);
@@ -398,6 +522,26 @@ try {
   theme(localStorage.getItem('portfolio-theme') === 'dark');
 } catch {}
 const actions = {
+  preview: openPreview,
+  previousImage: () => showImage(currentImage - 1),
+  nextImage: () => showImage(currentImage + 1),
+  zoomIn: () => zoomPhoto(1.25),
+  zoomOut: () => zoomPhoto(0.8),
+  actualSize: () => scalePhoto(1),
+  fitImage: () => scalePhoto(null),
+  quitPreview: () => {
+    finishGenie?.();
+    preview.hidden = true;
+    setMinimized(preview, false);
+    previewIcon.removeAttribute('data-running');
+    previewIcon.focus();
+  },
+  minPreview: event => animateWindow(preview, true, event.shiftKey),
+  zoomPreview: () => {
+    resetPosition(preview);
+    preview.classList.toggle('large');
+    raise(preview);
+  },
   terminal: openTerminal,
   quitShell,
   minShell: (event) => animateWindow(shell, true, event.shiftKey),
@@ -435,7 +579,7 @@ const actions = {
   help: () =>
     showDialog(
       'Finder Help',
-      '<p>Open a project for details, or search by name or technology. Choose Write-ups for research notes.</p><p>Drag the title bars to move windows. Use Window → Arrange windows to reset them. The Finder icon in the Dock reopens Projects.</p>',
+      '<p>Open a project for details, or search by name or technology. Choose Write-ups for research notes. Open Preview in the Dock to browse screenshots with the arrow keys. Use + and − to zoom, 0 to fit, and 1 for actual size.</p><p>Drag the title bars to move windows. Use Window → Arrange windows to reset them. The Finder icon in the Dock reopens Projects.</p>',
     ),
   trash: () => showDialog('Trash', '<p>The Trash is empty.</p>'),
   copy: async () => {
@@ -509,7 +653,7 @@ byId('forward').onclick = () => {
 };
 search.oninput = updateGrid;
 
-for (const win of [finder, paper, shell]) {
+for (const win of [finder, paper, shell, preview]) {
   const handle = win.querySelector('.title,.bar');
   win.addEventListener('pointerdown', (e) => {
     if (mobile.matches) return;
@@ -539,6 +683,7 @@ mobile.addEventListener('change', resetDesktop);
 reduceMotion.addEventListener('change', () => finishGenie?.());
 window.addEventListener('resize', () => {
   finishGenie?.();
+  resetPosition(preview);
   resetPosition(shell);
   resetPosition(finder);
   resetPosition(paper);
