@@ -310,6 +310,18 @@ body {
   text-shadow: 0 1px #eee;
 }
 
+#finder .status a {
+  display: inline-block;
+  padding: 0 5px;
+  text-decoration: underline;
+}
+
+#status:not(:empty) {
+  margin-right: 0.5em;
+  padding-right: 0.75em;
+  border-right: 1px solid #666;
+}
+
 .drive {
   position: absolute;
   right: 7%;
@@ -699,6 +711,39 @@ dialog form {
 
 .note a {
   text-decoration: underline;
+}
+
+.note a:focus-visible {
+  outline-color: currentColor;
+  outline-offset: 3px;
+}
+
+.note nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.25em;
+}
+
+.note nav a:last-child {
+  margin-left: auto;
+}
+
+.note-index h1 {
+  margin-bottom: 0;
+}
+
+.note-index article {
+  border-top: 1px solid #8094ba;
+  padding: 1.25em 0;
+}
+
+.note-index h2 {
+  margin: 0 0 0.25em;
+  font-size: 1.3em;
+}
+
+.note-index article p {
+  margin: 0.5em 0 0;
 }
 
 .note pre {

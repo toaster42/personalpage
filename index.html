@@ -33,6 +33,7 @@
     <meta name="twitter:image" content="https://toaster42.github.io/personalpage/assets/og-card.png" />
     <meta name="twitter:image:alt" content="Mike 'Toaster' Troester portfolio card" />
     <link rel="canonical" href="https://toaster42.github.io/personalpage/" />
+    <link rel="alternate" type="application/rss+xml" title="Mike Troester’s research notes" href="./notes/feed.xml" />
     <link
       rel="sitemap"
       type="application/xml"
@@ -40,7 +41,7 @@
     />
     <meta name="theme-color" content="#155eaa" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=research-1" />
+    <link rel="stylesheet" href="./styles.css?v=notes-1" />
     <script src="./genie.js?v=prefs-1" defer></script>
     <script src="./script.js?v=research-1" defer></script>
   </head>
@@ -428,7 +429,11 @@
             <p id="empty" hidden>No matching projects</p>
           </div>
         </div>
-        <div class="status" role="status" id="status"></div>
+        <div class="status">
+          <span role="status" id="status"></span>
+          <a href="./notes/index.html">Research notes</a> ·
+          <a href="./notes/feed.xml">RSS feed</a>
+        </div>
       </main>
       <aside class="paper" id="about">
         <div class="bar"><button aria-label="Close Post-it" data-action="hide"></button></div>

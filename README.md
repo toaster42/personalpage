@@ -17,6 +17,7 @@ A lightweight, zero-build static portfolio site designed for **GitHub Pages**, h
 - Applications, Android and iOS all open the same Applications folder. Each project lists its supported platforms.
 - Read [How ToasterOS boots in a browser](notes/toasteros.html) from Write-ups, the ToasterOS dialog, or Terminal. Open Terminal from the article to try the commands in a new tab.
 - Open the FlashAlignRT and Dorky articles from Write-ups, Finder search, or their project dialogs.
+- Browse [Research notes](notes/index.html) or subscribe to the [RSS feed](notes/feed.xml) from Finder’s status bar. The index works without JavaScript.
 - Drag the Finder and Post-it title bars on desktop. Use Window → Arrange windows to reset them. On small screens the windows stack.
 - Click the yellow button to minimize Finder into the Dock. Click the Finder icon to restore it. Hold Shift during either click for slow-motion **Steve mode**. Reduced motion skips the animation.
 - Switch between icon and list views or change the light/dark theme from View. File → Copy URL copies the current folder link.
@@ -49,6 +50,8 @@ python3 scripts/check_site.py
 ```
 
 GitHub Actions uses Node 24 on pull requests and pushes to `master`. The terminal check boots the guest, reads a project file, runs the Steve Burke Easter egg, checks exit and enforces the 10 MB budget. The offline site checker verifies local HTML links, fragments, assets, project dialog links, sitemap entries and the robots sitemap reference. It also scans site files and documentation for known private repository URLs. Update the list in `scripts/check_site.py` when repository visibility changes.
+
+The same checker verifies RSS discovery, channel metadata, article coverage, canonical links, GUIDs and dates. Follow the [research notes checklist](ROADMAP.md#research-notes-checklist) when updating an article.
 
 ## Deploying to GitHub Pages
 

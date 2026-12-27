@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Mike Troester’s research notes</title>
+    <link>https://toaster42.github.io/personalpage/notes/</link>
+    <description>Experiments with language models, mobile inference and Linux in the browser.</description>
+    <language>en</language>
+    <atom:link href="https://toaster42.github.io/personalpage/notes/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>FlashAlignRT and the cost of shorter answers</title>
+      <link>https://toaster42.github.io/personalpage/notes/flashalignrt.html</link>
+      <guid isPermaLink="true">https://toaster42.github.io/personalpage/notes/flashalignrt.html</guid>
+      <pubDate>Sat, 26 Dec 2026 20:08:51 GMT</pubDate>
+      <description>After I steered Gemma toward shorter answers, detailed replies kept all 48 required facts. Two AI reviewers still flagged new issues on 13 of 24 development topics. I kept the holdout closed.</description>
+    </item>
+    <item>
+      <title>How ToasterOS boots in a browser</title>
+      <link>https://toaster42.github.io/personalpage/notes/toasteros.html</link>
+      <guid isPermaLink="true">https://toaster42.github.io/personalpage/notes/toasteros.html</guid>
+      <pubDate>Sat, 26 Dec 2026 20:08:25 GMT</pubDate>
+      <description>Follow a project description from Finder into a Linux shell. Try the commands in Terminal and see how WebAssembly and a shared filesystem connect the two.</description>
+    </item>
+    <item>
+      <title>Dory 2.0 under a deadline</title>
+      <link>https://toaster42.github.io/personalpage/notes/dorky.html</link>
+      <guid isPermaLink="true">https://toaster42.github.io/personalpage/notes/dorky.html</guid>
+      <pubDate>Thu, 24 Dec 2026 22:25:21 GMT</pubDate>
+      <description>One loop finished the most correct answers within 30 seconds of generation on a shared desktop. A separate Pixel Fold test shows why I still need to measure sustained speed.</description>
+    </item>
+  </channel>
+</rss>
