@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research notes | Mike Troester</title>
+  <meta name="description" content="Mike Troester’s experiments with language models, mobile inference and Linux in the browser.">
+  <meta property="og:title" content="Research notes | Mike Troester">
+  <meta property="og:description" content="Experiments with language models, mobile inference and Linux in the browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://toaster42.github.io/personalpage/notes/">
+  <meta property="og:image" content="https://toaster42.github.io/personalpage/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://toaster42.github.io/personalpage/notes/">
+  <link rel="alternate" type="application/rss+xml" title="Mike Troester’s research notes" href="./feed.xml">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script>
+    try {
+      const settings = JSON.parse(localStorage.getItem('portfolio-preferences'));
+      const theme = settings?.theme ?? localStorage.getItem('portfolio-theme');
+      if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (settings?.accent === 'graphite') document.documentElement.dataset.accent = 'graphite';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=notes-1">
+</head>
+<body>
+  <main class="note note-index">
+    <nav aria-label="Research notes">
+      <a href="../index.html#write-ups">&larr; Finder</a>
+      <a href="./feed.xml">Subscribe via RSS</a>
+    </nav>
+    <h1>Research notes</h1>
+    <p>Mike Troester &middot; Newest first</p>
+
+    <article>
+      <h2><a href="./flashalignrt.html">FlashAlignRT and the cost of shorter answers</a></h2>
+      <small>Published <time datetime="2026-12-26">26 Dec 2026</time></small>
+      <p>After I steered Gemma toward shorter answers, detailed replies kept all 48 required facts. Two AI reviewers still flagged new issues on 13 of 24 development topics. I kept the holdout closed.</p>
+    </article>
+    <article>
+      <h2><a href="./toasteros.html">How ToasterOS boots in a browser</a></h2>
+      <small>Published <time datetime="2026-12-26">26 Dec 2026</time></small>
+      <p>Follow a project description from Finder into a Linux shell. Try the commands in Terminal and see how WebAssembly and a shared filesystem connect the two.</p>
+    </article>
+    <article>
+      <h2><a href="./dorky.html">Dory 2.0 under a deadline</a></h2>
+      <small>Published <time datetime="2026-12-24">24 Dec 2026</time> &middot; Updated <time datetime="2026-12-26">26 Dec 2026</time></small>
+      <p>One loop finished the most correct answers within 30 seconds of generation on a shared desktop. A separate Pixel Fold test shows why I still need to measure sustained speed.</p>
+    </article>
+  </main>
+</body>
+</html>
