@@ -72,12 +72,12 @@ Whenever a featured project ships a notable milestone:
 
 The index and RSS feed are hand-edited alongside the articles. Both list the public Finder write-ups in order of first publication.
 
-| Article | First on master | Evidence and limits to preserve |
+| Article | First merge to the default branch | Evidence and limits to preserve |
 | --- | --- | --- |
 | [FlashAlignRT](notes/flashalignrt.html) | 26 Dec 2026 · `742d40a` | The development comparison used AI reviewers. Keeping required facts did not rule out new issues. The holdout stayed closed. |
 | [ToasterOS](notes/toasteros.html) | 26 Dec 2026 · `1c8c66a` | Check the v1.0.0 release and the file inventory at `b554133`. File sizes describe committed bytes before HTTP compression. |
 | [Dory](notes/dorky.html) | 24 Dec 2026 · `b93019e` | Updated 26 Dec in `742d40a`. Keep the desktop generation budget separate from the single phone sweep without cooldown. |
 
 1. Before changing a claim, compare it with the cited public article and its underlying report or release. Check the configuration, denominator, units and limits. Leave unsupported changes out. Only copy public summaries into the index and feed. Keep private evidence, local paths and unpublished results out of the site and PR.
-2. Verify that `origin/master` includes the relevant merges, then check the byline against `git log --first-parent --format="%h %cI %s" origin/master -- notes/`. For the initial archive, the first merge timestamp in GMT supplies RSS `pubDate` as a proxy for publication. It does not establish deployment time. For new notes use the agreed publication timestamp. Keep the canonical URL as the permanent GUID. On revision preserve both fields, show a separate updated date and change the article’s sitemap date for substantive edits.
+2. Verify that `origin/main` includes the relevant merges, then check the byline against `git log --first-parent --format="%h %cI %s" origin/main -- notes/`. For the initial archive, the first merge timestamp in GMT supplies RSS `pubDate` as a proxy for publication. It does not establish deployment time. For new notes use the agreed publication timestamp. Keep the canonical URL as the permanent GUID. On revision preserve both fields, show a separate updated date and change the article’s sitemap date for substantive edits.
 3. Compare titles, dates and summaries across the article, index and RSS. Run the offline site checker. Tab through Finder, RSS and each heading link, activate with Enter, then check the return links. Verify visible focus and readable text without horizontal scrolling at 320 CSS pixels, with scripts disabled and in both themes.

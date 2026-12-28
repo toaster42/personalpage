@@ -49,12 +49,12 @@ node scripts/check_terminal.cjs
 python3 scripts/check_site.py
 ```
 
-GitHub Actions uses Node 24 on pull requests and pushes to `master`. The terminal check boots the guest, reads a project file, runs the Steve Burke Easter egg, checks exit and enforces the 10 MB budget. The offline site checker verifies local HTML links, fragments, assets, project dialog links, sitemap entries and the robots sitemap reference. It also scans site files and documentation for known private repository URLs. Update the list in `scripts/check_site.py` when repository visibility changes.
+GitHub Actions uses Node 24 on pull requests and pushes to `main`. The terminal check boots the guest, reads a project file, runs the Steve Burke Easter egg, checks exit and enforces the 10 MB budget. The offline site checker verifies local HTML links, fragments, assets, project dialog links, sitemap entries and the robots sitemap reference. It also scans site files and documentation for known private repository URLs. Update the list in `scripts/check_site.py` when repository visibility changes.
 
 The same checker verifies RSS discovery, channel metadata, article coverage, canonical links, GUIDs and dates. Follow the [research notes checklist](ROADMAP.md#research-notes-checklist) when updating an article.
 
 ## Deploying to GitHub Pages
 
 1. Make sure the repository is public (or on a GitHub plan that supports Pages for private repos).
-2. Commit and push to `master` (or your default branch).
-3. In GitHub **Settings → Pages**, set **Source** to **Deploy from a branch**, select `master` and `/ (root)`, then save.
+2. Merge the site changes into `main`.
+3. In GitHub **Settings → Pages**, set **Source** to **Deploy from a branch**, select `main` and `/ (root)`, then save.
