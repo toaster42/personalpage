@@ -818,6 +818,171 @@ function resetDesktop() {
   resetPosition(finder);
   resetPosition(paper);
 }
+function showAboutFinder(event) {
+  const treeButton = byId('finder-holiday-tree');
+  if (treeButton.contains(event.target)) treeButton.focus();
+  showDialog('About Finder', `
+    <div class="finder-winter">
+      <div class="finder-winter-tree" aria-hidden="true"></div>
+      <p class="finder-winter-credit">Made with love and gratitude in California</p>
+      <canvas class="finder-winter-snow" aria-hidden="true" hidden></canvas>
+    </div>
+    <button type="button" class="aqua finder-snow-toggle" hidden>Hide snow</button>
+  `);
+  const scene = dialog.querySelector('.finder-winter');
+  scene.querySelector('.finder-winter-tree').append(treeButton.querySelector('svg').cloneNode(true));
+  startFinderSnow(scene, dialog.querySelector('.finder-snow-toggle'));
+}
+
+function startFinderSnow(scene, toggle) {
+  const canvas = scene.querySelector('canvas');
+  let context;
+  try {
+    context = canvas.getContext('2d');
+  } catch {
+    return;
+  }
+  if (!context) return;
+
+  const credit = scene.querySelector('.finder-winter-credit');
+  const listeners = new AbortController();
+  const option = { signal: listeners.signal };
+  const columnWidth = 5;
+  let surfaces = [];
+  let flakes = [];
+  let width = 0;
+  let height = 0;
+  let frame = 0;
+  let previousTime = null;
+  let spawn = 0;
+  let hiddenByReader = false;
+
+  function reset() {
+    surfaces = [];
+    flakes = [];
+    spawn = 0;
+  }
+
+  function measure() {
+    width = scene.clientWidth;
+    height = scene.clientHeight;
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+
+    const bounds = scene.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(credit);
+    const lines = Array.from(range.getClientRects());
+    const columns = Math.ceil(width / columnWidth);
+    surfaces = lines.flatMap(line => {
+      const start = Math.max(0, Math.floor((line.left - bounds.left - scene.clientLeft) / columnWidth));
+      const end = Math.min(columns, Math.ceil((line.right - bounds.left - scene.clientLeft) / columnWidth));
+      const top = line.top - bounds.top - scene.clientTop;
+      return start < end ? [{ start, top, cover: line.height, snow: new Float32Array(end - start) }] : [];
+    });
+    surfaces.sort((a, b) => a.top - b.top);
+    surfaces.push({ start: 0, top: height, cover: 0, snow: new Float32Array(columns) });
+  }
+
+  function land(flake, oldY) {
+    const column = Math.floor(flake.x / columnWidth);
+    for (const surface of surfaces) {
+      const index = column - surface.start;
+      if (index < 0 || index >= surface.snow.length) continue;
+      const edge = surface.top - surface.snow[index];
+      if (oldY + flake.radius > edge + 4 || flake.y + flake.radius < edge) continue;
+      for (let i = Math.max(0, index - 1); i <= Math.min(surface.snow.length - 1, index + 1); i++) {
+        const amount = flake.radius * (i === index ? 1.2 : 0.45);
+        surface.snow[i] = Math.min(26, surface.snow[i] + amount);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function paint() {
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = '#f5fbff';
+    context.beginPath();
+    for (const surface of surfaces) {
+      surface.snow.forEach((depth, index) => {
+        if (depth === 0) return;
+        const spread = Math.min(surface.cover, depth * 0.85);
+        context.rect((surface.start + index) * columnWidth, surface.top - depth, columnWidth, depth + spread);
+      });
+    }
+    context.fill();
+    context.beginPath();
+    for (const flake of flakes) {
+      context.moveTo(flake.x + flake.radius, flake.y);
+      context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+    }
+    context.fill();
+  }
+
+  function tick(now) {
+    if (!surfaces.length) measure();
+    const elapsed = previousTime === null ? 0 : Math.min((now - previousTime) / 1000, 0.05);
+    previousTime = now;
+    spawn += elapsed * 22;
+    while (spawn >= 1) {
+      spawn--;
+      if (flakes.length >= 72) continue;
+      flakes.push({
+        x: Math.random() * width, y: -4, radius: 1.2 + Math.random() * 1.6,
+        speed: 52 + Math.random() * 44, drift: (Math.random() - 0.5) * 20,
+      });
+    }
+    flakes = flakes.filter(flake => {
+      const oldY = flake.y;
+      flake.y += elapsed * flake.speed;
+      flake.x += elapsed * (flake.drift + 7 * Math.sin(flake.y / 28));
+      return flake.y < height + 4 && flake.x >= 0 && flake.x < width && !land(flake, oldY);
+    });
+    paint();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    previousTime = null;
+  }
+
+  function sync() {
+    const reduced = motionReduced();
+    toggle.hidden = reduced;
+    canvas.hidden = reduced || hiddenByReader;
+    if (canvas.hidden) {
+      stop();
+      reset();
+    } else if (document.hidden) {
+      stop();
+    } else if (!frame) {
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    hiddenByReader = !hiddenByReader;
+    toggle.textContent = hiddenByReader ? 'Show snow' : 'Hide snow';
+    sync();
+  }, option);
+  document.addEventListener('visibilitychange', sync, option);
+  document.addEventListener('preferenceschange', sync, option);
+  reduceMotion.addEventListener('change', sync, option);
+  window.addEventListener('resize', reset, option);
+  dialog.addEventListener('close', () => {
+    stop();
+    reset();
+    canvas.hidden = true;
+    listeners.abort();
+  }, option);
+  sync();
+}
+
 const actions = {
   preferences: openPreferences,
   closePreferences,
@@ -882,7 +1047,7 @@ const actions = {
     settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
     savePreferences();
   },
-  aboutFinder: () => showDialog('About Finder', '<p>Made with love and gratitude in California</p>'),
+  aboutFinder: showAboutFinder,
   help: () =>
     showDialog(
       'Finder Help',
