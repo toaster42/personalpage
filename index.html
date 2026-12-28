@@ -44,6 +44,46 @@
     <link rel="stylesheet" href="./styles.css?v=notes-1" />
     <script src="./genie.js?v=prefs-1" defer></script>
     <script src="./script.js?v=research-1" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Mike Troester",
+            "url": "https://toaster42.github.io/personalpage/",
+            "sameAs": [
+              "https://github.com/toaster42"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "0G Factory",
+            "codeRepository": "https://github.com/toaster42/0g-factory"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "CinchRT",
+            "codeRepository": "https://github.com/toaster42/CinchRT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "GlidePad",
+            "codeRepository": "https://github.com/toaster42/GlidePad"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Light Patterns",
+            "codeRepository": "https://github.com/toaster42/Light-Patterns"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "ToasterOS",
+            "codeRepository": "https://github.com/toaster42/ToasterOS"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
@@ -285,7 +325,7 @@
         </details>
         <button data-action="help">Help</button>
         <div class="space"></div>
-        <span class="menu-clock">
+        <button id="finder-holiday-tree" type="button" class="finder-holiday-tree" data-action="aboutFinder" aria-haspopup="dialog" aria-label="About Finder">
           <svg aria-hidden="true" width="18" height="22" viewBox="0 0 18 22">
             <rect x="7" y="17" width="4" height="4" rx="1" fill="#874724" />
             <path d="M9 3 4 10h2l-4 5h3l-4 4h16l-4-4h3l-4-5h2Z" fill="#086440" />
@@ -296,6 +336,8 @@
             <circle cx="6" cy="16" r="1.3" fill="#ffe46b" />
             <circle cx="13" cy="17" r="1.3" fill="#ff4242" />
           </svg>
+        </button>
+        <span class="menu-clock">
           <time id="clock"></time>
         </span>
       </div>
@@ -376,13 +418,19 @@
               <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-lab" /></svg>
               <span>LabAssistant</span>
             </button>
-            <button class="item" data-project="cinchrt" data-group="applications" aria-haspopup="dialog">
-              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-phone" /></svg>
-              <span>CinchRT</span>
+            <button class="item featured-project" data-project="cinchrt" data-group="applications" aria-haspopup="dialog">
+              <img class="featured-project-art" src="./assets/project-cards/cinchrt.svg" width="160" height="100" alt="">
+              <span class="featured-project-copy">
+                <span class="featured-project-name">CinchRT</span>
+                <small class="featured-project-caption">On-device coding</small>
+              </span>
             </button>
-            <button class="item" data-project="glidepad" data-group="applications" aria-haspopup="dialog">
-              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-pad" /></svg>
-              <span>GlidePad</span>
+            <button class="item featured-project" data-project="glidepad" data-group="applications" aria-haspopup="dialog">
+              <img class="featured-project-art" src="./assets/project-cards/glidepad.svg" width="160" height="100" alt="">
+              <span class="featured-project-copy">
+                <span class="featured-project-name">GlidePad</span>
+                <small class="featured-project-caption">Wi-Fi and Bluetooth</small>
+              </span>
             </button>
             <a
               class="item"
@@ -410,9 +458,12 @@
               <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-flash" /></svg>
               <span>FlashAlignRT</span>
             </button>
-            <button class="item" data-project="dorky" data-group="research" aria-haspopup="dialog">
-              <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-dory" /></svg>
-              <span>Dorky</span>
+            <button class="item featured-project" data-project="dorky" data-group="research" aria-haspopup="dialog">
+              <img class="featured-project-art" src="./assets/project-cards/dorky.svg" width="160" height="100" alt="">
+              <span class="featured-project-copy">
+                <span class="featured-project-name">Dorky</span>
+                <small class="featured-project-caption">Vulkan inference research</small>
+              </span>
             </button>
             <a class="item" data-note="toasteros" id="write-ups" href="./notes/toasteros.html" hidden>
               <svg aria-hidden="true" class="ico" viewBox="0 0 64 64"><use href="#icon-note" /></svg>

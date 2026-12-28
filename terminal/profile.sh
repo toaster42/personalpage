@@ -14,7 +14,12 @@ steve() {
   echo 'See ~/research/dorky-benchmarks.txt'
 }
 neofetch() {
-  printf '    .--.     toaster@panther\n   |o_o |    ToasterOS / Buildroot\n   |:_/ |    %s\n  //   \\ \\   %s\n' "$(uname -sr)" "$(head -1 /proc/meminfo)"
+  printf '%-17s  %s\n' \
+    '    )  )' 'toaster@panther' \
+    '    _________' 'ToasterOS / Buildroot' \
+    '   /_==_==__/\' "$(uname -sr)" \
+    '  |         | |' "$(head -1 /proc/meminfo)"
+  printf '%s\n' '  |  TOAST  |o|' '  |_________|/' '    |_| |_|'
 }
 coffee() {
   for steam in '  ( (' '   ) )' '  ( ('; do

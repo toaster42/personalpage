@@ -26,10 +26,16 @@ let output = '';
 const send = (data) => global.onmessage({ data });
 global.postMessage = ({ error, ready, bytes: chunk }) => {
   if (error) throw new Error(error);
-  if (ready) send({ input: 'uname -sr; steve; cat projects/Test/README.txt; exit\n' });
+  if (ready) send({ input: 'uname -sr; neofetch; steve; cat projects/Test/README.txt; exit\n' });
   if (chunk) output += Buffer.from(chunk).toString();
   if (output.includes('toaster-exit')) {
     assert.match(output, /Linux 6\.12\.123/);
+    assert.match(output, /^    \)  \) +toaster@panther\r?$/m);
+    assert.match(output, /^    _________ +ToasterOS \/ Buildroot\r?$/m);
+    assert.match(output, /^   \/_==_==__\/\\ +Linux 6\.12\.123\r?$/m);
+    assert.match(output, /^  \|         \| \| +MemTotal:\s+\d+ kB\r?$/m);
+    assert.match(output, /^  \|  TOAST  \|o\|\r?$/m);
+    assert.match(output, /^  \|_________\|\/\r?$/m);
     assert.match(output, /Steve Burke \/ Gamers Nexus/);
     assert.match(output, /Guest file test/);
     console.log('Boot, shell, guest files and exit passed.', bytes, 'bytes on disk.');

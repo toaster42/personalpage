@@ -5,8 +5,8 @@
 A lightweight, zero-build static portfolio site designed for **GitHub Pages**, highlighting work across:
 
 - **Agent Skill Plugins:** [0G Factory](https://github.com/toaster42/0g-factory) · LabAssistant *(private)*
-- **Applications:** [CinchRT](https://github.com/toaster42/CinchRT) · [GlidePad](https://github.com/toaster42/GlidePad) · [Light Patterns](https://light-patterns.vercel.app/) ([source](https://github.com/toaster42/Light-Patterns)) · [ToasterOS](https://github.com/toaster42/ToasterOS)
-- **AI/ML Research:** [FlashAlignRT](notes/flashalignrt.html) (compiled model steering and factual accuracy) and [Dorky](notes/dorky.html) (Dory 2.0 Vulkan inference, deadlines and conversation history). Both repositories are private.
+- **Applications:** [CinchRT](https://github.com/toaster42/CinchRT) (on-device LiteRT coding with inline diff previews and human approval gates) · [GlidePad](https://github.com/toaster42/GlidePad) (local Wi-Fi UDP or native Bluetooth HID with minimum-jerk touch smoothing) · [Light Patterns](https://light-patterns.vercel.app/) ([source](https://github.com/toaster42/Light-Patterns)) · [ToasterOS](https://github.com/toaster42/ToasterOS)
+- **AI/ML Research:** [FlashAlignRT](notes/flashalignrt.html) (compiled model steering and factual accuracy) and [Dorky](notes/dorky.html) (Dory 2.0 4B Vulkan inference, a desktop deadline study, a separate Pixel Fold sweep and conversation history). Both repositories are private.
 
 ## Panther desktop
 
