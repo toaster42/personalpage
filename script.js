@@ -132,6 +132,24 @@ const PROJECTS = {
   },
 };
 
+const FEATURED_PROJECTS = {
+  "cinchrt": {
+    "image": "./assets/project-cards/cinchrt.svg",
+    "caption": "On-device coding",
+    "summary": "The local LiteRT workflow supports inline diff previews and human approval gates."
+  },
+  "glidepad": {
+    "image": "./assets/project-cards/glidepad.svg",
+    "caption": "Wi-Fi and Bluetooth",
+    "summary": "The trackpad supports local Wi-Fi UDP or native Bluetooth HID, with minimum-jerk touch smoothing."
+  },
+  "dorky": {
+    "image": "./assets/project-cards/dorky.svg",
+    "caption": "Vulkan inference research",
+    "summary": "The Dory 2.0 4B Vulkan port was followed by a desktop deadline study on a Ryzen 7 7735HS with a Radeon 680M iGPU. The Pixel Fold sweep is a separate experiment."
+  }
+};
+
 const byId = (id) => document.getElementById(id);
 const finder = byId('finder');
 const paper = byId('about');
@@ -210,10 +228,17 @@ function showDialog(title, content) {
 }
 function showProject(key) {
   const p = PROJECTS[key];
+  const featured = FEATURED_PROJECTS[key];
   // Only static project data goes into this template.
+  const milestone = featured
+    ? `<div class="featured-project-detail">
+        <img src="${featured.image}" width="160" height="100" alt="">
+        <div><p><strong>${featured.caption}</strong></p><p>${featured.summary}</p></div>
+      </div>`
+    : '';
   showDialog(
     p.title,
-    `<strong>${p.subtitle}</strong><p>${p.category} · ${p.visibility}</p>
+    `${milestone}<strong>${p.subtitle}</strong><p>${p.category} · ${p.visibility}</p>
  <p>${p.description}</p><ul>${p.highlights.map((h) => '<li>' + h + '</li>').join('')}</ul>
  <p>${p.tags.join(' · ')}</p>
  ${(p.links || []).map((link) => '<a class="aqua" href="' + link.href + '">' + link.label + '</a>').join(' ')}

@@ -1358,3 +1358,113 @@ noscript {
     font-size: min(6vw, 42px);
   }
 }
+
+/* Featured project cards and their corresponding details. */
+#mac #projects .featured-project {
+  min-inline-size: 0;
+  gap: 5px;
+  padding: 6px 3px;
+}
+
+#mac #projects .featured-project-art {
+  display: block;
+  inline-size: min(100%, 106px);
+  block-size: auto;
+  flex: none;
+}
+
+#mac #projects .featured-project-copy {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-inline-size: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#mac #projects .featured-project-name {
+  font-weight: bold;
+}
+
+#mac #projects .featured-project-caption {
+  font-size: max(.85em, 12px);
+  line-height: 1.25;
+}
+
+#mac #projects .featured-project:is(:hover, :focus-visible) .featured-project-name {
+  background: #23538c;
+  color: #fff;
+}
+
+#mac #projects .featured-project:focus-visible {
+  outline: 2px solid #195593;
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+#mac #projects.list .featured-project {
+  height: auto;
+  min-height: 48px;
+  padding-inline-start: 10px;
+  gap: 9px;
+}
+
+#mac #projects.list .featured-project-art {
+  inline-size: 46px;
+}
+
+#mac #projects.list .featured-project-copy {
+  justify-items: start;
+  text-align: start;
+}
+
+[data-theme='dark'] #mac #projects .featured-project:focus-visible {
+  outline-color: #b5d8ff;
+}
+
+#mac dialog .featured-project-detail {
+  display: grid;
+  grid-template-columns: minmax(70px, 32%) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-block: .75em;
+  padding: 10px;
+  border: 1px solid #8aa5c2;
+  border-radius: 8px;
+  background: #e8f1fb;
+  color: #172d47;
+  overflow-wrap: anywhere;
+}
+
+#mac dialog .featured-project-detail img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+#mac dialog .featured-project-detail p {
+  margin: 0;
+}
+
+#mac dialog .featured-project-detail p + p {
+  margin-block-start: .3em;
+}
+
+[data-theme='dark'] #mac dialog .featured-project-detail {
+  border-color: #7895b8;
+  background: #25364c;
+  color: #f0f5ff;
+}
+
+@media (max-width: 400px) {
+  #mac dialog .featured-project-detail {
+    grid-template-columns: 1fr;
+  }
+
+  #mac dialog .featured-project-detail img {
+    inline-size: min(100%, 120px);
+  }
+}
