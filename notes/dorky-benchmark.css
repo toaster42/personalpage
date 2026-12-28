@@ -1,0 +1,110 @@
+.benchmark-explorer {
+  --benchmark-surface: #f3f7fc;
+  --benchmark-text: #182a43;
+  --benchmark-border: #869ab3;
+  --benchmark-bar: #315c95;
+  --benchmark-track: #dce6f3;
+  --benchmark-focus: #194e86;
+  margin-block: 1.5rem;
+  padding: clamp(.75rem, 3vw, 1.25rem);
+  border: 1px solid var(--benchmark-border);
+  border-radius: .75rem;
+  background: var(--benchmark-surface);
+  color: var(--benchmark-text);
+}
+
+[data-theme='dark'] .benchmark-explorer {
+  --benchmark-surface: #192639;
+  --benchmark-text: #edf4ff;
+  --benchmark-border: #8498b5;
+  --benchmark-bar: #9fc8ff;
+  --benchmark-track: #364762;
+  --benchmark-focus: #add2ff;
+  color-scheme: dark;
+}
+
+.benchmark-explorer h2,
+.benchmark-explorer h3 {
+  margin-block: 0 .625rem;
+}
+
+.benchmark-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem;
+}
+
+.benchmark-controls label,
+.benchmark-controls select {
+  display: block;
+}
+
+.benchmark-controls select {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  margin-block-start: .25rem;
+  padding: .35rem .5rem;
+  border: 1px solid var(--benchmark-border);
+  border-radius: .25rem;
+  background-color: var(--benchmark-surface);
+  color: var(--benchmark-text);
+  font: inherit;
+}
+
+.benchmark-controls select:focus-visible {
+  outline: 2px solid var(--benchmark-focus);
+  outline-offset: 2px;
+}
+
+.benchmark-context {
+  margin-block: .75rem 1rem;
+}
+
+.benchmark-context p {
+  margin-block: .35rem;
+}
+
+.benchmark-chart {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benchmark-chart li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .25rem .75rem;
+  margin-block: .625rem;
+}
+
+.benchmark-chart strong {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.benchmark-track,
+.benchmark-bar {
+  display: block;
+  block-size: .625rem;
+  border-radius: .25rem;
+}
+
+.benchmark-track {
+  grid-column: 1 / -1;
+  background: var(--benchmark-track);
+}
+
+.benchmark-bar {
+  background: var(--benchmark-bar);
+}
+
+.benchmark-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
