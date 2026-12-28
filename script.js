@@ -863,6 +863,24 @@ function startFinderSnow(scene, toggle) {
     spawn = 0;
   }
 
+  function makeSurface(start, end, top, cover) {
+    const count = end - start;
+    const paint = context.createLinearGradient(0, top - (cover ? 22 : 48), 0, top + cover);
+    paint.addColorStop(0, '#f5fbff');
+    paint.addColorStop(0.62, '#e3eff9');
+    paint.addColorStop(1, cover ? '#c1d7eb' : '#a9bfd7');
+    const limits = Float32Array.from({ length: count }, (_, i) => {
+      const x = (i + 0.5) / count;
+      const hills = Math.sin(x * 7 * Math.PI - 0.55) * 0.6
+        + Math.sin(x * 17 * Math.PI + 0.35) * 0.22
+        + Math.sin(x * 3 * Math.PI + 2) * 0.18;
+      if (!cover) return 25 + 19 * hills + 6 * Math.sin(Math.PI * x);
+      // Feather the piles at the ends of the line instead of painting the line box.
+      return (13 + 10 * hills) * Math.min(1, x * 12, (1 - x) * 12);
+    });
+    return { start, top, cover, paint, limits, snow: new Float32Array(count) };
+  }
+
   function measure() {
     width = scene.clientWidth;
     height = scene.clientHeight;
@@ -880,40 +898,67 @@ function startFinderSnow(scene, toggle) {
       const start = Math.max(0, Math.floor((line.left - bounds.left - scene.clientLeft) / columnWidth));
       const end = Math.min(columns, Math.ceil((line.right - bounds.left - scene.clientLeft) / columnWidth));
       const top = line.top - bounds.top - scene.clientTop;
-      return start < end ? [{ start, top, cover: line.height, snow: new Float32Array(end - start) }] : [];
+      return start < end ? [makeSurface(start, end, top, line.height)] : [];
     });
     surfaces.sort((a, b) => a.top - b.top);
-    surfaces.push({ start: 0, top: height, cover: 0, snow: new Float32Array(columns) });
+    surfaces.push(makeSurface(0, columns, height, 0));
   }
 
   function land(flake, oldY) {
     const column = Math.floor(flake.x / columnWidth);
     for (const surface of surfaces) {
+      // A line rectangle is wider than its lettering. Some flakes fall through to the floor.
+      if (surface.cover && !flake.catchesOnCredit) continue;
       const index = column - surface.start;
       if (index < 0 || index >= surface.snow.length) continue;
       const edge = surface.top - surface.snow[index];
       if (oldY + flake.radius > edge + 4 || flake.y + flake.radius < edge) continue;
       for (let i = Math.max(0, index - 1); i <= Math.min(surface.snow.length - 1, index + 1); i++) {
         const amount = flake.radius * (i === index ? 1.2 : 0.45);
-        surface.snow[i] = Math.min(26, surface.snow[i] + amount);
+        surface.snow[i] = Math.min(surface.limits[i], surface.snow[i] + amount);
       }
       return true;
     }
     return false;
   }
 
+  function paintDrift(surface) {
+    const { snow, start, top, cover } = surface;
+    const center = i => Math.min(width, (start + i + 0.5) * columnWidth);
+    const crest = i => top - snow[i];
+    const base = i => top + Math.min(cover, snow[i] * 0.82);
+    const trace = (from, to, step, edge) => {
+      for (let i = from; i !== to; i += step) {
+        const next = i + step;
+        context.quadraticCurveTo(center(i), edge(i), (center(i) + center(next)) / 2, (edge(i) + edge(next)) / 2);
+      }
+    };
+
+    context.beginPath();
+    for (let first = 0; first < snow.length; first++) {
+      if (snow[first] < 0.2) continue;
+      let last = first;
+      while (last + 1 < snow.length && snow[last + 1] >= 0.2) last++;
+      const left = (start + first) * columnWidth;
+      const right = Math.min(width, (start + last + 1) * columnWidth);
+      context.moveTo(left, top);
+      trace(first, last, 1, crest);
+      context.quadraticCurveTo(center(last), crest(last), right, top);
+      if (cover) {
+        trace(last, first, -1, base);
+        context.quadraticCurveTo(center(first), base(first), left, top);
+      }
+      context.closePath();
+      first = last;
+    }
+    context.fillStyle = surface.paint;
+    context.fill();
+  }
+
   function paint() {
     context.clearRect(0, 0, width, height);
+    for (let i = surfaces.length - 1; i >= 0; i--) paintDrift(surfaces[i]);
     context.fillStyle = '#f5fbff';
-    context.beginPath();
-    for (const surface of surfaces) {
-      surface.snow.forEach((depth, index) => {
-        if (depth === 0) return;
-        const spread = Math.min(surface.cover, depth * 0.85);
-        context.rect((surface.start + index) * columnWidth, surface.top - depth, columnWidth, depth + spread);
-      });
-    }
-    context.fill();
     context.beginPath();
     for (const flake of flakes) {
       context.moveTo(flake.x + flake.radius, flake.y);
@@ -926,6 +971,10 @@ function startFinderSnow(scene, toggle) {
     if (!surfaces.length) measure();
     const elapsed = previousTime === null ? 0 : Math.min((now - previousTime) / 1000, 0.05);
     previousTime = now;
+    for (const { snow, cover } of surfaces) {
+      const settle = elapsed * (cover ? 0.16 : 0.06);
+      for (let i = 0; i < snow.length; i++) snow[i] = Math.max(0, snow[i] - settle);
+    }
     spawn += elapsed * 22;
     while (spawn >= 1) {
       spawn--;
@@ -933,6 +982,7 @@ function startFinderSnow(scene, toggle) {
       flakes.push({
         x: Math.random() * width, y: -4, radius: 1.2 + Math.random() * 1.6,
         speed: 52 + Math.random() * 44, drift: (Math.random() - 0.5) * 20,
+        catchesOnCredit: Math.random() < 0.65,
       });
     }
     flakes = flakes.filter(flake => {
