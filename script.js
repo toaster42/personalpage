@@ -820,11 +820,15 @@ function resetDesktop() {
 }
 function showAboutFinder(event) {
   const treeButton = byId('finder-holiday-tree');
-  if (treeButton.contains(event.target)) treeButton.focus();
+  if (event && treeButton.contains(event.target)) treeButton.focus();
   showDialog('About Finder', `
     <div class="finder-winter">
       <div class="finder-winter-tree" aria-hidden="true"></div>
-      <p class="finder-winter-credit">Made with love and gratitude in California</p>
+      <p class="finder-winter-credit">Special thanks to:<br>
+        The Bryns<br>
+        The Millers<br>
+        The Troesters</p>
+      <p class="finder-winter-credit">Merry Christmas and Happy New Year!</p>
       <canvas class="finder-winter-snow" aria-hidden="true" hidden></canvas>
     </div>
     <button type="button" class="aqua finder-snow-toggle" hidden>Hide snow</button>
@@ -1230,4 +1234,6 @@ if (launchURL.searchParams.get('terminal') === '1') {
   launchURL.searchParams.delete('terminal');
   history.replaceState(history.state, '', launchURL);
   openTerminal();
+} else if (!location.hash) {
+  showAboutFinder();
 }
